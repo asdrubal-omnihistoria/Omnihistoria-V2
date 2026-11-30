@@ -58,7 +58,7 @@
     .nota { font-size: 0.8rem; color: var(--text-muted); line-height: 1.45; }
     .vacio { font-size: 0.85rem; color: var(--text-muted); text-align: center; padding: 14px 6px; }
 
-    select, input[type="number"] { width: 100%; padding: 12px; font-size: 0.95rem; color: var(--text-main); background: #ffffff; border: 1px solid var(--border-color); border-radius: 8px; }
+    select, input[type="number"], input[type="date"] { width: 100%; padding: 12px; font-size: 0.95rem; color: var(--text-main); background: #ffffff; border: 1px solid var(--border-color); border-radius: 8px; }
 
     .lista { display: flex; flex-direction: column; gap: 8px; max-height: 340px; overflow-y: auto; }
     .entrada { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; padding: 10px; border: 1px solid var(--border-color); border-radius: 10px; background: #ffffff; cursor: pointer; font-size: 0.9rem; color: var(--text-main); }
@@ -225,12 +225,7 @@
       <div class="paso">
         <div class="paso-titulo">3. ¿Cuándo se abre?</div>
         <div class="fila-tiempo">
-          <input type="number" id="tiempoN" min="1" max="100" value="1" inputmode="numeric" aria-label="Cantidad">
-          <select id="tiempoU" aria-label="Unidad">
-            <option value="dias">día(s)</option>
-            <option value="meses">mes(es)</option>
-            <option value="anios" selected>año(s)</option>
-          </select>
+          <input type="date" id="fechaApertura" aria-label="Fecha de apertura">
         </div>
         <p class="nota" id="notaApertura"></p>
       </div>
@@ -412,12 +407,13 @@
       piezas.forEach(function (p) {
         var ok = esElegible(p), arch = esArchivo(p);
         var fecha = p.fecha ? fechaLarga(new Date(p.fecha)) : '';
+        var apP = p.enviadaCapsula && p.apertura ? aFecha(p.apertura) : null;
         var sub = !arch ? 'Folio de texto' : (ok ? 'Archivo del repositorio' : ((p.tam || 0) > LIM_ARCHIVO ? 'Pesa más de 800 KB: no cabe en la beta' : 'Selle de nuevo: su original no quedó en el repositorio'));
         var b = h('button', { type: 'button', class: 'entrada' + (sel && sel.id === p.id ? ' elegida' : '') }, [
           h('span', { class: 'mini', text: ok ? (arch ? 'ARC' : 'TXT') : 'DOC' }),
           h('span', { class: 'txt' }, [
             h('span', { class: 'tit', text: p.titulo || p.nombreArchivo || 'Documento' }),
-            h('span', { class: 'sub', text: sub + (fecha ? ' · ' + fecha : '') })
+            h('span', { class: 'sub', text: (p.enviadaCapsula ? '✓ Enviada a la cápsula' + (apP ? ' · se abre el ' + fechaLarga(apP) : '') + ' · ' : '') + sub + (fecha ? ' · ' + fecha : '') })
           ])
         ]);
         if (!ok) b.disabled = true;
@@ -506,24 +502,31 @@
     $('selContacto').addEventListener('change', refrescarBoton);
 
     /* ---------- Paso 3: fecha de apertura ---------- */
+    function fmtISO(d) {
+      var m = d.getMonth() + 1, dd = d.getDate();
+      return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (dd < 10 ? '0' : '') + dd;
+    }
+    function limitesApertura() {
+      var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+      var min = new Date(hoy); min.setDate(min.getDate() + 1);          // desde mañana
+      var max = new Date(hoy); max.setFullYear(max.getFullYear() + 100); // hasta 100 años
+      return { min: min, max: max };
+    }
     function leerApertura() {
-      var n = parseInt($('tiempoN').value, 10), u = $('tiempoU').value;
-      if (!n || n < 1) return null;
-      var max = u === 'dias' ? 36500 : (u === 'meses' ? 1200 : 100);
-      if (n > max) return null;
-      var d = new Date();
-      if (u === 'dias') d.setDate(d.getDate() + n);
-      else if (u === 'meses') d.setMonth(d.getMonth() + n);
-      else d.setFullYear(d.getFullYear() + n);
+      var v = $('fechaApertura').value, l = limitesApertura();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return null;
+      var p = v.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2], 0, 0, 0, 0);
+      if (isNaN(d.getTime()) || d < l.min || d > l.max) return null;
       return d;
     }
     function pintarApertura() {
       var d = leerApertura();
-      $('notaApertura').textContent = d ? 'Se abrirá el ' + fechaLarga(d) + '. Desde 1 día hasta 100 años.' : 'Indique una cantidad válida (desde 1 día hasta 100 años).';
+      $('notaApertura').textContent = d ? 'Se abrirá el ' + fechaLarga(d) + ' (desde las 00:00, hora de su dispositivo).' : 'Elija una fecha en el calendario: desde mañana hasta dentro de 100 años.';
       refrescarBoton();
     }
-    $('tiempoN').addEventListener('input', pintarApertura);
-    $('tiempoU').addEventListener('change', pintarApertura);
+    (function () { var l = limitesApertura(); $('fechaApertura').min = fmtISO(l.min); $('fechaApertura').max = fmtISO(l.max); })();
+    $('fechaApertura').addEventListener('input', pintarApertura);
+    $('fechaApertura').addEventListener('change', pintarApertura);
 
     function destinoElegido() {
       if (destino === 'yo') return { uid: uid, nombre: miNombre };
@@ -558,6 +561,12 @@
       };
       var lote = F.writeBatch(F.db);
       lote.set(cap, datos);
+      var marcar = !sel.apertura && !sel.enviadaCapsula;   // las reglas solo permiten marcar una vez
+      if (marcar) {
+        lote.update(F.doc(F.db, 'perfiles', uid, 'archivo', sel.id), {
+          enviadaCapsula: true, fechaEnvioCapsula: F.serverTimestamp(), apertura: apertura, programadaEn: F.serverTimestamp()
+        });
+      }
       if (dest.uid !== uid) {
         lote.set(F.doc(F.db, 'perfiles', dest.uid, 'buzon', cap.id), {
           capsulaId: cap.id, autorUid: uid, autorNombre: miNombre, apertura: apertura, sellado: F.serverTimestamp()
@@ -565,6 +574,7 @@
       }
       lote.commit().then(function () {
         avisar('Cápsula programada. Se abrirá el ' + fechaLarga(ap) + '.', 'ok');
+        if (marcar) { sel.enviadaCapsula = true; sel.apertura = apertura; }
         sel = null; selOk = false; selArchivo = null; $('selPanel').hidden = true; pintarPiezas();
         btn.textContent = 'Programar en la cápsula'; refrescarBoton();
         irAPanel('panMias');
