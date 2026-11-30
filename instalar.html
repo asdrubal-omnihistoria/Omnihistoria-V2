@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>OMNIH | Add to your phone</title>
+
+  <!-- PEGUE AQUÍ, TAL CUAL, LAS MISMAS LÍNEAS DEL HEAD QUE YA TIENE index.html (manifest e íconos).
+       Sin ellas el botón de instalar no aparece en Android y el ícono en iPhone sale genérico. -->
+
+  <style>
+    :root {
+      --bg-light: #ffffff;
+      --panel-bg: #f8fafc;
+      --accent-gold: #c5a059;
+      --accent-blue: #0284c7;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --alert-bg: #fffbeb;
+      --alert-text: #7a5b12;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    [hidden] { display: none !important; }
+    body { background: var(--bg-light); color: var(--text-main); min-height: 100dvh; display: flex; flex-direction: column; }
+    :focus-visible { outline: 3px solid var(--accent-blue); outline-offset: 2px; }
+    header { background: #ffffff; padding: 10px 20px; }
+    .header-content { display: flex; align-items: center; max-width: 850px; margin: 0 auto; width: 100%; }
+    .brand-logo-link { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+    .dna-box { width: 28px; height: 38px; display: flex; justify-content: center; align-items: center; }
+    .dna-icon { width: 28px; height: 38px; transform: rotate(45deg); display: block; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .text-omnih { font-size: 20px; font-weight: 800; letter-spacing: 0.04em; background: linear-gradient(180deg, #fef08a 0%, #eab308 35%, #ca8a04 70%, #854d0e 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .text-sub { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+    main { flex: 1; max-width: 640px; width: 100%; margin: 0 auto; padding: 20px; display: flex; flex-direction: column; gap: 18px; }
+    .tarjeta { background: var(--panel-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+    .kicker { font-size: 0.78rem; font-weight: 700; color: var(--accent-gold); letter-spacing: 0.5px; text-transform: uppercase; }
+    h1 { font-size: 1.35rem; line-height: 1.3; }
+    h2 { font-size: 1rem; line-height: 1.35; }
+    p { font-size: 0.95rem; line-height: 1.65; }
+    .nota { font-size: 0.8rem; color: var(--text-muted); }
+    .aviso { border-left: 4px solid var(--accent-gold); background: var(--alert-bg); color: var(--alert-text); padding: 12px 14px; border-radius: 0 8px 8px 0; font-size: 0.92rem; line-height: 1.6; }
+    .plat { font-size: 0.78rem; font-weight: 700; color: var(--accent-gold); text-transform: uppercase; letter-spacing: 0.5px; }
+    ol { padding-left: 20px; font-size: 0.92rem; line-height: 1.7; }
+    .btn { display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 10px 16px; font-size: 0.95rem; font-weight: 700; border-radius: 10px; cursor: pointer; background: var(--accent-blue); color: #ffffff; border: 1px solid var(--accent-blue); text-decoration: none; }
+    .btn.claro { background: var(--panel-bg); color: var(--text-main); border-color: var(--border-color); }
+    .bloque { display: flex; flex-direction: column; gap: 8px; }
+    footer { padding: 14px 20px; border-top: 1px solid var(--border-color); text-align: center; font-size: 0.75rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <a href="index.html" class="brand-logo-link" title="OMNIH">
+        <div class="dna-box">
+          <svg viewBox="0 0 120 240" width="28" height="38" preserveAspectRatio="xMidYMid meet" class="dna-icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="hebraFondo" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#b03a8a" />
+                <stop offset="35%" stop-color="#704fa0" />
+                <stop offset="70%" stop-color="#3b7cb3" />
+                <stop offset="100%" stop-color="#4aa47a" />
+              </linearGradient>
+              <linearGradient id="hebraFrente" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#d95438" />
+                <stop offset="100%" stop-color="#eab308" />
+              </linearGradient>
+            </defs>
+            <path d="M30,20 Q90,70 30,120 T30,220" fill="none" stroke="url(#hebraFondo)" stroke-width="16" stroke-linecap="round" />
+            <path d="M90,20 Q30,70 90,120 T90,220" fill="none" stroke="url(#hebraFrente)" stroke-width="16" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="text-omnih">OMNIH</span>
+          <span class="text-sub">Legacy Repertory</span>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div class="tarjeta">
+      <div class="kicker">Omnihistoria</div>
+      <h1>Add OMNIH to your phone</h1>
+      <p>OMNIH is a Legacy Repertory where the history of the future is written by people in the present: consciously, through autobiographical accounts of their lives, families and communities, their values and experiences, to be studied by future generations, with an integrity seal that anyone can verify. You decide what to keep and what to share, bearing in mind the public nature of the entire compilation.</p>
+      <p>With the icon on your screen, you return to Omnihistoria with one tap, like any app.</p>
+    </div>
+
+    <div class="tarjeta" id="vNavegadorInterno" hidden>
+      <div class="kicker">One step first</div>
+      <div class="aviso">You are inside another app’s browser (Instagram, Facebook, TikTok…), and it does not allow adding icons. Tap the menu (⋯ or ⋮) and choose “Open in browser”: Safari on iPhone, Chrome on Android. Then come back to this page.</div>
+      <button type="button" class="btn claro" id="btnCopiar">Copy link</button>
+      <p class="nota" id="notaCopiado" hidden>Link copied. Paste it in your browser.</p>
+    </div>
+
+    <div class="tarjeta" id="vInstalar">
+      <div class="bloque" id="bloqueAndroid">
+        <div class="plat">On Android (Chrome)</div>
+        <button type="button" class="btn" id="btnInstalar" hidden>Install OMNIH</button>
+        <ol id="pasosAndroid">
+          <li>Open the ⋮ browser menu.</li>
+          <li>Choose “Install app” or “Add to Home screen”.</li>
+          <li>Confirm with “Install” or “Add”.</li>
+        </ol>
+      </div>
+      <div class="bloque" id="bloqueIOS">
+        <div class="plat">On iPhone (Safari)</div>
+        <ol>
+          <li>Tap the Share button, the square with an arrow pointing up.</li>
+          <li>Choose “Add to Home Screen”.</li>
+          <li>Tap “Add”.</li>
+        </ol>
+      </div>
+      <p class="nota">Once the icon is on your screen, open it from there and follow the welcome.</p>
+    </div>
+
+    <div class="tarjeta" id="vListo" hidden>
+      <div class="kicker">Done</div>
+      <h2>OMNIH is on your phone</h2>
+      <p>Open it from your home screen to continue.</p>
+      <a class="btn" href="index.html">Open OMNIH</a>
+    </div>
+  </main>
+
+  <footer>© 2026 OMNIH</footer>
+
+  <script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var ua = navigator.userAgent || '';
+    var esIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var esAndroid = /Android/.test(ua);
+    var interno = /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|BytedanceWebview|Snapchat|Twitter|LinkedInApp|Pinterest/i.test(ua);
+    var yaInstalada = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    var pedido = null;
+
+    function mostrarListo() { $('vInstalar').hidden = true; $('vNavegadorInterno').hidden = true; $('vListo').hidden = false; }
+
+    if (yaInstalada) { mostrarListo(); return; }
+
+    // Solo se muestran los pasos del teléfono de la persona; si no se sabe cuál es, se muestran ambos
+    $('bloqueAndroid').hidden = esIOS;
+    $('bloqueIOS').hidden = esAndroid && !esIOS;
+
+    if (interno) {
+      $('vNavegadorInterno').hidden = false;
+      $('btnCopiar').addEventListener('click', function () {
+        var url = location.href;
+        var ok = function () { $('notaCopiado').hidden = false; };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(ok, function () { window.prompt('Copy this link:', url); });
+        } else { window.prompt('Copy this link:', url); }
+      });
+    }
+
+    // Android (Chrome): el botón solo aparece si el teléfono permite instalar
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      pedido = e;
+      $('btnInstalar').hidden = false;
+      $('pasosAndroid').hidden = true;
+    });
+    $('btnInstalar').addEventListener('click', function () {
+      if (!pedido) return;
+      pedido.prompt();
+      pedido.userChoice.then(function () { pedido = null; $('btnInstalar').hidden = true; $('pasosAndroid').hidden = false; });
+    });
+    window.addEventListener('appinstalled', mostrarListo);
+  })();
+  </script>
+</body>
+</html>
