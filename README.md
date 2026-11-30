@@ -1,4 +1,4 @@
-# 🏛️ REPOSITORIO DE LEGADO DE LA OMNIHISTORIA (Año 1).
+# 🏛️ REPERTORIO DE LA OMNIHISTORIA (Año 1).
 ### Objetivo General: Establecer un Ecosistema en web.2 y web.3,  Descentralizado (DAO), para la Preservación Histórica y testimonial de la existencia de los seres humanos, desde una perspectiva reiterada de actualidad, sin distinciones y por derecho de unicidad, con manifiesto interés de parte, siempre en formato digital certificado.
 
 En un sentido general.
