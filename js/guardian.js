@@ -6,7 +6,7 @@ import {
   sendPasswordResetEmail
 } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
 import {
-  doc, getDoc, setDoc, serverTimestamp
+  doc, getDoc, setDoc, serverTimestamp, increment
 } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 
 export function rutaPorTipo(tipo) {
@@ -32,6 +32,13 @@ export async function registrarPersona(correo, clave, datos = {}) {
       creado: serverTimestamp(),
       activo: true
     });
+    // Métrica pública (solo contador por país). Si falla, el registro no se cancela.
+    if (/^[A-Z]{2}$/.test(datos.pais || "")) {
+      try {
+        await setDoc(doc(db, "paises_registrados", datos.pais),
+          { codigo: datos.pais, total: increment(1) }, { merge: true });
+      } catch (_) {}
+    }
   } catch (e) {
     try { await deleteUser(cred.user); } catch (_) {}
     throw e;
