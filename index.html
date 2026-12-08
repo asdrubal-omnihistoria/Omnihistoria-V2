@@ -274,10 +274,10 @@
       border-radius: 16px;
       padding: 1.1rem;
       margin-top: 0.6rem;
-      background: #ffffff;
+      background: #e9f7f4;
     }
 
-    .card-title { font-size: 0.95rem; font-weight: 900; line-height: 1.3; }
+    .card-title { font-size: 0.95rem; font-weight: 900; line-height: 1.3; color: var(--accent-gold); margin-bottom: 0.8rem; }
 
     .counter-number {
       font-size: 1.1rem;
@@ -287,7 +287,9 @@
     }
 
     .card-sub { font-size: 0.78rem; color: var(--text-muted); margin: 0.3rem 0 0.8rem; }
-    .manifesto { font-size: 0.8rem; color: #334155; line-height: 1.45; margin-bottom: 0.8rem; }
+    .manifesto { font-size: 0.98rem; font-weight: 700; color: #1e293b; line-height: 1.5; margin-bottom: 0.9rem; }
+    .manifesto .manifesto-titulo { font-size: 1.1rem; font-weight: 900; }
+    .manifesto-link { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
     .metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; text-align: center; }
     .metric-unit {
@@ -493,15 +495,13 @@
 
     <!-- FICHA Y MANIFIESTO -->
     <section class="info-card">
-      <h2 class="card-title">
-        COBERTURA GLOBAL OMNIHISTORIA:<br>
-        <span id="num-paises" class="counter-number">0</span> PAÍSES INCORPORADOS
-      </h2>
-      <p class="card-sub" id="lista-paises">Esperando señales de registro...</p>
+      <h2 class="card-title">COBERTURA GLOBAL DE LA OMNIHISTORIA</h2>
 
       <div class="manifesto">
-        <strong>MANIFIESTO</strong><br>
-        OMNIHISTORIA es un ecosistema/comunidad, en web.2 y web.3, a implementar en cinco fases, diseñado para el resguardo de la memoria digital de interés histórico, de manera inmutable, escrita por sus protagonistas, conectando personas (teselas) georreferenciadas, garantizando procesos de preservación integral, con migración tecnológica continua.
+        <a href="https://omnihistoria-web.vercel.app/" target="_blank" rel="noopener" class="manifesto-titulo manifesto-link">OMNIHISTORIA</a><br>
+        ¡La historia del futuro, escrita en tiempo presente!<br>
+        Si estás frente a esta interfaz, es porque puedes formar parte de un
+        Ecosistema/comunidad, para el registro continuo en formato digital de la memoria familiar y social.
       </div>
 
       <div class="metrics-grid">
@@ -511,9 +511,9 @@
           <span class="metric-lbl">(Resguardados)</span>
         </div>
         <div class="metric-unit">
-          <span class="metric-lbl">Inmutabilidad</span>
-          <span class="metric-val">100%</span>
-          <span class="metric-lbl">(SHA-256)</span>
+          <span class="metric-lbl">Países</span>
+          <span class="metric-val" id="num-paises">0</span>
+          <span class="metric-lbl">(Incorporados)</span>
         </div>
         <div class="metric-unit">
           <span class="metric-lbl">Despliegues</span>
@@ -525,7 +525,6 @@
 
     <!-- ÁREA DE BLOG DINÁMICO -->
     <section class="blog-section">
-      <div class="blog-title" id="blog-section-title">Historias Familiares, Ontología y Hermenéutica</div>
       <div class="blog-feed" id="blogFeed">
         <!-- Renderizado dinámico desde contenido.json -->
       </div>
@@ -540,7 +539,7 @@
     <footer>
       <p id="footer-derechos">© 2026 Repertorio de la OMNIHISTORIA. Ecosistema digital de uso Público, todos los derechos reservados.</p>
       <div class="footer-links">
-        <a href="/administrador" style="opacity: 0.6;">Consola</a>
+        <a href="https://omnihistoria-web.vercel.app/" target="_blank" rel="noopener">Portal Principal (.ORG)</a>
       </div>
     </footer>
 
