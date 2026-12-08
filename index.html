@@ -25,6 +25,9 @@
       --accent-green: #10b981;
       --border-color: #e2e8f0;
       --active-blue: #0284c7;
+      /* tonos tenues para los países que "prenden" al azar */
+      --tono1: #f9c6c2; --tono2: #ffe0b3; --tono3: #d2f5c8;
+      --tono4: #c2ecf7; --tono5: #d7d0f7; --tono6: #ffd6ef;
     }
 
     * {
@@ -202,6 +205,50 @@
       fill: var(--accent-green) !important;
       stroke: #065f46 !important;
     }
+
+    /* países encendidos al azar en tonos tenues */
+    .land.brillo-1 { fill: var(--tono1); }
+    .land.brillo-2 { fill: var(--tono2); }
+    .land.brillo-3 { fill: var(--tono3); }
+    .land.brillo-4 { fill: var(--tono4); }
+    .land.brillo-5 { fill: var(--tono5); }
+    .land.brillo-6 { fill: var(--tono6); }
+
+    /* país del visitante */
+    .tu-pais {
+      fill: var(--accent-green) !important;
+      stroke: #065f46 !important;
+      filter: drop-shadow(0 0 4px rgba(16,185,129,.6));
+    }
+
+    /* marcador + anillos de la señal */
+    .signal-dot { fill: #ffffff; stroke: var(--accent-green); stroke-width: 1.5; pointer-events: none; }
+    .signal-ring {
+      fill: none;
+      stroke: var(--accent-green);
+      stroke-width: 1.4;
+      opacity: 0;
+      pointer-events: none;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ondular 2.4s ease-out infinite;
+    }
+    .signal-ring.r2 { animation-delay: 0.8s; }
+    .signal-ring.r3 { animation-delay: 1.6s; }
+    @keyframes ondular {
+      0%   { transform: scale(0.25); opacity: 0.9; }
+      100% { transform: scale(2.8);  opacity: 0; }
+    }
+
+    .signal-panel {
+      text-align: center;
+      margin-top: 0.6rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      min-height: 1.2rem;
+      letter-spacing: 0.04em;
+    }
+    .signal-panel .dato { color: var(--accent-green); font-weight: 700; }
 
     /* MATRIZ EXACTA DE LA ROSA DE LOS VIENTOS */
     .compass-wrapper {
@@ -442,6 +489,8 @@
       <canvas id="miRosa" width="84" height="84" title="Rosa de los Vientos"></canvas>
     </div>
 
+    <div class="signal-panel" id="panelSenal">Localizando señal…</div>
+
     <!-- FICHA Y MANIFIESTO -->
     <section class="info-card">
       <h2 class="card-title">
@@ -451,8 +500,8 @@
       <p class="card-sub" id="lista-paises">Esperando señales de registro...</p>
 
       <div class="manifesto">
-        <strong>MANIFIESTO PROVISIONAL</strong><br>
-        OMNIH es un protocolo para el resguardo de la memoria digital de interés Omnihistórico y de manera inmutable, conectando personas (teselas) georreferenciadas y garantizando procesos de preservación integral, con migración tecnológica continua.
+        <strong>MANIFIESTO</strong><br>
+        OMNIHISTORIA es un ecosistema/comunidad, en web.2, diseñado para el resguardo de la memoria digital de interés histórico, de manera inmutable, escrita por sus protagonistas, conectando personas (teselas) georreferenciadas, garantizando procesos de preservación integral, con migración tecnológica continua.
       </div>
 
       <div class="metrics-grid">
@@ -476,7 +525,7 @@
 
     <!-- ÁREA DE BLOG DINÁMICO -->
     <section class="blog-section">
-      <div class="blog-title" id="blog-section-title">Aportes Filosóficos y Ontológicos</div>
+      <div class="blog-title" id="blog-section-title">Historias Familiares, Ontología y Hermenéutica</div>
       <div class="blog-feed" id="blogFeed">
         <!-- Renderizado dinámico desde contenido.json -->
       </div>
@@ -485,14 +534,11 @@
     <!-- ACCESOS INFERIORES -->
     <div class="bottom-cta">
       <a href="/convenio" class="btn-cta-main">Solicitud institucional de convenio</a>
-      <!-- ===== INICIO ATAJO TEMPORAL A CARGA: PARA INUTILIZARLO, BORRA ESTAS 3 LÍNEAS (esta, el enlace y la de FIN) ===== -->
-      <a href="/carga" class="corporate-link" onclick="sessionStorage.setItem('omnih_atajo_carga','1')">Acceso Corporativo e Institucional (Convenios) →</a>
-      <!-- ===== FIN ATAJO TEMPORAL A CARGA ===== -->
     </div>
 
     <!-- PIE DE PÁGINA GLOBAL -->
     <footer>
-      <p id="footer-derechos">© 2026 Repositorio de Legado de la OMNIHISTORIA. Servicio Público Global.</p>
+      <p id="footer-derechos">© 2026 Repertorio de la OMNIHISTORIA. Ecosistema digital de uso Público, todos los derechos reservados.</p>
       <div class="footer-links">
         <a href="https://omnihistoria.org" target="_blank" rel="noopener">Portal Principal (.ORG)</a>
         <a href="https://omnihistoria.io" target="_blank" rel="noopener">Recursos (.IO)</a>
@@ -506,9 +552,7 @@
         <span style="font-size: 0.75rem; font-weight: 700; color: var(--accent-gold);" id="readerCategory">Categoría</span>
         <button type="button" class="btn-close-reader" id="btnCloseReader">&times;</button>
       </div>
-      <h3 style="font-size: 1.1rem; color: var(--text-dark); margin-bottom: 8px;" id="readerTitle">Título</h3>
-      <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 14px;" id="readerDate">Fecha</div>
-      <p style="font-size: 0.9rem; line-height: 1.6; color: #334155; white-space: pre-wrap;" id="readerBody">Cuerpo del artículo...</p>
+      <div id="readerContent"></div>
     </div>
 
           </div>
@@ -618,12 +662,51 @@
         });
       }
 
-      // 3. DATOS REALES: contenido.json (métricas y blog) y cartografía (globos), cada uno por separado
+      // 3. DATOS REALES: contenido.json (métricas) y cartografía (globos), cada uno por separado
+      let articulosJson = [];
       function crearEl(tag, clase, texto) {
         const el = document.createElement(tag);
         if (clase) el.className = clase;
         if (texto) el.textContent = String(texto);
         return el;
+      }
+
+      function actualizarContadorPaises() {
+        const numPaisesElem = document.getElementById('num-paises');
+        if (numPaisesElem) numPaisesElem.textContent = paisesRegistrados.length;
+        const listaSub = document.getElementById('lista-paises');
+        if (listaSub) {
+          listaSub.textContent = paisesRegistrados.length
+            ? `Señales vivas en ${paisesRegistrados.length} territorios soberanos.`
+            : 'Esperando señales de registro...';
+        }
+      }
+
+      // MÉTRICAS AUTOMÁTICAS: países desde Firestore (paises_registrados); MB y despliegues desde /api/metricas
+      async function cargarMetricas() {
+        const paises = (async () => {
+          try {
+            const { db } = await import('/js/firebase-init.js');
+            const fs = await import('https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js');
+            const snap = await fs.getDocs(fs.collection(db, 'paises_registrados'));
+            const lista = [];
+            snap.forEach(d => lista.push({ id: d.id }));
+            paisesRegistrados = lista;
+            actualizarContadorPaises();
+          } catch (e) { console.error('Métricas de países:', e); }
+        })();
+        const repo = (async () => {
+          try {
+            const r = await fetch('/api/metricas');
+            if (!r.ok) return;
+            const m = await r.json();
+            if (m && m.mb) {
+              document.getElementById('val-storage').textContent = m.mb >= 1024 ? `${(m.mb / 1024).toFixed(2)} GB` : `${m.mb.toFixed(1)} MB`;
+            }
+            if (m && m.despliegues) document.getElementById('val-deploy').textContent = m.despliegues;
+          } catch (e) { console.error('Métricas del repositorio:', e); }
+        })();
+        await Promise.all([paises, repo]);
       }
 
       function aplicarContenido(data) {
@@ -644,48 +727,116 @@
           }
         }
 
-        // Actualizar contador del DOM
-        let userRes = null;
-        try { userRes = localStorage.getItem('omnih_user_residence'); } catch (e) {}
-        const numPaisesElem = document.getElementById('num-paises');
-        if (numPaisesElem) numPaisesElem.textContent = paisesRegistrados.length;
-        const listaSub = document.getElementById('lista-paises');
-        if (listaSub) {
-          listaSub.textContent = userRes
-            ? `Señal activa desde nodo custodio: ${userRes}`
-            : `Señales vivas en ${paisesRegistrados.length} territorios soberanos.`;
-        }
+        actualizarContadorPaises();
 
-        // RENDERIZADO DEL BLOG DINÁMICO (texto seguro, sin HTML inyectado)
-        const blogFeed = document.getElementById('blogFeed');
-        if (blogFeed && data && Array.isArray(data.articulos)) {
-          blogFeed.innerHTML = '';
-          data.articulos.forEach(art => {
-            const card = document.createElement('article');
-            card.className = 'blog-card';
-
-            const meta = crearEl('div', 'blog-meta-row');
-            meta.appendChild(crearEl('span', 'blog-badge-cat', art.categoria || 'FILOSOFÍA'));
-            meta.appendChild(crearEl('span', '', art.fecha || ''));
-            card.appendChild(meta);
-            card.appendChild(crearEl('h3', 'blog-card-h3', art.titulo || ''));
-            card.appendChild(crearEl('p', 'blog-card-p', art.extracto || ''));
-
-            card.addEventListener('click', () => {
-              document.getElementById('readerCategory').textContent = art.categoria || 'DOCUMENTO';
-              document.getElementById('readerTitle').textContent = art.titulo || '';
-              document.getElementById('readerDate').textContent = `Publicado: ${art.fecha || ''}`;
-              document.getElementById('readerBody').textContent = art.cuerpo || art.extracto || '';
-              document.getElementById('modalReader').classList.add('active');
-            });
-            blogFeed.appendChild(card);
-          });
-        }
+        // El blog ahora se lee de Firestore (cargarBlog). Lo que hubiera en contenido.json queda solo como respaldo.
+        articulosJson = (data && Array.isArray(data.articulos)) ? data.articulos : [];
       }
 
-      // RENDERIZADO D3 CON SU EXACTA GEOMETRÍA ORIGINAL
+      // BLOG: artículos desde Firestore (colección "articulos"); respaldo: contenido.json
+      async function cargarBlog() {
+        const blogFeed = document.getElementById('blogFeed');
+        if (!blogFeed) return;
+        let lista = [];
+        let mod = null;
+        try {
+          mod = await import('/js/blog.js');
+          const { db } = await import('/js/firebase-init.js');
+          const fs = await import('https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js');
+          const snap = await fs.getDocs(fs.query(fs.collection(db, 'articulos'), fs.orderBy('fecha', 'desc')));
+          snap.forEach(d => lista.push(d.data()));
+        } catch (e) { console.error('Blog desde Firestore:', e); }
+        if (!lista.length) lista = articulosJson;
+        if (!lista.length) return;
+        try { if (!mod) mod = await import('/js/blog.js'); } catch (e) { console.error('blog.js:', e); return; }
+        blogFeed.textContent = '';
+        lista.forEach(art => {
+          blogFeed.appendChild(mod.crearTarjeta(art, () => {
+            document.getElementById('readerCategory').textContent = art.categoria || 'DOCUMENTO';
+            mod.pintarLector(art, document.getElementById('readerContent'));
+            const m = document.getElementById('modalReader');
+            m.classList.add('active');
+            m.scrollTop = 0;
+          }));
+        });
+      }
+
+      // ===== HEMISFERIOS GIRATORIOS + PAÍS DEL VISITANTE =====
+      const CONFIG = {
+        duracionGiro: 6500,   // ms de rotación hasta detenerse
+        giroTotal: 720,       // grados del giro inicial (2 vueltas)
+        ajustePais: 1000      // ms para recentrar sobre el país al terminar
+      };
+
+      // El mapa (world-atlas) identifica países con código NUMÉRICO ISO;
+      // Vercel entrega letras (VE). Esta tabla convierte letras → número.
+      const ISO2_A_NUM = {
+        AF:'004',AL:'008',DZ:'012',AO:'024',AR:'032',AM:'051',AU:'036',AT:'040',AZ:'031',
+        BS:'044',BD:'050',BY:'112',BE:'056',BZ:'084',BJ:'204',BT:'064',BO:'068',BA:'070',
+        BW:'072',BR:'076',BN:'096',BG:'100',BF:'854',BI:'108',KH:'116',CM:'120',CA:'124',
+        CF:'140',TD:'148',CL:'152',CN:'156',CO:'170',CG:'178',CD:'180',CR:'188',CI:'384',
+        HR:'191',CU:'192',CY:'196',CZ:'203',DK:'208',DJ:'262',DO:'214',EC:'218',EG:'818',
+        SV:'222',GQ:'226',ER:'232',EE:'233',SZ:'748',ET:'231',FK:'238',FJ:'242',FI:'246',
+        FR:'250',GA:'266',GM:'270',GE:'268',DE:'276',GH:'288',GR:'300',GL:'304',GT:'320',
+        GN:'324',GW:'624',GY:'328',HT:'332',HN:'340',HU:'348',IS:'352',IN:'356',ID:'360',
+        IR:'364',IQ:'368',IE:'372',IL:'376',IT:'380',JM:'388',JP:'392',JO:'400',KZ:'398',
+        KE:'404',KW:'414',KG:'417',LA:'418',LV:'428',LB:'422',LS:'426',LR:'430',LY:'434',
+        LT:'440',LU:'442',MG:'450',MW:'454',MY:'458',ML:'466',MR:'478',MX:'484',MD:'498',
+        MN:'496',ME:'499',MA:'504',MZ:'508',MM:'104',NA:'516',NP:'524',NL:'528',NC:'540',
+        NZ:'554',NI:'558',NE:'562',NG:'566',KP:'408',MK:'807',NO:'578',OM:'512',PK:'586',
+        PA:'591',PG:'598',PY:'600',PE:'604',PH:'608',PL:'616',PT:'620',PR:'630',QA:'634',
+        RO:'642',RU:'643',RW:'646',SA:'682',SN:'686',RS:'688',SL:'694',SK:'703',SI:'705',
+        SB:'090',SO:'706',ZA:'710',KR:'410',SS:'728',ES:'724',LK:'144',SD:'729',SR:'740',
+        SE:'752',CH:'756',SY:'760',TW:'158',TJ:'762',TZ:'834',TH:'764',TL:'626',TG:'768',
+        TT:'780',TN:'788',TR:'792',TM:'795',UG:'800',UA:'804',AE:'784',GB:'826',US:'840',
+        UY:'858',UZ:'860',VU:'548',VE:'862',VN:'704',EH:'732',YE:'887',ZM:'894',ZW:'716',
+        AQ:'010',TF:'260',PS:'275'
+      };
+
+      // Normaliza cualquier id (número, "VE", "862") a "862"
+      function aNumerico(id) {
+        const s = String(id).toUpperCase();
+        return ISO2_A_NUM[s] || s.padStart(3, '0');
+      }
+
+      const tonos = ["brillo-1","brillo-2","brillo-3","brillo-4","brillo-5","brillo-6"];
+      let miPaisNum = null, miPaisNombre = "";
+
+      function esRegistrado(d) {
+        const n = aNumerico(d.id);
+        return paisesRegistrados.some(p => aNumerico(p.id) === n);
+      }
+
+      // Clase base de cada país: visitante > registrado > normal
+      function claseBase(d) {
+        if (miPaisNum && aNumerico(d.id) === miPaisNum) return "land tu-pais";
+        return "land" + (esRegistrado(d) ? " country-active" : "");
+      }
+
+      function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+
+      // ---- País del visitante: lo entrega Vercel en /api/pais ----
+      async function detectarPais() {
+        const q = new URLSearchParams(location.search); // prueba: ?pais=JP
+        if (q.get("pais")) return { codigo: q.get("pais").toUpperCase() };
+        try {
+          const r = await fetch("/api/pais", { cache: "no-store" });
+          if (r.ok) {
+            const j = await r.json();
+            if (j && j.codigo) return { codigo: String(j.codigo).toUpperCase() };
+          }
+        } catch (e) { /* sin dato: los globos giran sin resaltar */ }
+        return null;
+      }
+
+      function nombreEs(codigo) {
+        try { return new Intl.DisplayNames(['es'], { type: 'region' }).of(codigo) || codigo; }
+        catch (e) { return codigo; }
+      }
+
       function dibujarGlobos(world) {
         const countries = topojson.feature(world, world.objects.countries);
+        const globes = [];
 
         function renderGlobe(containerId, centerLon) {
           const width = 210, height = 210;
@@ -702,34 +853,160 @@
             .attr("width", "100%")
             .attr("height", "100%");
 
-          svg.append("circle")
+          const gEstatico = svg.append("g");
+          const gPaises = svg.append("g");
+          const gSenal = svg.append("g");
+
+          gEstatico.append("circle")
             .attr("cx", width / 2).attr("cy", height / 2).attr("r", radius)
             .attr("class", "sphere");
 
-          svg.append("path")
+          const grat = gEstatico.append("path")
             .datum(d3.geoGraticule()())
-            .attr("class", "graticule")
-            .attr("d", path);
+            .attr("class", "graticule");
 
-          svg.selectAll("path.land")
+          const selPaises = gPaises.selectAll("path.land")
             .data(countries.features)
             .enter().append("path")
-            .attr("class", d => {
-              const dIdStr = String(d.id).padStart(3, '0');
-              const estaActivo = paisesRegistrados.some(p => {
-                const pidStr = String(p.id).padStart(3, '0');
-                return pidStr === dIdStr || String(p.id) === String(d.id);
-              });
-              return `land ${estaActivo ? 'country-active' : ''}`;
-            })
-            .attr("id", d => `country-${d.id}`)
-            .attr("d", path)
-            .append("title")
+            .attr("class", claseBase)
+            .attr("id", d => `country-${containerId.replace('#', '')}-${d.id}`);
+
+          selPaises.append("title")
             .text(d => d.properties?.name || `Territorio #${d.id}`);
+
+          const globe = { path, projection, centerLon, selPaises, grat, gSenal, giroExtra: 0 };
+          globes.push(globe);
+          redibujar(globe);
+          return globe;
         }
 
-        renderGlobe("#map-west", -85);
-        renderGlobe("#map-east", 30);
+        function redibujar(g) {
+          g.projection.rotate([-g.centerLon + g.giroExtra, 0, 0]);
+          g.grat.attr("d", g.path);
+          g.selPaises.attr("d", g.path);
+        }
+
+        // Occidental en -85 y oriental en 95: 180° de diferencia, cubren todo el planeta
+        const gOcc = renderGlobe("#map-west", -85);
+        const gOri = renderGlobe("#map-east", 95);
+
+        // ---------- 1) Giro con frenado suave; la rosa gira junto con los hemisferios ----------
+        function girarYDetener(alTerminar) {
+          const rosa = document.getElementById('miRosa');
+          if (rosa) rosa.style.transition = 'none';
+          const t0 = performance.now();
+          function frame(now) {
+            const t = Math.min((now - t0) / CONFIG.duracionGiro, 1);
+            const giro = easeOutCubic(t) * CONFIG.giroTotal;
+            globes.forEach(g => { g.giroExtra = giro; redibujar(g); });
+            if (rosa) rosa.style.transform = `rotate(${giro}deg)`;
+            if (t < 1) requestAnimationFrame(frame);
+            else {
+              if (rosa) { rosa.style.transform = 'rotate(0deg)'; rosa.style.transition = ''; }
+              alTerminar();
+            }
+          }
+          requestAnimationFrame(frame);
+        }
+
+        // ---------- 2) Recentrar el globo visible sobre el país ----------
+        function puntoVisible(lon, lat, centerLon) {
+          const d = (lon - centerLon) * Math.PI / 180;
+          return Math.cos(d) * Math.cos(lat * Math.PI / 180) > 0;
+        }
+
+        function recentrarEn(g, lon, lat, duracion) {
+          return new Promise(res => {
+            const r0 = g.projection.rotate();
+            const r1 = [-lon, -lat];
+            // camino corto: evita desenrollar las vueltas del giro inicial
+            const delta = ((r1[0] - r0[0] + 540) % 360) - 180;
+            const t0 = performance.now();
+            function frame(now) {
+              const t = Math.min((now - t0) / duracion, 1);
+              const e = easeOutCubic(t);
+              g.projection.rotate([r0[0] + delta * e, r0[1] + (r1[1] - r0[1]) * e]);
+              g.grat.attr("d", g.path);
+              g.selPaises.attr("d", g.path);
+              if (t < 1) requestAnimationFrame(frame); else res();
+            }
+            requestAnimationFrame(frame);
+          });
+        }
+
+        // ---------- 3) Señal: marcador + anillos pulsantes ----------
+        function lanzarSenal(g, lon, lat) {
+          const p = g.projection([lon, lat]);
+          if (!p) return;
+          g.gSenal.append("circle")
+            .attr("class", "signal-dot").attr("cx", p[0]).attr("cy", p[1]).attr("r", 3);
+          [1, 2, 3].forEach(i => {
+            g.gSenal.append("circle")
+              .attr("class", "signal-ring r" + i)
+              .attr("cx", p[0]).attr("cy", p[1]).attr("r", 7);
+          });
+        }
+
+        // ---------- 4) Países que se encienden en tonos tenues ----------
+        function encenderPaisesAlAzar() {
+          setInterval(() => {
+            const f = countries.features[Math.floor(Math.random() * countries.features.length)];
+            if (!f || (miPaisNum && aNumerico(f.id) === miPaisNum) || esRegistrado(f)) return;
+            const tono = tonos[Math.floor(Math.random() * tonos.length)];
+            globes.forEach(g => g.selPaises.filter(d => d === f).attr("class", "land " + tono));
+            setTimeout(() => {
+              globes.forEach(g => g.selPaises.filter(d => d === f).attr("class", claseBase));
+            }, 2500 + Math.random() * 2000);
+          }, 650);
+        }
+
+        // ---------- 5) Conexión con el dato del registro ----------
+        // Uso: Hemisferios.conectarUsuario({ nombre: "Ana" })
+        function conectarUsuario(datos) {
+          const panel = document.getElementById("panelSenal");
+          const n = datos && (datos.nombre || datos.name);
+          if (panel && n && miPaisNombre) {
+            panel.textContent = '';
+            panel.append('Señal conectada con ');
+            panel.appendChild(crearEl('span', 'dato', n));
+            panel.append(' desde ');
+            panel.appendChild(crearEl('span', 'dato', miPaisNombre));
+          }
+        }
+        window.Hemisferios = { conectarUsuario };
+
+        // ---------- Arranque ----------
+        (async function iniciar() {
+          const panel = document.getElementById("panelSenal");
+          const visitante = await detectarPais();
+          const numero = visitante ? aNumerico(visitante.codigo) : null;
+          const feature = numero ? countries.features.find(f => aNumerico(f.id) === numero) : null;
+
+          if (feature) {
+            miPaisNum = numero;
+            miPaisNombre = nombreEs(visitante.codigo);
+          }
+
+          girarYDetener(async () => {
+            if (!feature) {
+              if (panel) panel.textContent = "Ubicación no disponible";
+              return;
+            }
+            const [lon, lat] = d3.geoCentroid(feature);
+            const destino = puntoVisible(lon, lat, gOcc.centerLon) ? gOcc : gOri;
+            await recentrarEn(destino, lon, lat, CONFIG.ajustePais);
+
+            destino.selPaises.filter(d => aNumerico(d.id) === miPaisNum).attr("class", "land tu-pais");
+            lanzarSenal(destino, lon, lat);
+            if (panel) {
+              panel.textContent = '';
+              panel.append('Señal detectada en ');
+              panel.appendChild(crearEl('span', 'dato', miPaisNombre));
+            }
+          });
+
+          encenderPaisesAlAzar();
+        })();
       }
 
       // Primero el contenido (blog y métricas), después el mapa: si el mapa falla, el blog igual aparece
@@ -737,7 +1014,7 @@
       const cargarMapa = fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(r => r.json());
 
       cargarContenido
-        .then(data => { aplicarContenido(data); return cargarMapa; })
+        .then(async data => { aplicarContenido(data); cargarBlog(); await cargarMetricas(); return cargarMapa; })
         .then(world => dibujarGlobos(world))
         .catch(err => { console.error('Error en carga cartográfica:', err); });
 
