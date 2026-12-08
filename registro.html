@@ -529,7 +529,15 @@
 
     try {
       // Registrar en Firebase y Firestore guardando tipo y entidad institucional
+      // País por Vercel (sin pedirlo a la persona); si no hay dato, el registro sigue igual
+      let pais = '';
+      try {
+        const rp = await fetch('/api/pais', { cache: 'no-store' });
+        if (rp.ok) { const j = await rp.json(); if (j && j.codigo) pais = String(j.codigo).toUpperCase(); }
+      } catch (_) {}
+
       await registrarPersona(payload.email, payload.password, {
+        pais: pais,
         username: payload.username,
         territorio: payload.territorio,
         tipo: payload.tipo,
