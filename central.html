@@ -245,7 +245,14 @@
     .drawer-menu li a:hover { background-color: var(--accent-blue-light); color: var(--accent-blue); }
     .btn-logout { display: block; width: 100%; padding: 12px; text-align: center; background-color: #f8fafc; border: 1px solid var(--border-color); border-radius: 6px; color: var(--alert-red); font-size: 0.85rem; font-weight: 700; cursor: pointer; }
 
-    footer { padding: 14px 20px; background: #ffffff; border-top: 1px solid var(--border-color); text-align: center; font-size: 0.75rem; color: var(--text-muted); }
+    .pie-enlaces { background: #000000; padding: 18px 20px; padding-left: max(20px, calc((100vw - 850px) / 2 + 20px)); display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 12px; }
+    .pie-enlaces a { color: #ffffff; font-size: 0.82rem; font-weight: 600; text-decoration: none; }
+    .pie-enlaces a:hover { color: var(--accent-gold); text-decoration: underline; }
+    footer { padding: 14px 20px calc(14px + env(safe-area-inset-bottom, 0px)); background: #ffffff; text-align: center; font-size: 0.75rem; line-height: 1.45; color: var(--text-muted); }
+    footer a { display: inline-block; margin-top: 8px; font-weight: 700; color: var(--accent-blue); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    footer .pie-baja { display: inline-block; margin: 8px 0 0 10px; padding: 0; background: none; border: none; font: inherit; font-weight: 700; color: var(--accent-blue); cursor: pointer; }
+    footer .pie-baja:hover { text-decoration: underline; }
 
     @media (min-width: 720px) {
       .comandos { grid-template-columns: repeat(4, 1fr); }
@@ -349,7 +356,7 @@
       </ul>
     </div>
     <div>
-      <button type="button" class="btn-logout" data-salir>Cerrar Sesión Soberana</button>
+      <button type="button" class="btn-logout" data-salir>Cerrar sesión</button>
     </div>
   </aside>
 
@@ -673,7 +680,19 @@
     <div id="hojaCuerpo"></div>
   </section>
 
-  <footer>© 2026 Repertorio de Legado de la OMNIHISTORIA. Servicio comunitario (DAO) de uso Público Global, todos los derechos reservados.</footer>
+  <nav class="pie-enlaces" aria-label="Enlaces legales y de contacto">
+    <a href="terms.html">Condiciones de uso</a>
+    <a href="privacy.html">Política de Privacidad</a>
+    <a href="mailto:contacomnih@proton.me">Contacto</a>
+    <a href="mailto:reportomnih@proton.me">Reporte</a>
+  </nav>
+
+  <footer>
+    © 2026 Repertorio de la OMNIHISTORIA. Ecosistema digital de uso Público, todos los derechos reservados.
+    <br>
+    <a href="https://omnihistoria-web.vercel.app/" target="_blank" rel="noopener">Portal Principal (.ORG)</a>
+<button type="button" class="pie-baja" id="btnBaja">Darme de baja</button>
+</footer>
 
   <div class="modal-fondo" id="encModal" hidden>
     <div class="enc-caja" role="dialog" aria-label="Encuadre de la imagen">
@@ -2728,6 +2747,12 @@
   </script>
   <script src="js/ia-config.js"></script>
   <script type="module" src="js/sesion.js"></script>
+  <script type="module">
+    import { abrirBaja } from "./js/baja.js";
+    document.getElementById('btnBaja').addEventListener('click', function () {
+      abrirBaja();
+    });
+  </script>
 <style>
 .gtranslate_wrapper{position:fixed;top:8px;right:calc(max(20px, (100vw - 850px) / 2) + 52px);z-index:9999;}
 .gtranslate_wrapper select{max-width:130px;}
