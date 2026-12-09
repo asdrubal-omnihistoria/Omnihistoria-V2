@@ -55,7 +55,7 @@
       background: var(--card-bg);
       border-radius: 24px;
       border: 1px solid var(--border-color);
-      padding: 1.25rem 1rem;
+      padding: 1.25rem 1rem 0;
       box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
       overflow: hidden;
       position: relative;
@@ -414,25 +414,40 @@
     }
     .corporate-link:hover { color: var(--active-blue); }
 
+    .pie-enlaces {
+      background: #000000;
+      margin: 1.5rem -1rem 0;
+      padding: 18px 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 12px;
+    }
+    .pie-enlaces a {
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .pie-enlaces a:hover { color: var(--accent-gold); text-decoration: underline; }
     footer {
-      margin-top: 1.5rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border-color);
+      margin: 0 -1rem;
+      padding: 14px 1rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
+      background: #ffffff;
       text-align: center;
       font-size: 0.7rem;
+      line-height: 1.45;
       color: var(--text-muted);
     }
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 6px;
-    }
-    .footer-links a {
-      color: var(--accent-gold);
+    footer a {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--active-blue);
       text-decoration: none;
       font-weight: 700;
     }
+    footer a:hover { text-decoration: underline; }
   </style>
   </head>
 
@@ -536,11 +551,16 @@
     </div>
 
     <!-- PIE DE PÁGINA GLOBAL -->
+    <nav class="pie-enlaces" aria-label="Enlaces legales y de contacto">
+    <a href="/terms">Condiciones de uso</a>
+    <a href="/privacy">Política de Privacidad</a>
+    <a href="mailto:contacomnih@proton.me">Contacto</a>
+    <a href="mailto:reportomnih@proton.me">Reporte</a>
+    </nav>
     <footer>
-      <p id="footer-derechos">© 2026 Repertorio de la OMNIHISTORIA. Ecosistema digital de uso Público, todos los derechos reservados.</p>
-      <div class="footer-links">
-        <a href="https://omnihistoria-web.vercel.app/" target="_blank" rel="noopener">Portal Principal (.ORG)</a>
-      </div>
+    © 2026 Repertorio de la OMNIHISTORIA. Ecosistema digital de uso Público, todos los derechos reservados.
+    <br>
+    <a href="https://omnihistoria-web.vercel.app/" target="_blank" rel="noopener">Portal Principal (.ORG)</a>
     </footer>
 
     <!-- MODAL DE LECTURA DE ARTÍCULOS -->
