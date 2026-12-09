@@ -18,7 +18,7 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
     body { background: var(--bg-canvas); color: var(--text-dark); display: flex; justify-content: center; align-items: stretch; min-height: 100vh; min-height: 100dvh; padding: 0; }
-    .container { background-color: var(--card-bg); width: 100%; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; position: relative; padding: calc(1.5rem + env(safe-area-inset-top, 0px)) 1.25rem calc(1.5rem + env(safe-area-inset-bottom, 0px)); }
+    .container { background-color: var(--card-bg); width: 100%; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; position: relative; padding: calc(1.5rem + env(safe-area-inset-top, 0px)) 1.25rem 0; }
     .top-navbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
     .brand-logo-link { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
     .dna-box { width: 32px; height: 44px; display: flex; justify-content: center; align-items: center; flex-shrink: 0; }
@@ -58,10 +58,15 @@
     .exito { display: none; text-align: center; padding: 30px 4px; }
     .exito h2 { font-size: 1.2rem; color: var(--accent-gold); margin-bottom: 12px; }
     .exito p { color: var(--text-muted); line-height: 1.6; font-size: 0.9rem; margin-bottom: 12px; }
-    .pie { margin-top: auto; padding-top: 20px; text-align: center; color: var(--text-muted); font-size: 0.72rem; }
+    .pie-enlaces { margin: auto -1.25rem 0; border-top: 20px solid #ffffff; background: #000000; background-clip: padding-box; padding: 18px 1.25rem; display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 12px; }
+    .pie-enlaces a { color: #ffffff; font-size: 0.82rem; font-weight: 600; text-decoration: none; }
+    .pie-enlaces a:hover { color: var(--accent-gold); text-decoration: underline; }
+    .pie-legal { background: #ffffff; text-align: center; font-size: 0.72rem; line-height: 1.45; color: var(--text-muted); padding: 14px 0.25rem calc(1.5rem + env(safe-area-inset-bottom, 0px)); }
+    .pie-legal a { display: inline-block; margin-top: 8px; font-weight: 700; color: var(--active-blue); text-decoration: none; }
+    .pie-legal a:hover { text-decoration: underline; }
     @media (min-width: 600px) {
       body { align-items: center; padding: 1rem; }
-      .container { max-width: 480px; min-height: 0; border-radius: 24px; border: 1px solid var(--border-color); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05); padding: 1.5rem 1.25rem; }
+      .container { max-width: 480px; min-height: 0; border-radius: 24px; border: 1px solid var(--border-color); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05); padding: 1.5rem 1.25rem 0; }
     }
   </style>
 </head>
@@ -285,7 +290,17 @@
 
   </main>
 
-  <p class="pie">OMNIH · Omnihistoria</p>
+<nav class="pie-enlaces" aria-label="Enlaces legales y de contacto">
+<a href="terms.html">Condiciones de uso</a>
+<a href="privacy.html">Política de Privacidad</a>
+<a href="mailto:contacomnih@proton.me">Contacto</a>
+<a href="mailto:reportomnih@proton.me">Reporte</a>
+</nav>
+<footer class="pie-legal">
+© 2026 Repertorio de la OMNIHISTORIA. Ecosistema digital de uso Público, todos los derechos reservados.
+<br>
+<a href="https://omnihistoria-web.vercel.app/" target="_blank" rel="noopener">Portal Principal (.ORG)</a>
+</footer>
 
 </div>
 
