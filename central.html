@@ -2204,9 +2204,10 @@
       verChat('conv'); refrescarConv();
       desuscribirConv = F.onSnapshot(F.query(F.collection(F.db, 'salas', x.id, 'mensajes'), F.orderBy('fecha', 'desc'), F.limit(150)), function (q) {
         var arr = []; q.forEach(function (d) { arr.push(d.data()); }); arr.reverse(); pintarMensajes(arr);
-      }, function () {
+      }, function (err) {
+        try { console.error('chat mensajes:', err); } catch (e) {}
         $('convMsgs').textContent = '';
-        $('convMsgs').appendChild(h('p', { class: 'chat-nota', text: 'No se pudieron leer los mensajes. Revise su conexión o que estén publicadas las reglas del chat en Firestore.' }));
+        $('convMsgs').appendChild(h('p', { class: 'chat-nota', text: 'No se pudieron leer los mensajes. Revise su conexión o que estén publicadas las reglas del chat en Firestore. [Código: ' + ((err && err.code) || 'sin código') + ' / ' + ((err && err.message) || '') .slice(0, 160) + ']' }));
       });
       $('chatConv').scrollIntoView({ block: 'nearest' });
     }
