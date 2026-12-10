@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de Privacidad | OMNIHISTORIA</title>
+<!--
+  privacy.html - Política de Privacidad de la OMNIHISTORIA (v1.8, versión beta en castellano).
+  Complementa terms.html. El texto jurídico definitivo será la versión en inglés (privacy.html).
+-->
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b22; --text:#d7dde5; --muted:#8b96a5;
+    --accent:#c9a54b; --line:#2a313c;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#f6f4ee; --panel:#ffffff; --text:#1d232b; --muted:#5b6674;
+           --accent:#8a6a14; --line:#ddd7c8; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font-family:Georgia,"Times New Roman",serif;line-height:1.65;font-size:17px}
+  header.top{padding:28px 20px 12px;text-align:center;border-bottom:1px solid var(--line)}
+  header.top .brand{letter-spacing:.35em;font-weight:bold;color:var(--accent);font-size:15px}
+  header.top h1{margin:8px 0 4px;font-size:30px}
+  header.top .meta{color:var(--muted);font-size:14px}
+  nav.links{margin-top:10px;font-size:14px}
+  nav.links a{color:var(--accent);margin:0 8px;text-decoration:none}
+  nav.links a:hover{text-decoration:underline}
+  main{max-width:860px;margin:0 auto;padding:24px 20px 60px}
+  .box{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);
+       border-radius:6px;padding:16px 18px;margin:18px 0}
+  .box h2,.box h3{margin-top:0}
+  .caps{text-transform:uppercase;font-size:15px;line-height:1.55}
+  h2{margin-top:38px;font-size:22px;border-bottom:1px solid var(--line);padding-bottom:6px;color:var(--accent)}
+  h3{font-size:18px;margin-bottom:4px}
+  p,li{margin:8px 0}
+  ul,ol{padding-left:24px}
+  a{color:var(--accent)}
+  .toc{columns:2;column-gap:30px;font-size:15px}
+  @media (max-width:640px){.toc{columns:1} body{font-size:16px}}
+  .toc a{text-decoration:none}
+  .toc li{break-inside:avoid}
+  footer{border-top:1px solid var(--line);text-align:center;padding:22px 16px;color:var(--muted);font-size:14px}
+  footer p{margin:6px 0}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">OMNIHISTORIA</div>
+  <h1>Política de Privacidad</h1>
+  <div class="meta">Versión 1.8 (Beta Consolidada) &middot; Última actualización: 10 de diciembre de 2026</div>
+  <nav class="links">
+    <a href="/">Inicio</a>
+    <a href="/terms">Términos de Uso</a>
+  </nav>
+</header>
+
+<main>
+
+<div class="box">
+  <h2>Resumen en lenguaje claro</h2>
+  <p><em>Este resumen facilita la lectura y no sustituye la Política íntegra que sigue. Esta Política complementa los <a href="/terms">Términos de Uso</a> y forma parte integrante de ellos.</em></p>
+  <ul>
+    <li><strong>Tus datos personales son tuyos.</strong> OMNIHISTORIA no toma datos personales para fines comerciales ni los vende, alquila o cede jamás.</li>
+    <li><strong>Para qué participas:</strong> para elaborar y publicar información de uso público, de interés historiográfico, filosófico, hermenéutico e iconográfico, que construya experiencias, valores, enseñanzas y ejemplos para las generaciones futuras.</li>
+    <li><strong>La Comunidad solo regenta y ejerce contraloría externa</strong> sobre la herramienta OMNIHISTORIA; la responsabilidad de lo que se afirma y publica es de quien lo afirma y publica.</li>
+    <li><strong>Privacidad por defecto.</strong> Solo es visible lo que tú designas expresamente como Contenido Público; todo lo demás permanece no publicado.</li>
+    <li><strong>Sin contenido público en Beta.</strong> Durante la fase Beta no está habilitada la publicación: todo permanece no publicado (Sección 6).</li>
+    <li><strong>Mínimo técnico indispensable.</strong> Solo tratamos los datos técnicos mínimos necesarios para el acceso, la trazabilidad de invitaciones, el sellado criptográfico y las funciones que tú actives.</li>
+    <li><strong>Sin publicidad ni perfilado comercial.</strong></li>
+    <li><strong>Lo público es público y los sellos son permanentes.</strong> El Contenido Público, cuando se habilite en fases futuras, circulará bajo licencia <strong>Creative Commons CC BY-NC-ND 4.0</strong> (sin modificaciones ni uso comercial), aunque puede ser copiado o indexado por terceros, y los sellos criptográficos están diseñados para perdurar.</li>
+    <li><strong>Prohibida la suplantación y revisión preventiva con IA.</strong> Contamos con un protocolo rápido de denuncia y con revisión automatizada («Contraloría») antes de hacer público un registro, una vez habilitada la publicación.</li>
+    <li><strong>Menores excluidos en Beta.</strong> No se admite el registro ni el envío de datos de menores de edad durante esta fase.</li>
+  </ul>
+</div>
+
+<h2 style="margin-top:28px">Índice</h2>
+<ol class="toc">
+  <li><a href="#p1">Alcance y relación con los Términos de Uso</a></li>
+  <li><a href="#p2">Compromisos fundamentales</a></li>
+  <li><a href="#p3">Roles y responsabilidad sobre los datos</a></li>
+  <li><a href="#p4">Categorías de datos tratados</a></li>
+  <li><a href="#p5">Finalidades y bases jurídicas</a></li>
+  <li><a href="#p6">No publicado y público: tu decisión</a></li>
+  <li><a href="#p7">Ausencia de venta, publicidad y perfilado</a></li>
+  <li><a href="#p8">Proveedores externos y encargados técnicos</a></li>
+  <li><a href="#p9">Transferencias internacionales de datos</a></li>
+  <li><a href="#p10">Inteligencia artificial y tratamiento de textos</a></li>
+  <li><a href="#p11">Conservación y naturaleza de los sellos</a></li>
+  <li><a href="#p12">Tus derechos y opciones</a></li>
+  <li><a href="#p13">Seguridad de la información</a></li>
+  <li><a href="#p14">Protección de menores</a></li>
+  <li><a href="#p15">Datos de terceras personas en tu Contenido</a></li>
+  <li><a href="#p16">Cookies y almacenamiento local del navegador</a></li>
+  <li><a href="#p17">Suplantación y protección de la identidad</a></li>
+  <li><a href="#p18">Revisión previa a publicación (IA «Contraloría»)</a></li>
+  <li><a href="#p19">Cambios en esta Política</a></li>
+  <li><a href="#p20">Contacto y delegado de reportes</a></li>
+</ol>
+
+<section id="p1">
+<h2>1. Alcance y relación con los Términos de Uso</h2>
+<p>La presente Política de Privacidad (la «Política») explica cómo se tratan los datos personales en relación con OMNIHISTORIA (la «Plataforma») y la comunidad contralora (la «Comunidad»). Complementa los Términos de Uso y forma parte integral de ellos.</p>
+<p>En materia de datos personales prevalecerá esta Política; en todo lo demás, prevalecerán los Términos de Uso.</p>
+<p>Al registrarte, aceptar una invitación, acceder a la Plataforma o aportar Contenido, aceptas esta Política.</p>
+</section>
+
+<section id="p2">
+<h2>2. Compromisos fundamentales</h2>
+<p>Los datos personales pertenecen exclusivamente al Participante. La Comunidad no toma datos personales para fines propios, no los vende, alquila, licencia, intercambia ni monetiza, y únicamente hace visible aquello que el Participante decide designar como público.</p>
+<p>La OMNIHISTORIA, como conjunto de herramientas digitales, y su comunidad contralora son entidades distintas; esta última actúa ad honórem y sin fines de lucro, orientada a la preservación histórica y cultural, y no es un intermediario de datos.</p>
+<p><strong>Finalidad.</strong> Quien participa lo hace para elaborar y publicar información de uso público, de interés historiográfico, filosófico, hermenéutico e iconográfico, con la que puedan construirse experiencias, valores, enseñanzas y ejemplos para las generaciones futuras.</p>
+<p><strong>Función de la Comunidad.</strong> La Comunidad de la Omnihistoria tiene fundamentalmente función contralora, con un objetivo estructural y razón primordial: la preservación de la data, sus crónicas, relatos y reseñas. Sus integrantes se reconocen al generar una identidad y un orgullo por sus ancestros, su descendencia y su esfuerzo personal de superación, sus acciones filantrópicas y su interacción social.</p>
+<p><strong>Rol de la Comunidad.</strong> La Comunidad únicamente regenta y ejerce contraloría externa sobre las herramientas de la OMNIHISTORIA. No es autora, editora ni garante de lo que los Participantes afirman o publican, que es responsabilidad exclusiva de quien lo afirma y publica. Se entiende taxativamente que cada Participante o grupo de Participantes es una entidad externa que hace uso de una herramienta de uso público.</p>
+</section>
+
+<section id="p3">
+<h2>3. Roles y responsabilidad sobre los datos</h2>
+<ol type="a">
+  <li>El Participante es el origen y decisor principal respecto de todo dato personal incorporado en su Contenido: qué aportar, qué mantener no publicado y qué hacer público.</li>
+  <li>La Comunidad únicamente regenta la herramienta OMNIHISTORIA y ejerce sobre ella, en fases Alfa y Beta, una contraloría externa, indirecta y no vinculante. El almacenamiento, sellado y preservación del Contenido los ejecuta la herramienta siguiendo las instrucciones del Participante, tratando únicamente los datos mínimos indispensables para operar la Plataforma.</li>
+  <li>Eres exclusivamente responsable de la licitud de los datos personales que introduzcas, incluidos los referentes a terceras personas (véase la Sección 15).</li>
+</ol>
+</section>
+
+<section id="p4">
+<h2>4. Categorías de datos tratados</h2>
+<p>Según las herramientas que utilices dentro de la Plataforma en fase Beta, pueden tratarse las siguientes categorías de datos:</p>
+<ul>
+  <li><strong>Contenido aportado:</strong> relatos, textos biográficos, documentos, metadatos y demás información que decidas incorporar o someter a sellado. Durante la fase Beta, según el módulo utilizado, los archivos originales pueden permanecer localmente en tu dispositivo mientras la Plataforma conserva los metadatos, el texto enviado a módulos activos y los registros de sello.</li>
+  <li><strong>Datos mínimos de cuenta y acceso:</strong> nombre o alias de registro, correo electrónico, credenciales de autenticación (gestionadas mediante proveedores de autenticación) e identificador de la invitación mediante la cual ingresaste.</li>
+  <li><strong>Datos institucionales</strong> (únicamente en solicitudes de convenio institucional): denominación de la entidad, sitio web oficial, correo institucional, nombre y cargo del representante, teléfono, país, identificación legal y dirección aportada.</li>
+  <li><strong>Registros de sello e integridad:</strong> huellas criptográficas (hashes SHA-256), marcas de tiempo (<em>timestamps</em>) y metadatos de verificación. Estos registros no contienen el texto legible de archivos no publicados.</li>
+  <li><strong>Datos técnicos y de seguridad:</strong> registros técnicos básicos generados por los proveedores de alojamiento y seguridad (dirección IP, registros de acceso y diagnóstico) estrictamente necesarios para proteger la Plataforma frente a ataques y abusos.</li>
+  <li><strong>Comunicaciones y reportes:</strong> mensajes enviados a través de los canales de contacto o denuncias.</li>
+  <li><strong>Entradas en funciones de Inteligencia Artificial:</strong> textos que introduzcas activamente en los asistentes de bienvenida, organización narrativa o revisión previa a publicación (véase la Sección 10).</li>
+</ul>
+<p>No solicitamos intencionadamente categorías especiales de datos sensibles (salud, convicciones religiosas o políticas, datos biométricos ni documentos oficiales de identidad) y te pedimos expresamente que no los incluyas, ni sobre tu persona ni sobre terceros. Tampoco recopilamos deliberadamente datos de menores de edad (Sección 14).</p>
+</section>
+
+<section id="p5">
+<h2>5. Finalidades y bases jurídicas</h2>
+<p>Tratamos los datos mínimos estrictamente para las siguientes finalidades:</p>
+<ol type="a">
+  <li>permitir tu registro por invitación, inicio de sesión y uso de las herramientas de la Plataforma;</li>
+  <li>almacenar, sellar criptográficamente, marcar temporalmente y preservar tu Contenido conforme a tus elecciones de privacidad;</li>
+  <li>verificar correos electrónicos y dominios institucionales, manteniendo la trazabilidad responsable de la cadena de invitaciones;</li>
+  <li>prevenir suplantaciones de identidad, usos abusivos o ilícitos y tramitar denuncias;</li>
+  <li>cumplir obligaciones legales válidas y atender requerimientos de autoridades competentes; y</li>
+  <li>comunicarnos contigo respecto a tu cuenta o cambios relevantes en el proyecto.</li>
+</ol>
+<p>Las bases jurídicas de este tratamiento son tu consentimiento libre e informado al solicitar y aceptar tu participación, la ejecución de los Términos de Uso, el interés legítimo en la seguridad e integridad del archivo histórico y el cumplimiento de obligaciones legales aplicables.</p>
+</section>
+
+<section id="p6">
+<h2>6. No publicado y público: tu decisión</h2>
+<ol type="a">
+  <li><strong>Privacidad por defecto.</strong> Todo Contenido se entiende no publicado a menos que tú lo designes expresamente como Contenido Público.</li>
+  <li><strong>Publicación voluntaria y licenciamiento.</strong> Únicamente es visible aquello que tú decidas hacer público, lo cual circulará para terceros bajo la licencia Creative Commons CC BY-NC-ND 4.0 (sin modificaciones y sin uso comercial), conforme a la Sección 8 de los Términos.</li>
+  <li><strong>Indexación externa.</strong> El Contenido Público puede ser indexado por motores de búsqueda y sistemas externos junto con el nombre de autor y el título que hayas elegido. No hagas público ningún dato que no estés dispuesto a ver difundido abiertamente.</li>
+  <li><strong>Irreversibilidad práctica.</strong> Una vez que el Contenido Público ha sido copiado, descargado o archivado por terceros, puede no ser posible eliminar todas las copias externas.</li>
+  <li><strong>Fase Beta: publicación suspendida.</strong> Durante la fase Beta no está habilitada la publicación de Contenido Público: todo el Contenido se entiende no publicado y nada se indexa. Lo previsto en los apartados (b) y (c) de esta Sección y en la Sección 18 se aplicará únicamente cuando una fase posterior habilite la publicación y así se comunique en la Plataforma.</li>
+</ol>
+</section>
+
+<section id="p7">
+<h2>7. Ausencia de venta, publicidad y perfilado</h2>
+<ul>
+  <li>No vendemos, alquilamos, cedemos ni comercializamos datos personales bajo ninguna circunstancia.</li>
+  <li>No mostramos publicidad ni compartimos información con anunciantes o intermediarios de datos.</li>
+  <li>No elaboramos perfiles comerciales de los Participantes.</li>
+</ul>
+</section>
+
+<section id="p8">
+<h2>8. Proveedores externos y encargados técnicos</h2>
+<p>Para operar técnicamente, la Plataforma se apoya en Proveedores Externos que procesan datos bajo sus respectivas infraestructuras de seguridad. En la configuración actual de fase Beta, estos proveedores incluyen:</p>
+<ul>
+  <li><strong>Repositorio y despliegue web:</strong> GitHub y Vercel.</li>
+  <li><strong>Autenticación, base de datos e infraestructura en la nube:</strong> Firebase / Google Cloud.</li>
+  <li><strong>Modelos de Inteligencia Artificial:</strong> Groq (asistente de bienvenida), Alibaba / Qwen (asistente narrativo y «Contraloría») y Google / Gemini (asistencia administrativa).</li>
+  <li><strong>Sellado de tiempo y anclaje:</strong> protocolos criptográficos y OpenTimestamps.</li>
+  <li><strong>Servicios auxiliares:</strong> proveedor de correo electrónico institucional y herramientas de traducción del navegador cuando el usuario las activa.</li>
+</ul>
+<p>Asimismo, podremos comunicar datos únicamente: (i) por imperativo legal o mandato judicial válido; (ii) para proteger la seguridad e integridad del archivo frente a ataques o fraudes; y (iii) a una fundación, entidad sin fines de lucro o DAO sucesora que asuma la misión de la Comunidad bajo compromisos equivalentes de protección.</p>
+</section>
+
+<section id="p9">
+<h2>9. Transferencias internacionales de datos</h2>
+<p>Dado que la infraestructura en la nube y los Proveedores Externos operan en distintas jurisdicciones, tus datos pueden ser procesados fuera de tu país de residencia, como ocurre con cualquier servicio en línea. La OMNIHISTORIA no es una red social ni es su propósito serlo.</p>
+<p>Al participar en la Plataforma, reconoces y aceptas esta operatividad distribuida; la Comunidad procura seleccionar proveedores con estándares sólidos de seguridad y confidencialidad.</p>
+</section>
+
+<section id="p10">
+<h2>10. Inteligencia artificial y tratamiento de textos</h2>
+<p>La Plataforma emplea tres funciones diferenciadas de inteligencia artificial, delimitadas a sus respectivos módulos:</p>
+<ol type="a">
+  <li><strong>Asistente de bienvenida y orientación</strong> (página de entrada): saluda a los Participantes invitados, puede dirigirse a ellos por el nombre asociado a su invitación y ofrece orientación inicial (operado actualmente mediante Groq).</li>
+  <li><strong>IA de acompañamiento y «Contraloría»</strong> (área central y cápsula): ayuda a ordenar relatos en una secuencia coherente, acompaña la preparación del testimonio y realiza la revisión preventiva previa a la publicación (Sección 18) (operada actualmente mediante Qwen / Alibaba con configuración específica por módulo).</li>
+  <li><strong>IA de apoyo administrativo:</strong> asiste al Administrador en tareas editoriales del blog comunitario y métricas agregadas (operada actualmente mediante Gemini / Google), sin utilizarse para leer Contenido No Publicado de los Participantes.</li>
+  <li>Los procesos de inicio de sesión, registro y generación local de sellos operan sin intervención de inteligencia artificial durante la fase Beta.</li>
+  <li>Los asistentes están configurados para no inventar hechos ni apropiarse de tus relatos, aunque todo modelo de IA puede cometer errores.</li>
+  <li>El texto que introduzcas activamente en un módulo con IA se envía al proveedor técnico correspondiente para generar la respuesta o verificación. Dichos proveedores pueden procesarlo bajo sus propias condiciones técnicas y en jurisdicciones distintas a la tuya (Sección 9); la Comunidad no controla de forma exclusiva su política de retención ni de uso de datos.</li>
+  <li><strong>Regla de prudencia:</strong> no introduzcas contraseñas, secretos, datos financieros, documentos de identidad ni datos sensibles propios o de terceros en los cuadros de interacción con IA.</li>
+</ol>
+</section>
+
+<section id="p11">
+<h2>11. Conservación y naturaleza de los sellos</h2>
+<ol type="a">
+  <li><strong>Contenido No Publicado:</strong> se conserva mientras tu cuenta permanezca activa y hasta que decidas eliminarlo o cerrar tu cuenta, sujeto a lo previsto en la Sección 26 de los Términos.</li>
+  <li><strong>Registros Públicos y Sellados:</strong> se conservan a largo plazo conforme a la misión histórica, cultural y archivística de interés público de la Comunidad.</li>
+  <li><strong>Inmutabilidad de los Sellos:</strong> las huellas criptográficas (hashes) y marcas de tiempo ancladas en registros públicos o protocolos descentralizados están diseñadas para ser permanentes y no pueden ser borradas ni alteradas por nadie, incluido el Administrador. Dichos sellos contienen únicamente códigos matemáticos derivados de tu Contenido, no su texto legible.</li>
+  <li>Los registros técnicos de seguridad se conservan únicamente durante el tiempo necesario para auditoría operativa y cumplimiento legal.</li>
+</ol>
+</section>
+
+<section id="p12">
+<h2>12. Tus derechos y opciones</h2>
+<p>De conformidad con la legislación aplicable en tu jurisdicción, puedes solicitar el acceso, rectificación, supresión, limitación u oposición respecto al tratamiento de tus datos personales, así como retirar tu consentimiento. Puedes gestionar directamente la privacidad o publicidad de tus registros desde la Plataforma cuando la herramienta lo permita, o escribir al canal de la Sección 20.</p>
+<ol type="a">
+  <li>Podremos solicitar una verificación razonable de identidad antes de atender solicitudes sensibles.</li>
+  <li>No cobramos tasa alguna por el ejercicio razonable de tus derechos.</li>
+  <li><strong>Límites técnicos y archivísticos:</strong> no es técnicamente posible eliminar hashes anclados en redes descentralizadas (Sección 11), copias ya realizadas por terceros de Contenido Público ni registros cuya conservación esté amparada por fines históricos, culturales o legales. Cuando proceda la supresión y el sello no pueda borrarse, desvincularemos cualquier identificador personal legible asociado a tu cuenta.</li>
+  <li>Eliminada la cuenta y su contenido, se da por satisfecha cualquier relación por baja entre el usuario y el repositorio, consciente de que todo lo publicado por la persona o grupo de personas es de su exclusiva responsabilidad como usuario o usuarios del ecosistema OMNIHISTORIA.</li>
+</ol>
+</section>
+
+<section id="p13">
+<h2>13. Seguridad de la información</h2>
+<p>La Comunidad procura aplicar medidas técnicas y organizativas razonables para proteger la información, apoyándose en el cifrado en tránsito (HTTPS/TLS) y en las salvaguardas de sus Proveedores Externos. <strong>Ningún sistema informático es invulnerable, y menos aún durante una fase Beta.</strong> Eres responsable de custodiar tus credenciales y de mantener copias propias de tus archivos. En caso de brecha de seguridad relevante, una vez identificada, la Comunidad la notificará conforme a la ley aplicable.</p>
+</section>
+
+<section id="p14">
+<h2>14. Protección de menores</h2>
+<p>Los menores de dieciocho (18) años tienen prohibido el acceso durante la fase Beta, sin excepción, y no debe aportarse Contenido sobre menores (Sección 5 de los Términos). Si detectamos datos de un menor, los eliminaremos de inmediato y suspenderemos la cuenta vinculada. Cualquier persona puede reportar la presencia de datos de un menor a través de la Sección 20.</p>
+</section>
+
+<section id="p15">
+<h2>15. Datos de terceras personas en tu Contenido</h2>
+<p>Si tu Contenido incluye datos personales de otras personas vivas identificables, que siempre deben ser tus familiares directos, debes contar previamente con su consentimiento expreso o con una base legal válida, como la tutela sobre menores (solo en fase Alfa), asumiendo tú la exclusiva responsabilidad frente a ellas. Si se refiere a personas fallecidas, debes respetar su memoria y el honor de sus familias, empezando por el de tu propia familia. La Comunidad podrá sugerir ocultar o retirar Contenido que contravenga estos deberes.</p>
+</section>
+
+<section id="p16">
+<h2>16. Cookies y almacenamiento local del navegador</h2>
+<p>La Plataforma utiliza únicamente almacenamiento local del navegador (<em>localStorage / sessionStorage</em>) y cookies técnicas estrictamente indispensables para mantener la sesión autenticada, recordar preferencias de interfaz (como el tema visual o el idioma) y proteger la seguridad. No utilizamos cookies publicitarias ni de rastreo comercial. Las herramientas externas activadas voluntariamente por el usuario (como los traductores del navegador) se rigen por sus propias políticas.</p>
+</section>
+
+<section id="p17">
+<h2>17. Suplantación y protección de la identidad</h2>
+<div class="box">
+  <p><strong>El uso de la identidad de otra persona está estrictamente prohibido.</strong> Quien acceda a la Plataforma bajo una identidad falsa, prestada o usurpada, o hable en nombre de otro sin autorización, responde íntegramente por todas las consecuencias legales.</p>
+</div>
+<ol type="a">
+  <li><strong>Prohibición absoluta.</strong> Queda prohibido suplantar a cualquier persona o institución, registrarse con datos o correos ajenos, utilizar el nombre o retrato de otra persona como propios o inventar identidades presentadas como reales.</li>
+  <li><strong>Consecuencias inmediatas.</strong> La Comunidad podrá sugerir suspender o cancelar de inmediato la cuenta infractora, ocultar o retirar el Contenido y suspender también la cuenta del Participante que emitió la invitación cuando haya actuado de mala fe o sin diligencia (Sección 6 de los Términos). Todo lo anterior es de aplicación inmediata.</li>
+  <li><strong>Verificaciones razonables.</strong> La Comunidad podrá sugerir y aplicar, en función contralora, controles de verificación de correo, dominios institucionales o confirmaciones adicionales ante indicios irregulares.</li>
+  <li><strong>Protocolo rápido para víctimas.</strong> Cualquier persona (sea o no Participante) que considere que su identidad ha sido utilizada sin autorización puede escribir al canal de la Sección 20, acreditando su identidad e indicando el registro cuestionado. La Comunidad actuará con celeridad, ocultando preventivamente el Contenido y suspendiendo la cuenta mientras investiga, eliminándola definitivamente si se confirma la suplantación e informando al denunciante.</li>
+  <li><strong>Cooperación legal.</strong> La Comunidad podrá conservar los registros técnicos mínimos necesarios para esclarecer una suplantación y ponerlos a disposición de las autoridades competentes ante un requerimiento legal válido.</li>
+</ol>
+</section>
+
+<section id="p18">
+<h2>18. Revisión previa a publicación (IA «Contraloría»)</h2>
+<ol type="a">
+  <li><strong>Ámbito de aplicación.</strong> Únicamente cuando un Participante decide convertir un Contenido No Publicado en Contenido Público, antes de su visibilidad abierta, la Plataforma lo somete a revisión automatizada mediante la IA «Contraloría» (Sección 10). El Contenido No Publicado no es sometido a este escrutinio de publicación. Ello no impide que los textos que escribas voluntariamente en los módulos con IA (Sección 10) se envíen al proveedor correspondiente para generar la respuesta.</li>
+  <li><strong>Criterios evaluados:</strong> detección preventiva de lenguaje degradante, difamatorio o discriminatorio; contenido sexualmente explícito o violencia gráfica; referencias a menores de edad; indicios de suplantación; exposición de identificadores privados sensibles de terceros (números de documentos de identidad, datos bancarios o domicilios privados); y cumplimiento de la Sección 9 de los Términos, ponderando el contexto histórico y documental del relato.</li>
+  <li><strong>Posibles resultados:</strong> aprobación para publicación; retención preventiva para revisión humana; solicitud de edición al Participante para retirar datos sensibles; o denegación de publicación manteniendo el registro como no publicado.</li>
+  <li><strong>Naturaleza orientativa y límites.</strong> Esta revisión automatizada es una medida técnica preventiva de mejor esfuerzo que puede producir falsos positivos o falsos negativos. No certifica la veracidad, autoría ni licitud del texto. El Participante sigue siendo el único responsable de todo lo que publique.</li>
+  <li><strong>Reconsideración.</strong> Puedes solicitar revisión humana de cualquier decisión escribiendo al canal de la Sección 20.</li>
+  <li><strong>Fase Beta.</strong> Mientras la publicación permanezca suspendida (Sección 6(e)), esta revisión previa no se aplica. La IA «Contraloría» opera únicamente como acompañamiento en el área central y la cápsula (Sección 10).</li>
+</ol>
+</section>
+
+<section id="p19">
+<h2>19. Cambios en esta Política</h2>
+<p>Podremos actualizar esta Política a medida que el proyecto avance por sus distintas fases. Publicaremos la versión actualizada indicando la nueva fecha y notificaremos los cambios relevantes por medios razonables. La continuidad en el uso de la Plataforma tras la fecha de entrada en vigor supone la aceptación de la Política revisada. Cuando el cambio sea sustancial y afecte tus derechos o el tratamiento de tus datos, solicitaremos tu aceptación expresa antes de aplicarlo a tu cuenta.</p>
+</section>
+
+<section id="p20">
+<h2>20. Contacto y delegado de reportes</h2>
+<p>Para consultas de privacidad, ejercicio de derechos sobre datos, denuncias sobre menores o reportes de suplantación de identidad, escribe a: <a href="mailto:contacomnih@proton.me">contacomnih@proton.me</a>.</p>
+<p>Todo contacto o notificación recibido será sometido a valoración y consideración comunitaria, con la función de mejorar y ejercer la contraloría comunitaria de la Plataforma, además de atender las solicitudes previstas en las Secciones 12, 14 y 17.</p>
+<p>Las responsabilidades son exclusivas de quien afirma, aporta o publica. La Comunidad no se hace responsable ni solidaria de las transgresiones a la ley cometidas por terceros.</p>
+<p>OMNIHISTORIA no existe como entidad jurídica, solo como proyecto y herramienta de uso público.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>&copy; 2026 Repertorio de Legado de la OMNIHISTORIA. Iniciativa filantrópica, para la preservación de la historia contemporánea, las crónicas familiares y sociales, en formato digital.</p>
+  <p>Contenidos públicos con autoría reconocida y responsable de sus autores, bajo licencia <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">Creative Commons CC BY-NC-ND 4.0</a> (Atribución - No Comercial - Sin Derivadas). Software, arquitectura y marcas con derechos reservados. Créditos públicos de asistencia IA en diseño y desarrollo: Gemini by Google y Claude by Anthropic.</p>
+</footer>
+
+</body>
+</html>
