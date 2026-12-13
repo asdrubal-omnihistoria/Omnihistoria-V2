@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Términos de Uso | OMNIHISTORIA</title>
+<title>Terms of Use | OMNIHISTORIA</title>
 <!--
-  terms.html - Términos de Uso de la OMNIHISTORIA (v1.7, versión beta en castellano).
-  Complementa privacy.html e incorpora Creative Commons CC BY-NC-ND 4.0, salvaguardas contra el scraping,
-  disposiciones de puerto seguro y parámetros de la fase Beta.
+  terms.html - Terms of Use of the OMNIHISTORIA (v1.7, consolidated beta version, English).
+  Complements privacy.html and incorporates Creative Commons CC BY-NC-ND 4.0, anti-scraping safeguards,
+  safe-harbor provisions and Beta-phase parameters. This English text is the governing legal version.
 -->
 <style>
   :root{
@@ -29,6 +29,7 @@
   nav.links{margin-top:10px;font-size:14px}
   nav.links a{color:var(--accent);margin:0 8px;text-decoration:none}
   nav.links a:hover{text-decoration:underline}
+  .gtranslate_wrapper{position:fixed;top:8px;right:8px;z-index:9999;}
   main{max-width:860px;margin:0 auto;padding:24px 20px 60px}
   .box{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);
        border-radius:6px;padding:16px 18px;margin:18px 0}
@@ -51,358 +52,374 @@
 
 <header class="top">
   <div class="brand">OMNIHISTORIA</div>
-  <h1>Términos de Uso</h1>
-  <div class="meta">Versión 1.7 (Beta Consolidada) &middot; Última actualización: 10 de diciembre de 2026</div>
+  <h1>Terms of Use</h1>
+  <div class="meta">Version 1.7 (Consolidated Beta) &middot; Last updated: December 10, 2026</div>
   <nav class="links">
-    <a href="/">Inicio</a>
-    <a href="/privacy">Política de Privacidad</a>
+    <a href="/">Home</a>
+    <a href="/privacy">Privacy Policy</a>
   </nav>
 </header>
 
 <main>
 
 <div class="box">
-  <h2>Resumen en lenguaje claro</h2>
-  <p><em>Este resumen facilita la lectura y no sustituye los Términos íntegros que siguen.</em></p>
+  <p><strong>Governing language.</strong> English is the official and governing language of these Terms and of the Privacy Policy. Any translation, including those produced with the language selector or by your browser, is provided for reference only; in case of discrepancy, the English version prevails.</p>
+</div>
+
+<div class="box">
+  <h2>Plain-Language Summary</h2>
+  <p><em>This summary is meant to make reading easier and does not replace the full Terms that follow.</em></p>
   <ul>
-    <li><strong>OMNIHISTORIA es un conjunto de herramientas digitales al servicio de una comunidad de participantes; no es una entidad jurídica ni una empresa.</strong> La comunidad de personas respalda un objetivo común: preservar datos de valor historiográfico, filosófico, hermenéutico e iconográfico, escritos por personas que creen poder aportar valor, valores y experiencias de vida que sirvan de referencia a las generaciones futuras: un esfuerzo de compilación y tecnología frente a la naturaleza efímera de los datos en internet.</li>
-    <li><strong>La Comunidad solo regenta y ejerce contraloría externa</strong> sobre la herramienta OMNIHISTORIA; la responsabilidad de lo que se afirma y publica es exclusivamente de quien lo afirma y publica. A todos los efectos prácticos, toda entidad, natural o jurídica, hace uso de las herramientas de OMNIHISTORIA como agente externo, y responde en todos los sentidos y por todos los efectos en su propia singularidad.</li>
-    <li><strong>Nada aquí es una transacción comercial.</strong></li>
-    <li><strong>Tus datos personales son tuyos.</strong> OMNIHISTORIA no toma tus datos personales para fines propios y jamás los vende.</li>
-    <li><strong>Licenciamiento del Contenido Público (CC BY-NC-ND 4.0):</strong> una vez habilitada la publicación en fases futuras, el Contenido Público circulará bajo Creative Commons Atribución-NoComercial-SinDerivadas 4.0 Internacional (sin modificaciones ni explotación comercial).</li>
-    <li><strong>Queda estrictamente prohibida la extracción automatizada (scraping) y el entrenamiento de IA.</strong></li>
-    <li><strong>Los menores de edad no son elegibles</strong> durante la Beta, sin excepción.</li>
+    <li><strong>OMNIHISTORIA is a set of digital tools serving a community of participants; it is neither a legal entity nor a company.</strong> The community of people supports a common objective: to preserve data of historiographic, philosophical, hermeneutic and iconographic value, written by people who believe they can contribute value, values and life experiences that serve as a reference for future generations: an effort of compilation and technology against the ephemeral nature of data on the internet.</li>
+    <li><strong>The Community only governs and exercises external oversight</strong> over the OMNIHISTORIA tool; responsibility for what is stated and published rests exclusively with whoever states and publishes it. For all practical purposes, every entity, natural or legal, uses the OMNIHISTORIA tools as an external agent, and answers in every sense and for all effects in its own singularity.</li>
+    <li><strong>Nothing here is a commercial transaction.</strong></li>
+    <li><strong>Your personal data is yours.</strong> OMNIHISTORIA does not collect your personal data for its own purposes and never sells it.</li>
+    <li><strong>Licensing of Public Content (CC BY-NC-ND 4.0):</strong> once publication is enabled in future phases, Public Content will circulate under Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (no modifications or commercial exploitation).</li>
+    <li><strong>Automated extraction (scraping) and AI training are strictly prohibited.</strong></li>
+    <li><strong>Minors are not eligible</strong> during the Beta, without exception.</li>
   </ul>
 </div>
 
-<h2 style="margin-top:28px">Índice</h2>
+<h2 style="margin-top:28px">Contents</h2>
 <ol class="toc">
-  <li><a href="#s1">Aceptación de estos Términos</a></li>
-  <li><a href="#s2">Naturaleza de la plataforma OMNIHISTORIA: en términos prácticos, un proyecto comunitario descentralizado</a></li>
-  <li><a href="#s3">Misión y propósito</a></li>
-  <li><a href="#s4">Definiciones</a></li>
-  <li><a href="#s5">Elegibilidad; menores</a></li>
-  <li><a href="#s6">Cuentas e invitaciones</a></li>
-  <li><a href="#s7">Corresponsabilidad comunitaria</a></li>
-  <li><a href="#s8">Tu Contenido; CC BY-NC-ND 4.0 y licencia a la Comunidad</a></li>
-  <li><a href="#s9">Uso aceptable, antiscraping y conductas prohibidas</a></li>
-  <li><a href="#s10">Contenido histórico; sin verificación de veracidad</a></li>
-  <li><a href="#s11">Sellado, certificación y marcas de tiempo</a></li>
-  <li><a href="#s12">Preservación; sin garantía de perpetuidad</a></li>
-  <li><a href="#s13">Hoja de ruta y fases</a></li>
-  <li><a href="#s14">Funciones de inteligencia artificial</a></li>
-  <li><a href="#s15">Convenios institucionales</a></li>
-  <li><a href="#s16">Propiedad intelectual de OMNIHISTORIA</a></li>
-  <li><a href="#s17">Puerto seguro, reclamos por derechos de autor y reportes</a></li>
-  <li><a href="#s18">Datos personales: solo tuyos</a></li>
-  <li><a href="#s19">Proveedores externos y enlaces</a></li>
-  <li><a href="#s20">Sin asesoramiento profesional</a></li>
-  <li><a href="#s21">Exclusión de garantías</a></li>
-  <li><a href="#s22">Limitación de responsabilidad</a></li>
-  <li><a href="#s23">Indemnidad</a></li>
-  <li><a href="#s24">Renuncia a reclamaciones</a></li>
-  <li><a href="#s25">Fuerza mayor</a></li>
-  <li><a href="#s26">Suspensión, retiro y terminación</a></li>
-  <li><a href="#s27">Aviso previo y resolución de controversias</a></li>
-  <li><a href="#s28">Cumplimiento de las leyes</a></li>
-  <li><a href="#s29">Cambios en estos Términos</a></li>
-  <li><a href="#s30">Disposiciones generales</a></li>
-  <li><a href="#s31">Contacto y contraloría comunitaria</a></li>
+  <li><a href="#s1">Acceptance of these Terms</a></li>
+  <li><a href="#s2">Nature of the OMNIHISTORIA Platform: In Practical Terms, a Decentralized Community Project</a></li>
+  <li><a href="#s3">Mission and Purpose</a></li>
+  <li><a href="#s4">Definitions</a></li>
+  <li><a href="#s5">Eligibility; Minors</a></li>
+  <li><a href="#s6">Accounts and Invitations</a></li>
+  <li><a href="#s7">Community Co-Responsibility</a></li>
+  <li><a href="#s8">Your Content; CC BY-NC-ND 4.0 and License to the Community</a></li>
+  <li><a href="#s9">Acceptable Use, Anti-Scraping and Prohibited Conduct</a></li>
+  <li><a href="#s10">Historical Content; No Verification of Truthfulness</a></li>
+  <li><a href="#s11">Sealing, Certification and Timestamps</a></li>
+  <li><a href="#s12">Preservation; No Guarantee of Perpetuity</a></li>
+  <li><a href="#s13">Roadmap and Phases</a></li>
+  <li><a href="#s14">Artificial Intelligence Functions</a></li>
+  <li><a href="#s15">Institutional Agreements</a></li>
+  <li><a href="#s16">Intellectual Property of OMNIHISTORIA</a></li>
+  <li><a href="#s17">Safe Harbor, Copyright Claims and Reports</a></li>
+  <li><a href="#s18">Personal Data: Yours Alone</a></li>
+  <li><a href="#s19">External Providers and Links</a></li>
+  <li><a href="#s20">No Professional Advice</a></li>
+  <li><a href="#s21">Disclaimer of Warranties</a></li>
+  <li><a href="#s22">Limitation of Liability</a></li>
+  <li><a href="#s23">Indemnification</a></li>
+  <li><a href="#s24">Waiver of Claims</a></li>
+  <li><a href="#s25">Force Majeure</a></li>
+  <li><a href="#s26">Suspension, Withdrawal and Termination</a></li>
+  <li><a href="#s27">Prior Notice and Dispute Resolution</a></li>
+  <li><a href="#s28">Compliance with Laws</a></li>
+  <li><a href="#s29">Changes to these Terms</a></li>
+  <li><a href="#s30">General Provisions</a></li>
+  <li><a href="#s31">Contact and Community Oversight</a></li>
 </ol>
 
 <section id="s1">
-<h2>1. Aceptación de estos Términos</h2>
-<p>Estos Términos de Uso (los «Términos») regulan tu acceso y participación en OMNIHISTORIA, incluidos su sitio web, aplicación web, páginas, herramientas, interfaces y recursos relacionados (en conjunto, la «Plataforma»), y tu participación en la comunidad que la sostiene (la «Comunidad»).</p>
-<p>Al registrarte, aceptar una invitación, acceder a la Plataforma o aportarle cualquier material, confirmas que has leído, comprendido y aceptado quedar obligado por estos Términos y por la <a href="/privacy">Política de Privacidad</a>. Si no estás de acuerdo, no uses la Plataforma.</p>
-<p>Cuando participes en nombre de una organización, declaras tener autoridad para obligarla, y «tú» incluye a esa organización.</p>
+<h2>1. Acceptance of these Terms</h2>
+<p>These Terms of Use (the “Terms”) govern your access to and participation in OMNIHISTORIA, including its website, web application, pages, tools, interfaces and related resources (together, the “Platform”), and your participation in the community that sustains it (the “Community”).</p>
+<p>By registering, accepting an invitation, accessing the Platform or contributing any material to it, you confirm that you have read, understood and agreed to be bound by these Terms and by the <a href="/privacy">Privacy Policy</a>. If you do not agree, do not use the Platform.</p>
+<p>When you participate on behalf of an organization, you represent that you have authority to bind it, and “you” includes that organization.</p>
 </section>
 
 <section id="s2">
-<h2>2. Naturaleza de la plataforma OMNIHISTORIA: en términos prácticos, un proyecto comunitario descentralizado</h2>
+<h2>2. Nature of the OMNIHISTORIA Platform: In Practical Terms, a Decentralized Community Project</h2>
 <div class="box">
-  <p><strong>OMNIHISTORIA no existe como entidad jurídica; existe únicamente como herramientas digitales puestas a disposición del público, con un propósito, objetivos y metas culturales.</strong> OMNIHISTORIA y su implementación son una iniciativa sin fines de lucro, impulsada por voluntarios en comunidad, creada para <strong>preservar datos con fines históricos y culturales, escritos desde la perspectiva siempre presente de sus autores</strong>.</p>
+  <p><strong>OMNIHISTORIA does not exist as a legal entity; it exists solely as digital tools made available to the public, with a cultural purpose, objectives and goals.</strong> OMNIHISTORIA and its implementation are a non-profit initiative, driven by volunteers in community, created to <strong>preserve data for historical and cultural purposes, written from the ever-present perspective of its authors</strong>.</p>
 </div>
-<p>En consecuencia, y sin limitación:</p>
+<p>Accordingly, and without limitation:</p>
 <ol type="a">
-  <li><strong>Rol de la Comunidad.</strong> La Comunidad únicamente ejerce contraloría y supervisión externa sobre la herramienta OMNIHISTORIA. No es autora, editora, publicadora ni garante de lo que los Participantes afirman o publican; la responsabilidad legal y moral exclusiva recae en quien hace la afirmación o la publicación.</li>
-  <li>La participación es una <strong>iniciativa conjunta</strong> orientada a un propósito cultural común. <strong>No</strong> es un contrato de prestación de servicios, bienes, almacenamiento, alojamiento, notaría, certificación, edición, consultoría ni de ningún otro servicio comercial por parte de OMNIHISTORIA ni de la comunidad que la sostiene.</li>
-  <li>Ningún Participante es cliente, consumidor, usuario contratante ni beneficiario de un servicio en sentido comercial, y no existe ni se infiere ningún compromiso de nivel de servicio, disponibilidad, continuidad operativa, soporte o desempeño.</li>
-  <li>Toda herramienta, función, sello, interfaz, asistente o funcionalidad ofrecida en la Plataforma se pone a disposición <strong>como recurso compartido y descentralizado</strong>, «tal cual» y «según disponibilidad», para avanzar la misión de preservación histórica de la Comunidad.</li>
-  <li>Nada de lo dispuesto en estos Términos crea una relación laboral, de agencia, de sociedad civil o mercantil, de empresa conjunta (<em>joint venture</em>), fiduciaria, de fideicomiso, de custodia remunerada ni de depósito comercial entre un Participante, persona natural o jurídica, y OMNIHISTORIA, salvo que un acuerdo escrito previo y separado lo establezca expresamente, con instrumentos jurídicos colaterales que no comprometan su patrimonio, si lo hubiere, ni sus objetivos y metas, los cuales estarán siempre por encima de la temporalidad de lo humano y del quehacer de cualquier persona.</li>
+  <li><strong>Role of the Community.</strong> The Community only exercises external oversight and supervision over the OMNIHISTORIA tool. It is not the author, editor, publisher or guarantor of what Participants state or publish; exclusive legal and moral responsibility rests with whoever makes the statement or the publication.</li>
+  <li>Participation is a <strong>joint initiative</strong> directed toward a common cultural purpose. It is <strong>not</strong> a contract for the provision of services, goods, storage, hosting, notarial work, certification, editing, consulting or any other commercial service by OMNIHISTORIA or by the community that sustains it.</li>
+  <li>No Participant is a customer, consumer, contracting user or beneficiary of a service in a commercial sense, and no commitment to service level, availability, operational continuity, support or performance exists or is to be inferred.</li>
+  <li>Every tool, function, seal, interface, assistant or feature offered on the Platform is made available <strong>as a shared and decentralized resource</strong>, “as is” and “as available,” to advance the Community’s mission of historical preservation.</li>
+  <li>Nothing in these Terms creates an employment, agency, civil or commercial partnership, joint venture, fiduciary, trust, paid custody or commercial deposit relationship between a Participant, natural or legal person, and OMNIHISTORIA, unless a prior and separate written agreement expressly so provides, with collateral legal instruments that do not compromise its assets, if any, nor its objectives and goals, which shall always stand above the temporality of the human and the doings of any person.</li>
 </ol>
 </section>
 
 <section id="s3">
-<h2>3. Misión y propósito</h2>
-<p>La Comunidad de la Omnihistoria tiene fundamentalmente función contralora, con un objetivo estructural y razón primordial: la preservación de la data, sus crónicas, relatos y reseñas. Sus integrantes se reconocen al generar una identidad y un orgullo por sus ancestros, su descendencia y su esfuerzo personal de superación, sus acciones filantrópicas y su interacción social.</p>
-<p>OMNIHISTORIA no es una empresa: es una iniciativa comunitaria.</p>
-<p>Quien participa lo hace para elaborar y publicar información de uso público, de interés historiográfico, filosófico, hermenéutico e iconográfico, con la que puedan construirse experiencias, valores, enseñanzas y ejemplos para las generaciones futuras.</p>
-<p>Todo uso de la Plataforma debe ser coherente con esta misión. La Comunidad podrá, a su criterio, sugerir, rechazar, restringir, retirar o reclasificar cualquier material que no sirva a esa misión o que la menoscabe.</p>
+<h2>3. Mission and Purpose</h2>
+<p>The Community of the Omnihistoria has fundamentally an oversight function, with a structural objective and primary reason for being: the preservation of data, its chronicles, accounts and reviews. Its members recognize one another in generating an identity and a pride in their ancestors, their descendants and their own personal effort at self-improvement, their philanthropic actions and their social interaction.</p>
+<p>OMNIHISTORIA is not a company: it is a community initiative.</p>
+<p>Those who participate do so to create and publish information for public use, of historiographic, philosophical, hermeneutic and iconographic interest, from which experiences, values, lessons and examples for future generations can be built.</p>
+<p>All use of the Platform must be consistent with this mission. The Community may, at its discretion, suggest, reject, restrict, remove or reclassify any material that does not serve that mission or that undermines it.</p>
 </section>
 
 <section id="s4">
-<h2>4. Definiciones</h2>
+<h2>4. Definitions</h2>
 <ul>
-  <li><strong>«Participante»</strong> (o «tú»): toda persona u organización que se registra en la Plataforma, es invitada a ella o accede a ella.</li>
-  <li><strong>«Tesela»</strong>: nombre metafórico del espacio que cada Participante registrado ocupa dentro del repositorio de OMNIHISTORIA y desde el cual participa en la Comunidad; la Comunidad es el reflejo del mosaico que todas las teselas forman en conjunto.</li>
-  <li><strong>«Contenido»</strong>: todo texto, imagen, fotografía, audio, video, documento, metadato, relato, nombre, dato biográfico, comentario u otro material que un Participante aporta, sella, carga, enlaza o contribuye de cualquier otra forma como público.</li>
-  <li><strong>«Sello»</strong>: el registro criptográfico (huella SHA-256), de marca de tiempo y de integridad que la Plataforma puede generar para un documento o Contenido.</li>
-  <li><strong>«Administrador»</strong>: la o las personas que, en cada momento, coordinan y mantienen la Plataforma en nombre de la Comunidad, incluida cualquier fundación sucesora, entidad sin fines de lucro u organización autónoma descentralizada (DAO) a la que el proyecto se transfiera posteriormente.</li>
-  <li><strong>«Contenido Público»</strong>: el Contenido que un Participante ha designado expresamente como visible públicamente una vez que la publicación pública se habilite en una fase posterior. Durante la fase Beta la publicación pública está suspendida y todo el Contenido se entenderá como no publicado; es un periodo de prototipado y prueba del código, la funcionalidad y la practicidad.</li>
-  <li><strong>«Proveedores Externos»</strong>: infraestructuras, archivos, proveedores de inteligencia artificial o herramientas operadas por terceros distintos de OMNIHISTORIA.</li>
+  <li><strong>“Participant”</strong> (or “you”): any person or organization that registers on the Platform, is invited to it or accesses it.</li>
+  <li><strong>“Tesela”</strong> (Spanish for “tile”): the metaphorical name for the space that each registered Participant occupies within the OMNIHISTORIA repository and from which they participate in the Community; the Community is the reflection of the mosaic that all the teselas form together.</li>
+  <li><strong>“Content”</strong>: any text, image, photograph, audio, video, document, metadata, narrative, name, biographical data, comment or other material that a Participant contributes, seals, uploads, links or otherwise contributes as public.</li>
+  <li><strong>“Seal”</strong>: the cryptographic (SHA-256 fingerprint), timestamp and integrity record that the Platform may generate for a document or Content.</li>
+  <li><strong>“Administrator”</strong>: the person or persons who, at any given time, coordinate and maintain the Platform on behalf of the Community, including any successor foundation, non-profit entity or decentralized autonomous organization (DAO) to which the project is later transferred.</li>
+  <li><strong>“Public Content”</strong>: Content that a Participant has expressly designated as publicly visible once public publication is enabled in a later phase. During the Beta phase public publication is suspended and all Content will be understood as unpublished; it is a period of prototyping and testing of the code, functionality and practicality.</li>
+  <li><strong>“External Providers”</strong>: infrastructures, archives, artificial intelligence providers or tools operated by third parties other than OMNIHISTORIA.</li>
 </ul>
 </section>
 
 <section id="s5">
-<h2>5. Elegibilidad; menores</h2>
+<h2>5. Eligibility; Minors</h2>
 <ol type="a">
-  <li>Debes tener al menos 18 años, o la mayoría de edad de tu jurisdicción si es superior, y capacidad legal para aceptar estos Términos.</li>
-  <li><strong>Los menores de edad no son elegibles para participar durante la fase Beta, sin excepción.</strong> Durante la Beta no debe aportarse Contenido sobre un menor.</li>
-  <li>La participación supervisada por padres o tutores, si se introduce en una fase posterior, estará sujeta a reglas, protecciones y consentimientos adicionales que se publicarán antes de que esté disponible. Hasta entonces, no debes aportar Contenido identificativo o personal sobre ningún menor.</li>
-  <li>Si tenemos conocimiento de que un menor se ha registrado o de que se ha aportado Contenido sobre un menor incumpliendo esta Sección, procederemos a retirarlo y a suspender de inmediato y sin aviso la cuenta relacionada.</li>
-  <li>No puedes usar la Plataforma si las leyes que te son aplicables te lo prohíben.</li>
+  <li>You must be at least 18 years old, or the age of majority in your jurisdiction if higher, and have the legal capacity to accept these Terms.</li>
+  <li><strong>Minors are not eligible to participate during the Beta phase, without exception.</strong> During the Beta, no Content about a minor may be contributed.</li>
+  <li>Participation supervised by parents or guardians, if introduced in a later phase, will be subject to additional rules, protections and consents that will be published before it becomes available. Until then, you must not contribute identifying or personal Content about any minor.</li>
+  <li>If we become aware that a minor has registered or that Content about a minor has been contributed in breach of this Section, we will remove it and immediately suspend the related account without notice.</li>
+  <li>You may not use the Platform if the laws applicable to you prohibit it.</li>
 </ol>
 </section>
 
 <section id="s6">
-<h2>6. Cuentas e invitaciones</h2>
+<h2>6. Accounts and Invitations</h2>
 <ol type="a">
-  <li><strong>Acceso por invitación.</strong> Durante la Beta, la participación es solo por invitación y en número limitado. Una invitación es una cortesía personal, intransferible y revocable, y no un derecho.</li>
-  <li><strong>Información veraz.</strong> Te comprometes a proporcionar información veraz, exacta y actualizada, incluida tu identidad, y a mantenerla al día. Queda estrictamente prohibido suplantar a otra persona o entidad.</li>
-  <li><strong>Credenciales.</strong> Eres responsable de custodiar tus credenciales y dispositivos y de toda la actividad realizada bajo tu cuenta. Notifícanos sin demora cualquier sospecha de acceso no autorizado a <a href="mailto:contacomnih@proton.me">contacomnih@proton.me</a>.</li>
-  <li><strong>Responsabilidad por las invitaciones.</strong> El Participante que invita a otra persona avala de buena fe su identidad y su buena intención. Los Participantes invitados pueden quedar asociados al Participante que los invitó dentro de los espacios de comunicación de la Comunidad, lo cual favorece la responsabilidad mutua y la transparencia. Invitar a personas que no conoces, o invitar de mala fe, puede acarrear la suspensión de ambas cuentas.</li>
-  <li><strong>Una persona, una cuenta.</strong> No se autoriza a nadie a tener más de una cuenta.</li>
+  <li><strong>Access by invitation.</strong> During the Beta, participation is by invitation only and in limited numbers. An invitation is a personal, non-transferable and revocable courtesy, and not a right.</li>
+  <li><strong>Truthful information.</strong> You agree to provide truthful, accurate and current information, including your identity, and to keep it up to date. Impersonating another person or entity is strictly prohibited.</li>
+  <li><strong>Credentials.</strong> You are responsible for safeguarding your credentials and devices and for all activity carried out under your account. Notify us without delay of any suspected unauthorized access at <a href="mailto:contacomnih@proton.me">contacomnih@proton.me</a>.</li>
+  <li><strong>Responsibility for invitations.</strong> A Participant who invites another person vouches in good faith for their identity and good intentions. Invited Participants may remain associated with the Participant who invited them within the Community’s communication spaces, which promotes mutual accountability and transparency. Inviting people you do not know, or inviting in bad faith, may result in the suspension of both accounts.</li>
+  <li><strong>One person, one account.</strong> No one is authorized to hold more than one account.</li>
 </ol>
 </section>
 
 <section id="s7">
-<h2>7. Corresponsabilidad comunitaria</h2>
+<h2>7. Community Co-Responsibility</h2>
 <div class="box">
-  <p>OMNIHISTORIA es un esfuerzo colectivo. <strong>Cada Participante es corresponsable de las buenas acciones que la Comunidad procura</strong>, y al incorporarte aceptas este compromiso compartido.</p>
+  <p>OMNIHISTORIA is a collective effort. <strong>Each Participant is co-responsible for the good actions the Community strives for</strong>, and by joining you accept this shared commitment.</p>
 </div>
-<p>Como parte de la corresponsabilidad, cada Participante se compromete a:</p>
+<p>As part of co-responsibility, each Participant undertakes to:</p>
 <ol type="a">
-  <li>actuar con honestidad, buena fe y respeto hacia los demás Participantes, las personas mencionadas en el Contenido y el registro histórico;</li>
-  <li>aportar únicamente Contenido que, según su leal saber, sea veraz, lícito y se realice con los derechos y consentimientos necesarios;</li>
-  <li>cuidar la integridad del archivo, evitando acciones que lo corrompan, falseen, utilicen indebidamente o pongan en peligro;</li>
-  <li>informar sin demora, a través de los canales «Contacto» y «Reportar», cualquier Contenido, conducta, suplantación o irregularidad que parezca contradecir la misión de la Comunidad o estos Términos;</li>
-  <li>cooperar razonablemente con los procesos de verificación, contraloría y revisión de la Comunidad; y</li>
-  <li>apoyar la continuidad a largo plazo de las metas de la Comunidad según sus medios y voluntad, incluso mediante aportes voluntarios y recurrentes si desea hacerlo; los canales serán informados públicamente.</li>
+  <li>act with honesty, good faith and respect toward the other Participants, the persons mentioned in the Content and the historical record;</li>
+  <li>contribute only Content that, to the best of their knowledge, is truthful and lawful and is provided with the necessary rights and consents;</li>
+  <li>safeguard the integrity of the archive, avoiding actions that corrupt, falsify, misuse or endanger it;</li>
+  <li>report without delay, through the “Contact” and “Report” channels, any Content, conduct, impersonation or irregularity that appears to contradict the Community’s mission or these Terms;</li>
+  <li>cooperate reasonably with the Community’s verification, oversight and review processes; and</li>
+  <li>support the long-term continuity of the Community’s goals according to their means and will, including through voluntary and recurring contributions if they wish to do so; the channels will be announced publicly.</li>
 </ol>
-<p><strong>Alcance de esta cláusula.</strong> La corresponsabilidad es un compromiso comunitario de buena conducta. No hace responsable a ningún Participante ni a la Comunidad de los actos independientes de otro Participante, y no crea sociedad, agencia ni responsabilidad conjunta frente a terceros. Cada Participante sigue siendo individual y exclusivamente responsable de su propio Contenido y conducta.</p>
+<p><strong>Scope of this clause.</strong> Co-responsibility is a community commitment of good conduct. It does not make any Participant or the Community liable for the independent acts of another Participant, and it creates no partnership, agency or joint liability toward third parties. Each Participant remains individually and exclusively responsible for their own Content and conduct.</p>
 </section>
 
 <section id="s8">
-<h2>8. Tu Contenido; CC BY-NC-ND 4.0 y licencia a la Comunidad</h2>
+<h2>8. Your Content; CC BY-NC-ND 4.0 and License to the Community</h2>
 <ol type="a">
-  <li><strong>Autoría.</strong> Usted conserva su derecho de autor sobre su Contenido. OMNIHISTORIA no reclama su titularidad.</li>
-  <li><strong>Licenciamiento público (Creative Commons CC BY-NC-ND 4.0).</strong> Cuando la publicación pública se habilite en fases posteriores, al designar un Contenido como Contenido Público otorgas al público en general una licencia <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es" target="_blank" rel="noopener">Creative Commons Atribución-NoComercial-SinDerivadas 4.0 Internacional (CC BY-NC-ND 4.0)</a>. Conforme a esta licencia, los terceros pueden descargar y compartir libremente el Contenido Público con fines educativos, académicos, culturales o personales, siempre que atribuyan debidamente la obra al autor original, la fuente y el enlace de verificación, <strong>y estrictamente sin modificación, alteración, obra derivada ni explotación comercial</strong> sin tu consentimiento previo y por escrito.</li>
-  <li><strong>Licencia técnica de preservación a la Comunidad.</strong> Para hacer técnicamente posibles el almacenamiento y la preservación a largo plazo, otorgas a la Comunidad y a sus implementadores una licencia mundial, no exclusiva, libre de regalías, perpetua (por la duración de los derechos aplicables) y sublicenciable para alojar, almacenar, copiar, reproducir, cambiar de formato, migrar, convertir, indexar, catalogar, respaldar, calcular huellas, sellar, marcar temporalmente y procesar técnicamente tu Contenido y, únicamente cuando se habilite la publicación pública y respecto del Contenido que designes expresamente como Contenido Público, exhibirlo y hacerlo accesible al público. Esta licencia técnica se extiende a las entidades sucesoras sin fines de lucro, fundaciones, DAO y proveedores de infraestructura de preservación que utilice la Comunidad.</li>
-  <li><strong>Suspensión de la publicación pública durante la Beta.</strong> Durante la fase Beta la publicación pública está suspendida: todo el Contenido se entiende no publicado y no se indexa ni se distribuye públicamente.</li>
-  <li><strong>Tus declaraciones y garantías.</strong> Declaras y garantizas bajo juramento que: (i) eres titular o cuentas con todos los derechos, licencias, permisos y consentimientos necesarios para aportar el Contenido y otorgar las licencias anteriores; (ii) el Contenido no infringe derechos de autor, marcas, privacidad, imagen, confidencialidad ni derechos de la personalidad de terceros; (iii) cuentas con el consentimiento expreso de cada persona viva identificable representada o descrita, u otra base legal; (iv) el Contenido no es ilícito, difamatorio ni engañoso respecto de tu identidad; y (v) el Contenido cumple con la Sección 9.</li>
-  <li><strong>Personas fallecidas o ausentes.</strong> Si aportas Contenido sobre otra persona, actúas como custodio responsable de su memoria y no debes perjudicar, exponer ni difamar a esa persona ni a sus familias.</li>
-  <li><strong>Nota sobre almacenamiento local en Beta.</strong> Durante la Beta, según el módulo utilizado, los archivos originales pueden permanecer localmente en tu dispositivo mientras la Plataforma conserva metadatos, el texto introducido en las herramientas activas y los registros criptográficos de sello derivados. Eres responsable de conservar tus propias copias de seguridad de los archivos originales.</li>
+  <li><strong>Authorship.</strong> You retain your copyright in your Content. OMNIHISTORIA does not claim ownership of it.</li>
+  <li><strong>Public licensing (Creative Commons CC BY-NC-ND 4.0).</strong> When public publication is enabled in later phases, by designating Content as Public Content you grant the general public a <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.en" target="_blank" rel="noopener">Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)</a> license. Under this license, third parties may freely download and share the Public Content for educational, academic, cultural or personal purposes, provided they duly attribute the work to the original author, the source and the verification link, <strong>and strictly without modification, alteration, derivative work or commercial exploitation</strong> without your prior written consent.</li>
+  <li><strong>Technical preservation license to the Community.</strong> To make long-term storage and preservation technically possible, you grant the Community and its implementers a worldwide, non-exclusive, royalty-free, perpetual (for the duration of the applicable rights) and sublicensable license to host, store, copy, reproduce, reformat, migrate, convert, index, catalog, back up, compute fingerprints of, seal, timestamp and technically process your Content and, only when public publication is enabled and with respect to Content you expressly designate as Public Content, to display it and make it accessible to the public. This technical license extends to successor non-profit entities, foundations, DAOs and preservation-infrastructure providers used by the Community.</li>
+  <li><strong>Suspension of public publication during the Beta.</strong> During the Beta phase public publication is suspended: all Content is understood to be unpublished and is neither indexed nor publicly distributed.</li>
+  <li><strong>Your representations and warranties.</strong> You represent and warrant under oath that: (i) you own or hold all rights, licenses, permissions and consents necessary to contribute the Content and grant the above licenses; (ii) the Content does not infringe the copyright, trademarks, privacy, image, confidentiality or personality rights of third parties; (iii) you hold the express consent of each identifiable living person depicted or described, or another legal basis; (iv) the Content is not unlawful, defamatory or misleading as to your identity; and (v) the Content complies with Section 9.</li>
+  <li><strong>Deceased or absent persons.</strong> If you contribute Content about another person, you act as a responsible custodian of their memory and must not harm, expose or defame that person or their families.</li>
+  <li><strong>Note on local storage in Beta.</strong> During the Beta, depending on the module used, original files may remain locally on your device while the Platform retains metadata, the text entered into the active tools and the derived cryptographic seal records. You are responsible for keeping your own backup copies of the original files.</li>
 </ol>
 </section>
 
 <section id="s9">
-<h2>9. Uso aceptable, antiscraping y conductas prohibidas</h2>
-<p>Te comprometes a no hacer, ni intentar hacer, ni ayudar a terceros a hacer, lo siguiente:</p>
+<h2>9. Acceptable Use, Anti-Scraping and Prohibited Conduct</h2>
+<p>You agree not to do, attempt to do, or help third parties to do, any of the following:</p>
 <ol type="a">
-  <li>aportar Contenido ilícito, fraudulento, difamatorio, acosador, de odio, discriminatorio, amenazante, obsceno, sexualmente explícito, explotador, degradante o que incite a la violencia;</li>
-  <li>aportar Contenido que sexualice, explote o ponga en peligro a menores, o cualquier Contenido sobre menores contrario a la Sección 5. Dicho material será denunciado de inmediato a las autoridades competentes;</li>
-  <li>vulnerar la propiedad intelectual, la privacidad, la imagen u otros derechos de terceros;</li>
-  <li>falsear la historia, fabricar identidades, falsificar documentos o sellos, o presentar material de ficción como testimonio fáctico;</li>
-  <li>suplantar a cualquier persona o entidad, o tergiversar tu afiliación o el origen del Contenido;</li>
-  <li>cargar software malicioso, o sondear, escanear, probar la vulnerabilidad de, sobrecargar, aplicar ingeniería inversa a, descompilar, eludir o interferir con la Plataforma, su seguridad, sus sellos o sus controles de acceso;</li>
-  <li><strong>Regla antiscraping y de no entrenamiento de IA:</strong> utilizar robots, arañas, rastreadores, <em>scrapers</em>, scripts automatizados, herramientas de minería de datos o procesos manuales de extracción para recolectar, indexar, descargar masivamente o extraer Contenido, metadatos, sellos o información de usuarios de la Plataforma, o usar cualquier material de la Plataforma para construir, entrenar, ajustar o validar modelos de inteligencia artificial comerciales o propietarios o bases de datos competidoras;</li>
-  <li>usar la Plataforma para correo no deseado, solicitud comercial, publicidad, campañas políticas, manipulación de mercados, lavado de dinero, financiación de actividades ilícitas o cualquier fin ilícito;</li>
-  <li>aportar datos personales sensibles de terceros (números de documentos de identidad, números de cuentas financieras, historiales médicos) sin base legal y sin consentimiento expreso;</li>
-  <li>eludir los límites de invitaciones, los límites de uso o las medidas de suspensión; o</li>
-  <li>usar la Plataforma de cualquier forma que dañe la integridad, la reputación o la continuidad de la Comunidad.</li>
+  <li>contribute Content that is unlawful, fraudulent, defamatory, harassing, hateful, discriminatory, threatening, obscene, sexually explicit, exploitative, degrading or that incites violence;</li>
+  <li>contribute Content that sexualizes, exploits or endangers minors, or any Content about minors contrary to Section 5. Such material will be reported immediately to the competent authorities;</li>
+  <li>violate the intellectual property, privacy, image or other rights of third parties;</li>
+  <li>falsify history, fabricate identities, forge documents or seals, or present fiction as factual testimony;</li>
+  <li>impersonate any person or entity, or misrepresent your affiliation or the origin of Content;</li>
+  <li>upload malicious software, or probe, scan, test the vulnerability of, overload, reverse engineer, decompile, circumvent or interfere with the Platform, its security, its seals or its access controls;</li>
+  <li><strong>Anti-scraping and no-AI-training rule:</strong> use robots, spiders, crawlers, scrapers, automated scripts, data-mining tools or manual extraction processes to collect, index, mass-download or extract Content, metadata, seals or user information from the Platform, or use any material from the Platform to build, train, fine-tune or validate commercial or proprietary artificial intelligence models or competing databases;</li>
+  <li>use the Platform for spam, commercial solicitation, advertising, political campaigns, market manipulation, money laundering, financing of unlawful activities or any unlawful purpose;</li>
+  <li>contribute sensitive personal data of third parties (identity document numbers, financial account numbers, medical records) without a legal basis and without express consent;</li>
+  <li>circumvent invitation limits, usage limits or suspension measures; or</li>
+  <li>use the Platform in any way that harms the integrity, reputation or continuity of the Community.</li>
 </ol>
 </section>
 
 <section id="s10">
-<h2>10. Contenido histórico; sin verificación de veracidad</h2>
+<h2>10. Historical Content; No Verification of Truthfulness</h2>
 <ol type="a">
-  <li>El Contenido representa el relato personal, la memoria, la reflexión filosófica, la visión hermenéutica o los documentos del Participante que lo aportó. OMNIHISTORIA es una herramienta comunitaria de preservación, no una editorial, ni un editor, verificador de hechos, historiador de referencia o árbitro de la verdad.</li>
-  <li>La Comunidad no verifica la exactitud, integridad, autenticidad ni licitud del Contenido y no respalda ningún Contenido ni opinión expresada en él. La responsabilidad exclusiva recae en el Participante que lo afirma o publica.</li>
-  <li>Distintos Participantes pueden mantener recuerdos contradictorios de los mismos hechos. Su coexistencia en el archivo no implica respaldo de OMNIHISTORIA.</li>
-  <li>Debes evaluar cualquier Contenido de manera independiente y no debes basarte en él como hecho establecido, prueba legal o información profesional.</li>
+  <li>Content represents the personal narrative, memory, philosophical reflection, hermeneutic vision or documents of the Participant who contributed it. OMNIHISTORIA is a community preservation tool, not a publishing house, nor a publisher, fact-checker, reference historian or arbiter of truth.</li>
+  <li>The Community does not verify the accuracy, completeness, authenticity or lawfulness of Content and does not endorse any Content or any opinion expressed in it. Exclusive responsibility rests with the Participant who states or publishes it.</li>
+  <li>Different Participants may hold conflicting recollections of the same events. Their coexistence in the archive does not imply endorsement by OMNIHISTORIA.</li>
+  <li>You must evaluate any Content independently and must not rely on it as established fact, legal evidence or professional information.</li>
 </ol>
 </section>
 
 <section id="s11">
-<h2>11. Sellado, certificación y marcas de tiempo</h2>
+<h2>11. Sealing, Certification and Timestamps</h2>
 <ol type="a">
-  <li>El Sello y las funciones asociadas de huella criptográfica (SHA-256) y de marca de tiempo son herramientas técnicas que demuestran que una secuencia digital específica existía en una forma determinada en un momento dado o antes de él, y que no ha sido alterada desde entonces.</li>
-  <li>Un Sello <strong>no</strong> certifica que el Contenido sea veraz, original, lícito, de la autoría de la persona indicada ni de su propiedad. <strong>No</strong> es una notarización, apostilla, certificación legal, firma electrónica cualificada, autenticación de identidad ni registro público oficial.</li>
-  <li>El valor probatorio de cualquier Sello o marca de tiempo depende exclusivamente de la ley y de la autoridad ante la cual se presente. Eres el único responsable de obtener servicios jurídicos o notariales independientes cuando se requieran.</li>
-  <li>Los protocolos de marcado temporal o anclaje de terceros (como OpenTimestamps y las cadenas de bloques públicas) operan de forma independiente; no los controlamos y no somos responsables de su disponibilidad ni de sus cambios.</li>
+  <li>The Seal and the associated cryptographic fingerprint (SHA-256) and timestamp functions are technical tools that demonstrate that a specific digital sequence existed in a particular form at or before a given moment, and that it has not been altered since.</li>
+  <li>A Seal does <strong>not</strong> certify that the Content is truthful, original, lawful, authored by the person indicated or owned by them. It is <strong>not</strong> a notarization, apostille, legal certification, qualified electronic signature, identity authentication or official public record.</li>
+  <li>The evidentiary value of any Seal or timestamp depends exclusively on the law and the authority before which it is presented. You are solely responsible for obtaining independent legal or notarial services where required.</li>
+  <li>Third-party timestamping or anchoring protocols (such as OpenTimestamps and public blockchains) operate independently; we do not control them and are not responsible for their availability or changes.</li>
 </ol>
 </section>
 
 <section id="s12">
-<h2>12. Preservación; sin garantía de perpetuidad</h2>
+<h2>12. Preservation; No Guarantee of Perpetuity</h2>
 <ol type="a">
-  <li><strong>Intención a largo plazo.</strong> El horizonte aspiracional de la Comunidad es preservar el archivo a muy largo plazo (una meta mínima de cien años, con la aspiración de siglos). Es una declaración de propósito y de esfuerzo de buena fe, <strong>no una garantía ni una obligación de resultado</strong>.</li>
-  <li><strong>Migración tecnológica.</strong> La Comunidad pretende migrar formatos e infraestructura con el tiempo para evitar la obsolescencia digital. La selección de formatos, proveedores y arquitecturas queda a criterio de la Comunidad.</li>
-  <li><strong>Beta y pruebas.</strong> La Plataforma está en fase Beta. Puede contener errores, interrumpirse, modificarse, reiniciarse o discontinuarse. No confíes en ella como única copia de seguridad de ningún material.</li>
-  <li><strong>Continuidad.</strong> La preservación depende del esfuerzo voluntario, de la tecnología y de condiciones legales que no pueden garantizarse. En la máxima medida permitida por la ley, la Comunidad no responde por la pérdida, corrupción, inaccesibilidad o imposibilidad de restaurar el Contenido.</li>
-  <li><strong>Sucesores.</strong> La Comunidad podrá transferir el proyecto, sus activos técnicos, archivos y custodia a una fundación sucesora, entidad sin fines de lucro o DAO que asuma la misión bajo protecciones equivalentes.</li>
+  <li><strong>Long-term intent.</strong> The Community’s aspirational horizon is to preserve the archive over the very long term (a minimum goal of one hundred years, with the aspiration of centuries). This is a statement of purpose and good-faith effort, <strong>not a guarantee or an obligation of result</strong>.</li>
+  <li><strong>Technological migration.</strong> The Community intends to migrate formats and infrastructure over time to avoid digital obsolescence. The selection of formats, providers and architectures is at the Community’s discretion.</li>
+  <li><strong>Beta and testing.</strong> The Platform is in the Beta phase. It may contain errors, be interrupted, modified, reset or discontinued. Do not rely on it as the sole backup of any material.</li>
+  <li><strong>Continuity.</strong> Preservation depends on voluntary effort, technology and legal conditions that cannot be guaranteed. To the maximum extent permitted by law, the Community is not liable for the loss, corruption, inaccessibility or impossibility of restoring Content.</li>
+  <li><strong>Successors.</strong> The Community may transfer the project, its technical assets, archives and custody to a successor foundation, non-profit entity or DAO that assumes the mission under equivalent protections.</li>
 </ol>
 </section>
 
 <section id="s13">
-<h2>13. Hoja de ruta y fases</h2>
-<p>OMNIHISTORIA se desarrolla en fases progresivas. La hoja de ruta siguiente expresa una intención y está sujeta a cambios:</p>
+<h2>13. Roadmap and Phases</h2>
+<p>OMNIHISTORIA is being developed in progressive phases. The following roadmap expresses an intention and is subject to change:</p>
 <ol>
-  <li><strong>Prototipo / Beta.</strong> Una prueba limitada, solo por invitación (hasta 1.000 participantes), desplegada en GitHub y Vercel, en la que cada Participante registrado dispone de su propia tesela, con la publicación pública suspendida mientras se prueban las herramientas, se recogen observaciones y se consolida la Comunidad fundadora.</li>
-  <li><strong>Alfa.</strong> Migración a una infraestructura en la nube ampliada con capacidades mejoradas, incluidos módulos institucionales y liberación pública controlada bajo CC BY-NC-ND 4.0.</li>
-  <li><strong>DAO (Web3).</strong> Transición hacia una organización autónoma descentralizada con gobernanza comunitaria.</li>
-  <li><strong>Fase definitiva.</strong> Marco de preservación a largo plazo y de migración tecnológica.</li>
+  <li><strong>Prototype / Beta.</strong> A limited, invitation-only test (up to 1,000 participants), deployed on GitHub and Vercel, in which each registered Participant has their own tesela, with public publication suspended while the tools are tested, feedback is gathered and the founding Community is consolidated.</li>
+  <li><strong>Alpha.</strong> Migration to an expanded cloud infrastructure with enhanced capabilities, including institutional modules and controlled public release under CC BY-NC-ND 4.0.</li>
+  <li><strong>DAO (Web3).</strong> Transition toward a decentralized autonomous organization with community governance.</li>
+  <li><strong>Definitive phase.</strong> Long-term preservation and technological migration framework.</li>
 </ol>
-<p>El avance entre fases puede requerir términos actualizados, consentimientos adicionales y migración de infraestructura. Las funciones previstas para fases posteriores no están disponibles hasta que se liberen expresamente.</p>
+<p>Progress between phases may require updated terms, additional consents and infrastructure migration. Features planned for later phases are not available until they are expressly released.</p>
 </section>
 
 <section id="s14">
-<h2>14. Funciones de inteligencia artificial</h2>
+<h2>14. Artificial Intelligence Functions</h2>
 <ol type="a">
-  <li>La Plataforma integra asistentes de inteligencia artificial operados mediante Proveedores Externos (incluidos Groq, Qwen/Alibaba y Gemini/Google) para dar la bienvenida a los Participantes, ayudar a estructurar relatos, realizar la revisión previa a la publicación («Contraloría») y asistir en tareas administrativas.</li>
-  <li>La salida de la IA puede ser inexacta, incompleta o sesgada. Se ofrece estrictamente como orientación y no constituye asesoramiento histórico, jurídico, médico, financiero ni profesional, ni representa la posición de OMNIHISTORIA.</li>
-  <li>Eres el único responsable de revisar y verificar cualquier texto asistido por IA antes de confiar en él o incorporarlo a tu Contenido.</li>
-  <li>El texto introducido en las funciones con IA se transmite al proveedor de IA correspondiente bajo sus propias condiciones. No introduzcas contraseñas, secretos, datos financieros ni datos personales sensibles de terceros.</li>
+  <li>The Platform integrates artificial intelligence assistants operated through External Providers (including Groq, Qwen/Alibaba and Gemini/Google) to welcome Participants, help structure narratives, perform pre-publication review (“Contraloría”) and assist with administrative tasks.</li>
+  <li>AI output may be inaccurate, incomplete or biased. It is offered strictly as guidance and does not constitute historical, legal, medical, financial or professional advice, nor does it represent the position of OMNIHISTORIA.</li>
+  <li>You are solely responsible for reviewing and verifying any AI-assisted text before relying on it or incorporating it into your Content.</li>
+  <li>Text entered into AI functions is transmitted to the corresponding AI provider under its own terms. Do not enter passwords, secrets, financial data or sensitive personal data of third parties.</li>
 </ol>
 </section>
 
 <section id="s15">
-<h2>15. Convenios institucionales</h2>
-<p>Las universidades, archivos, fundaciones culturales e instituciones similares pueden solicitar un convenio de colaboración institucional. Dichos convenios se rigen por sus propios términos escritos y por estos Términos. La presentación de una solicitud no crea obligación alguna para la Comunidad de aceptarla. Las instituciones son las únicas responsables de verificar los derechos, consentimientos y bases legales de todos los registros que aporten.</p>
+<h2>15. Institutional Agreements</h2>
+<p>Universities, archives, cultural foundations and similar institutions may request an institutional collaboration agreement. Such agreements are governed by their own written terms and by these Terms. Submitting a request creates no obligation for the Community to accept it. Institutions are solely responsible for verifying the rights, consents and legal bases of all records they contribute.</p>
 </section>
 
 <section id="s16">
-<h2>16. Propiedad intelectual de OMNIHISTORIA</h2>
+<h2>16. Intellectual Property of OMNIHISTORIA</h2>
 <ol type="a">
-  <li>La arquitectura de software de la Plataforma, el código fuente, el diseño de interfaz, la disposición visual, la imagen comercial, el nombre, los logotipos, los flujos de trabajo de sellado criptográfico y la compilación colectiva del archivo (distinta del Contenido individual de los Participantes) están protegidos por las leyes de derechos de autor y de propiedad intelectual. Se reservan todos los derechos no concedidos expresamente. La titularidad de esa propiedad corresponderá únicamente a la DAO cuando se constituya e institucionalice, y así se acuerde con los fundadores o proponentes del código.</li>
-  <li>Sujeto al cumplimiento de estos Términos, se te concede una licencia limitada, no exclusiva, intransferible y revocable para acceder y usar la Plataforma con fines de participación personal y no comercial alineada con su misión.</li>
-  <li>Las bibliotecas o dependencias de código abierto incorporadas al software se rigen por sus respectivas licencias permisivas de código abierto.</li>
-  <li>No debes copiar, modificar, distribuir, vender, arrendar, sublicenciar, replicar ni crear obras derivadas de la Plataforma, ni utilizar el nombre o las marcas de OMNIHISTORIA sin autorización previa y por escrito.</li>
-  <li>Si presentas sugerencias, informes de errores o comentarios, otorgas a la Comunidad una licencia perpetua, irrevocable, libre de regalías y mundial para implementarlos sin compensación ni obligación.</li>
+  <li>The Platform’s software architecture, source code, interface design, visual layout, trade dress, name, logos, cryptographic sealing workflows and the collective compilation of the archive (distinct from Participants’ individual Content) are protected by copyright and intellectual property laws. All rights not expressly granted are reserved. Ownership of that property shall belong solely to the DAO once it is constituted and institutionalized, and as agreed with the founders or proponents of the code.</li>
+  <li>Subject to compliance with these Terms, you are granted a limited, non-exclusive, non-transferable and revocable license to access and use the Platform for personal, non-commercial participation aligned with its mission.</li>
+  <li>Open-source libraries or dependencies incorporated into the software are governed by their respective permissive open-source licenses.</li>
+  <li>You must not copy, modify, distribute, sell, lease, sublicense, replicate or create derivative works of the Platform, nor use the OMNIHISTORIA name or marks without prior written authorization.</li>
+  <li>If you submit suggestions, bug reports or feedback, you grant the Community a perpetual, irrevocable, royalty-free, worldwide license to implement them without compensation or obligation.</li>
 </ol>
 </section>
 
 <section id="s17">
-<h2>17. Puerto seguro, reclamos por derechos de autor y reportes</h2>
+<h2>17. Safe Harbor, Copyright Claims and Reports</h2>
 <ol type="a">
-  <li><strong>Puerto seguro de intermediario.</strong> OMNIHISTORIA opera únicamente como custodio técnico pasivo y herramienta comunitaria descentralizada. En la máxima medida permitida por los principios internacionales de puerto seguro (incluidos la DMCA / 17 U.S.C. &sect; 512 y las protecciones equivalentes de responsabilidad de intermediarios), la Comunidad y sus coordinadores no son responsables del Contenido cargado o introducido por los Participantes.</li>
-  <li><strong>Reportes.</strong> Cualquier persona puede reportar Contenido o conductas que considere que infringen derechos de autor, privacidad, identidad o la ley aplicable, escribiendo a <a href="mailto:contacomnih@proton.me">contacomnih@proton.me</a>.</li>
-  <li><strong>Aviso de infracción.</strong> El titular de derechos que alegue una infracción de derechos de autor o de propiedad intelectual debe enviar un aviso escrito que contenga: (i) la identificación de la obra protegida que se alega infringida; (ii) la identificación exacta y la ubicación en la Plataforma del Contenido cuestionado; (iii) los datos completos de contacto del reclamante; (iv) una declaración de buena fe de que el uso cuestionado no está autorizado por el titular, su agente o la ley; (v) una declaración, bajo pena de perjurio, de que el aviso es exacto y de que el reclamante está autorizado para actuar en nombre del titular; y (vi) una firma física o electrónica.</li>
-  <li><strong>Retiro preventivo y contranotificación.</strong> Al recibir un aviso válido, la Comunidad actuará con prontitud para ocultar o retirar el acceso al Contenido cuestionado, notificará al Participante que lo aportó y permitirá una contranotificación de buena fe cuando proceda. A los infractores reincidentes se les cancelará definitivamente la cuenta.</li>
-  <li>Los avisos abusivos, de mala fe o a sabiendas falsos pueden exponer a quien los envíe a responsabilidad por daños y costas legales.</li>
+  <li><strong>Intermediary safe harbor.</strong> OMNIHISTORIA operates solely as a passive technical custodian and decentralized community tool. To the maximum extent permitted by international safe-harbor principles (including the DMCA / 17 U.S.C. &sect; 512 and equivalent intermediary-liability protections), the Community and its coordinators are not liable for Content uploaded or entered by Participants.</li>
+  <li><strong>Reports.</strong> Anyone may report Content or conduct they believe infringes copyright, privacy, identity or applicable law by writing to <a href="mailto:contacomnih@proton.me">contacomnih@proton.me</a>.</li>
+  <li><strong>Notice of infringement.</strong> A rights holder alleging copyright or intellectual property infringement must send a written notice containing: (i) identification of the protected work claimed to be infringed; (ii) the exact identification and location on the Platform of the disputed Content; (iii) the complainant’s full contact details; (iv) a good-faith statement that the disputed use is not authorized by the rights holder, its agent or the law; (v) a statement, under penalty of perjury, that the notice is accurate and that the complainant is authorized to act on behalf of the rights holder; and (vi) a physical or electronic signature.</li>
+  <li><strong>Preventive removal and counter-notice.</strong> Upon receiving a valid notice, the Community will act promptly to hide or remove access to the disputed Content, notify the Participant who contributed it and allow a good-faith counter-notice where appropriate. Repeat infringers will have their accounts permanently cancelled.</li>
+  <li>Abusive, bad-faith or knowingly false notices may expose the sender to liability for damages and legal costs.</li>
 </ol>
 </section>
 
 <section id="s18">
-<h2>18. Datos personales: solo tuyos</h2>
+<h2>18. Personal Data: Yours Alone</h2>
 <div class="box">
-  <p><strong>Los datos personales pertenecen exclusivamente al Participante.</strong> OMNIHISTORIA no se apropia de datos personales con fines comerciales y jamás los vende, alquila, licencia, intercambia ni monetiza.</p>
+  <p><strong>Personal data belongs exclusively to the Participant.</strong> OMNIHISTORIA does not appropriate personal data for commercial purposes and never sells, rents, licenses, exchanges or monetizes it.</p>
 </div>
-<p>La privacidad por defecto se aplica durante toda la fase Beta (en la que la publicación pública está deshabilitada) y rige todo el tratamiento de datos personales conforme a la <a href="/privacy">Política de Privacidad</a>, que forma parte integral de estos Términos.</p>
+<p>Privacy by default applies throughout the Beta phase (in which public publication is disabled) and governs all processing of personal data in accordance with the <a href="/privacy">Privacy Policy</a>, which forms an integral part of these Terms.</p>
 </section>
 
 <section id="s19">
-<h2>19. Proveedores externos y enlaces</h2>
-<p>La Plataforma se apoya en Proveedores Externos (incluidos GitHub, Vercel, Firebase/Google Cloud, Groq, Qwen/Alibaba, Gemini/Google, OpenTimestamps y proveedores de correo electrónico). No controlamos ni respaldamos a estos terceros y no somos responsables de su disponibilidad, prácticas de seguridad, interrupciones ni cambios de políticas. Tu interacción con servicios de terceros o con herramientas de traducción del navegador se rige por sus respectivos términos.</p>
+<h2>19. External Providers and Links</h2>
+<p>The Platform relies on External Providers (including GitHub, Vercel, Firebase/Google Cloud, Groq, Qwen/Alibaba, Gemini/Google, OpenTimestamps and email providers). We do not control or endorse these third parties and are not responsible for their availability, security practices, interruptions or policy changes. Your interaction with third-party services or with browser translation tools is governed by their respective terms.</p>
 </section>
 
 <section id="s20">
-<h2>20. Sin asesoramiento profesional</h2>
-<p>Nada en la Plataforma constituye asesoramiento jurídico, notarial, histórico, genealógico, financiero, tributario, médico ni psicológico, ni crea relación fiduciaria o de cliente profesional alguna. Consulta a profesionales cualificados antes de basarte en cualquier información para decisiones jurídicas o formales.</p>
+<h2>20. No Professional Advice</h2>
+<p>Nothing on the Platform constitutes legal, notarial, historical, genealogical, financial, tax, medical or psychological advice, nor does it create any fiduciary or professional client relationship. Consult qualified professionals before relying on any information for legal or formal decisions.</p>
 </section>
 
 <section id="s21">
-<h2>21. Exclusión de garantías</h2>
-<p class="caps">En la máxima medida permitida por la ley aplicable, la Plataforma y todas las herramientas, sellos, asistentes y recursos puestos a disposición a través de ella se ofrecen «tal cual» y «según disponibilidad», sin garantías de ningún tipo, ya sean expresas, implícitas o legales, incluidas las garantías implícitas de comerciabilidad, idoneidad para un fin particular, titularidad, no infracción, exactitud, disponibilidad, seguridad, continuidad, funcionamiento sin errores, o de que el Contenido será preservado, recuperable, inalterado o reconocido legalmente. Accedes a la Plataforma y la usas enteramente bajo tu propio riesgo.</p>
+<h2>21. Disclaimer of Warranties</h2>
+<p class="caps">To the maximum extent permitted by applicable law, the Platform and all tools, seals, assistants and resources made available through it are provided “as is” and “as available,” without warranties of any kind, whether express, implied or statutory, including implied warranties of merchantability, fitness for a particular purpose, title, non-infringement, accuracy, availability, security, continuity, error-free operation, or that Content will be preserved, recoverable, unaltered or legally recognized. You access and use the Platform entirely at your own risk.</p>
 </section>
 
 <section id="s22">
-<h2>22. Limitación de responsabilidad</h2>
-<p class="caps">En la máxima medida permitida por la ley aplicable, ni la Comunidad, ni el Administrador, ni los fundadores, coordinadores, colaboradores, voluntarios, asesores, sucesores o proveedores de infraestructura (las «Partes de OMNIHISTORIA») serán responsables de daños indirectos, incidentales, especiales, consecuentes, ejemplarizantes o punitivos, ni de la pérdida de datos, beneficios, fondo de comercio, reputación, oportunidades o uso derivados de la Plataforma o de estos Términos o relacionados con ellos, bajo cualquier teoría de responsabilidad, aun si se les hubiera advertido de la posibilidad de tales daños.</p>
-<p class="caps">En la máxima medida permitida por la ley, la responsabilidad total acumulada de las Partes de OMNIHISTORIA por todas las reclamaciones derivadas de la Plataforma o de estos Términos, o relacionadas con ellos, no excederá de cien dólares de los Estados Unidos de América (US$100).</p>
-<p>La Comunidad no asume responsabilidad alguna por el Contenido aportado por los Participantes ni por los actos independientes o las violaciones legales de terceros. Nada de lo aquí dispuesto excluye la responsabilidad que no pueda excluirse conforme a la ley imperativa aplicable.</p>
+<h2>22. Limitation of Liability</h2>
+<p class="caps">To the maximum extent permitted by applicable law, neither the Community, nor the Administrator, nor the founders, coordinators, contributors, volunteers, advisors, successors or infrastructure providers (the “OMNIHISTORIA Parties”) shall be liable for indirect, incidental, special, consequential, exemplary or punitive damages, or for the loss of data, profits, goodwill, reputation, opportunities or use arising from or related to the Platform or these Terms, under any theory of liability, even if advised of the possibility of such damages.</p>
+<p class="caps">To the maximum extent permitted by law, the total cumulative liability of the OMNIHISTORIA Parties for all claims arising from or related to the Platform or these Terms shall not exceed one hundred United States dollars (US$100).</p>
+<p>The Community assumes no liability whatsoever for Content contributed by Participants or for the independent acts or legal violations of third parties. Nothing herein excludes liability that cannot be excluded under mandatory applicable law.</p>
 </section>
 
 <section id="s23">
-<h2>23. Indemnidad</h2>
-<p>Te comprometes a defender, indemnizar y mantener indemnes a las Partes de OMNIHISTORIA frente a toda reclamación, demanda, litigio, daño, pérdida, responsabilidad, sentencia, transacción, costo y gasto (incluidos honorarios razonables de abogados) derivados de o relacionados con: (a) tu Contenido; (b) tu incumplimiento de estos Términos o de cualquier ley aplicable; (c) tu infracción de cualquier derecho de propiedad intelectual, de autor, de privacidad, de honor, de personalidad o de imagen de un tercero; (d) cualquier información o identidad falsa, fabricada o engañosa proporcionada por ti; o (e) tu extracción no autorizada (scraping), tu uso indebido de la Plataforma o la vulneración de tu cuenta. La Comunidad se reserva el derecho, a tu costa, de asumir la defensa y el control exclusivos de cualquier asunto sujeto a tu indemnidad.</p>
+<h2>23. Indemnification</h2>
+<p>You agree to defend, indemnify and hold harmless the OMNIHISTORIA Parties from and against any claim, demand, lawsuit, damage, loss, liability, judgment, settlement, cost and expense (including reasonable attorneys’ fees) arising from or related to: (a) your Content; (b) your breach of these Terms or of any applicable law; (c) your infringement of any intellectual property, copyright, privacy, honor, personality or image right of a third party; (d) any false, fabricated or misleading information or identity provided by you; or (e) your unauthorized scraping, your misuse of the Platform or the compromise of your account. The Community reserves the right, at your expense, to assume the exclusive defense and control of any matter subject to your indemnification.</p>
 </section>
 
 <section id="s24">
-<h2>24. Renuncia a reclamaciones</h2>
-<p>En la máxima medida permitida por la ley, liberas y exoneras a las Partes de OMNIHISTORIA de toda reclamación, disputa o responsabilidad derivada de controversias entre tú y otros Participantes o terceros, del Contenido o la conducta de otros Participantes, de cualquier pérdida, corrupción o indisponibilidad del Contenido, y del carácter experimental Beta de la Plataforma.</p>
+<h2>24. Waiver of Claims</h2>
+<p>To the maximum extent permitted by law, you release and discharge the OMNIHISTORIA Parties from all claims, disputes or liability arising from disputes between you and other Participants or third parties, from the Content or conduct of other Participants, from any loss, corruption or unavailability of Content, and from the experimental Beta nature of the Platform.</p>
 </section>
 
 <section id="s25">
-<h2>25. Fuerza mayor</h2>
-<p>Las Partes de OMNIHISTORIA no serán responsables de ningún incumplimiento o retraso derivado de causas fuera de su control razonable, incluidos desastres naturales, guerra, disturbios civiles, actuaciones gubernamentales o regulatorias, sanciones, cortes de energía o de telecomunicaciones, ciberataques, o la suspensión, discontinuación o modificación de términos de cualquier Proveedor Externo o red de cadena de bloques.</p>
+<h2>25. Force Majeure</h2>
+<p>The OMNIHISTORIA Parties shall not be liable for any failure or delay resulting from causes beyond their reasonable control, including natural disasters, war, civil unrest, governmental or regulatory actions, sanctions, power or telecommunications outages, cyberattacks, or the suspension, discontinuation or change of terms of any External Provider or blockchain network.</p>
 </section>
 
 <section id="s26">
-<h2>26. Suspensión, retiro y terminación</h2>
+<h2>26. Suspension, Withdrawal and Termination</h2>
 <ol type="a">
-  <li>La Comunidad o el Administrador podrán, a su sola discreción y sin responsabilidad, suspender o terminar tu acceso, ocultar o retirar Contenido o revocar invitaciones si consideran razonablemente que has incumplido estos Términos, puesto en peligro el archivo, actuado de forma ilícita, o ante una orden legal válida o una necesidad de seguridad.</li>
-  <li>Puedes dejar de participar en cualquier momento y solicitar el cierre de tu cuenta escribiendo a <a href="mailto:contacomnih@proton.me">contacomnih@proton.me</a>.</li>
-  <li><strong>Subsistencia de los registros de archivo.</strong> La terminación no obliga a la Comunidad a borrar las huellas criptográficas ancladas en protocolos descentralizados ni los registros conservados lícitamente con fines históricos, archivísticos o de interés público.</li>
-  <li>Las Secciones 2, 7, 8, 9, 10, 11, 12, 16, 17, 21 a 27 y 30 subsisten tras cualquier terminación de estos Términos.</li>
+  <li>The Community or the Administrator may, at their sole discretion and without liability, suspend or terminate your access, hide or remove Content or revoke invitations if they reasonably believe that you have breached these Terms, endangered the archive, acted unlawfully, or in response to a valid legal order or a security need.</li>
+  <li>You may stop participating at any time and request the closure of your account by writing to <a href="mailto:contacomnih@proton.me">contacomnih@proton.me</a>.</li>
+  <li><strong>Survival of archival records.</strong> Termination does not oblige the Community to delete cryptographic fingerprints anchored in decentralized protocols or records lawfully retained for historical, archival or public-interest purposes.</li>
+  <li>Sections 2, 7, 8, 9, 10, 11, 12, 16, 17, 21 through 27 and 30 survive any termination of these Terms.</li>
 </ol>
 </section>
 
 <section id="s27">
-<h2>27. Aviso previo y resolución de controversias</h2>
+<h2>27. Prior Notice and Dispute Resolution</h2>
 <ol type="a">
-  <li><strong>Aviso previo obligatorio de 30 días y resolución de buena fe.</strong> Antes de iniciar cualquier reclamación formal, demanda o procedimiento judicial contra cualquier Parte de OMNIHISTORIA, debes enviar un aviso escrito detallado a <a href="mailto:contacomnih@proton.me">contacomnih@proton.me</a> en el que expongas el fundamento fáctico y jurídico de tu inquietud, y conceder un plazo mínimo de <strong>treinta (30) días naturales</strong> para su revisión de buena fe, subsanación o mediación informal.</li>
-  <li><strong>Solo reclamaciones individuales; renuncia a acciones colectivas.</strong> En la máxima medida permitida por la ley, toda controversia deberá plantearse únicamente a título individual y no como demandante o miembro de una clase en ningún procedimiento colectivo, consolidado o representativo.</li>
-  <li><strong>Plazo de prescripción de un año.</strong> En la máxima medida permitida por la ley aplicable, toda reclamación o causa de acción derivada de la Plataforma o de estos Términos, o relacionada con ellos, deberá presentarse dentro del plazo de <strong>un (1) año</strong> desde que surgió, o quedará definitivamente extinguida.</li>
+  <li><strong>Mandatory 30-day prior notice and good-faith resolution.</strong> Before initiating any formal claim, lawsuit or judicial proceeding against any OMNIHISTORIA Party, you must send a detailed written notice to <a href="mailto:contacomnih@proton.me">contacomnih@proton.me</a> setting out the factual and legal basis of your concern, and allow a minimum period of <strong>thirty (30) calendar days</strong> for good-faith review, cure or informal mediation.</li>
+  <li><strong>Individual claims only; waiver of class actions.</strong> To the maximum extent permitted by law, any dispute must be brought solely in an individual capacity and not as a plaintiff or class member in any class, consolidated or representative proceeding.</li>
+  <li><strong>One-year limitation period.</strong> To the maximum extent permitted by applicable law, any claim or cause of action arising from or related to the Platform or these Terms must be filed within <strong>one (1) year</strong> after it arose, or it will be permanently barred.</li>
 </ol>
 </section>
 
 <section id="s28">
-<h2>28. Cumplimiento de las leyes</h2>
-<p>Eres el único responsable de cumplir todas las leyes locales, nacionales e internacionales que te sean aplicables a ti y a tu Contenido, incluidas las de derechos de autor, protección de datos, control de exportaciones, sanciones y prevención del lavado de dinero. La Comunidad podrá restringir el acceso desde cualquier jurisdicción donde la ley limite su operación.</p>
+<h2>28. Compliance with Laws</h2>
+<p>You are solely responsible for complying with all local, national and international laws applicable to you and your Content, including those on copyright, data protection, export controls, sanctions and anti-money-laundering. The Community may restrict access from any jurisdiction where the law limits its operation.</p>
 </section>
 
 <section id="s29">
-<h2>29. Cambios en estos Términos</h2>
-<p>La Comunidad podrá revisar estos Términos a medida que el proyecto evolucione a través de sus fases. Publicaremos la versión actualizada con una nueva fecha de «Última actualización» y notificaremos a los Participantes activos los cambios sustanciales. El acceso continuado tras la fecha de entrada en vigor constituye aceptación de los Términos revisados.</p>
+<h2>29. Changes to these Terms</h2>
+<p>The Community may revise these Terms as the project evolves through its phases. We will publish the updated version with a new “Last updated” date and will notify active Participants of substantial changes. Continued access after the effective date constitutes acceptance of the revised Terms.</p>
 </section>
 
 <section id="s30">
-<h2>30. Disposiciones generales</h2>
+<h2>30. General Provisions</h2>
 <ul>
-  <li><strong>Idioma de control.</strong> El inglés es el idioma oficial y de control de estos Términos y de la Política de Privacidad. Cualquier traducción al castellano o a otros idiomas se ofrece únicamente como referencia y para facilitar la comprensión; en caso de discrepancia, prevalecerá la versión en inglés.</li>
-  <li><strong>Acuerdo íntegro.</strong> Estos Términos y la Política de Privacidad constituyen el acuerdo íntegro respecto de tu participación en OMNIHISTORIA.</li>
-  <li><strong>Divisibilidad.</strong> Si una autoridad competente declara inválida o inaplicable alguna cláusula o subcláusula, esta se aplicará en la máxima medida posible o se suprimirá sin afectar la validez y exigibilidad de las demás disposiciones.</li>
-  <li><strong>Sin renuncia.</strong> La falta de exigencia de cualquier disposición no constituirá renuncia a ese derecho.</li>
-  <li><strong>Cesión.</strong> No puedes ceder tus derechos ni tu cuenta sin consentimiento escrito. La Comunidad podrá ceder estos Términos a cualquier fundación sucesora, entidad sin fines de lucro o DAO que continúe la misión.</li>
-  <li><strong>Aceptación electrónica.</strong> La aceptación electrónica mediante el registro, el clic en la invitación o el uso de la Plataforma tiene el pleno efecto legal de una firma manuscrita.</li>
+  <li><strong>Governing language.</strong> English is the official and governing language of these Terms and of the Privacy Policy. Any translation into Spanish or other languages, including those produced with the language selector or by your browser, is provided for reference only and to facilitate understanding; in case of discrepancy, the English version shall prevail.</li>
+  <li><strong>Entire agreement.</strong> These Terms and the Privacy Policy constitute the entire agreement regarding your participation in OMNIHISTORIA.</li>
+  <li><strong>Severability.</strong> If a competent authority declares any clause or sub-clause invalid or unenforceable, it will be applied to the maximum extent possible or removed without affecting the validity and enforceability of the other provisions.</li>
+  <li><strong>No waiver.</strong> Failure to enforce any provision shall not constitute a waiver of that right.</li>
+  <li><strong>Assignment.</strong> You may not assign your rights or your account without written consent. The Community may assign these Terms to any successor foundation, non-profit entity or DAO that continues the mission.</li>
+  <li><strong>Electronic acceptance.</strong> Electronic acceptance by registering, clicking the invitation or using the Platform has the full legal effect of a handwritten signature.</li>
 </ul>
 </section>
 
 <section id="s31">
-<h2>31. Contacto y contraloría comunitaria</h2>
-<p>Para consultas sobre estos Términos, avisos de infracción, reportes de abuso o solicitudes de datos, escribe a: <a href="mailto:contacomnih@proton.me">contacomnih@proton.me</a>.</p>
-<p>Todo aviso o reporte recibido se somete a valoración y contraloría comunitaria para mejorar y salvaguardar la Plataforma, además de atender los procedimientos formales previstos en las Secciones 17 y 27.</p>
-<p>La responsabilidad recae exclusivamente en quien afirma, aporta o publica. La Comunidad no asume responsabilidad conjunta ni vicaria por las violaciones legales cometidas por terceros.</p>
-<p>OMNIHISTORIA no existe como entidad jurídica; existe únicamente como herramientas digitales puestas a disposición del público.</p>
+<h2>31. Contact and Community Oversight</h2>
+<p>For questions about these Terms, notices of infringement, abuse reports or data requests, write to: <a href="mailto:contacomnih@proton.me">contacomnih@proton.me</a>.</p>
+<p>Every notice or report received is submitted to community assessment and oversight in order to improve and safeguard the Platform, in addition to handling the formal procedures provided for in Sections 17 and 27.</p>
+<p>Responsibility rests exclusively with whoever states, contributes or publishes. The Community assumes no joint or vicarious liability for legal violations committed by third parties.</p>
+<p>OMNIHISTORIA does not exist as a legal entity; it exists solely as digital tools made available to the public.</p>
 </section>
 
 </main>
 
 <footer>
-  <p>&copy; 2026 Repertorio de Legado de la OMNIHISTORIA. Iniciativa filantrópica, para la preservación de la historia contemporánea, las crónicas familiares y sociales, en formato digital.</p>
-  <p>Contenidos públicos con autoría reconocida y responsable de sus autores, bajo licencia <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">Creative Commons CC BY-NC-ND 4.0</a> (Atribución - No Comercial - Sin Derivadas). Software, arquitectura y marcas con derechos reservados. Créditos públicos de asistencia IA en diseño y desarrollo: Gemini by Google y Claude by Anthropic.</p>
+  <p>&copy; 2026 Legacy Repertory of the OMNIHISTORIA. Philanthropic initiative for the preservation of contemporary history and of family and social chronicles, in digital format.</p>
+  <p>Public content with recognized authorship, the responsibility of its authors, under the <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">Creative Commons CC BY-NC-ND 4.0</a> license (Attribution - NonCommercial - NoDerivatives). Software, architecture and trademarks: all rights reserved. Public credits for AI assistance in design and development: Gemini by Google and Claude by Anthropic.</p>
 </footer>
+
+<div class="gtranslate_wrapper"></div>
+<script>
+window.gtranslateSettings = {
+  "default_language": "en",
+  "native_language_names": true,
+  "detect_browser_language": true,
+  "languages": ["en","es","fr","pt","de","it","zh-CN","ar","ru","ja","hi","bn","ur","ko","tr","nl","pl","uk","qu","gn"],
+  "wrapper_selector": ".gtranslate_wrapper"
+}
+</script>
+<script src="https://cdn.gtranslate.net/widgets/latest/dropdown.js" defer></script>
 
 </body>
 </html>
