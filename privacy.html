@@ -300,6 +300,21 @@
   <p>Public content with recognized authorship, the responsibility of its authors, under the <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">Creative Commons CC BY-NC-ND 4.0</a> license (Attribution - NonCommercial - NoDerivatives). Software, architecture and trademarks: all rights reserved. Public credits for AI assistance in design and development: Gemini by Google and Claude by Anthropic.</p>
 </footer>
 
+<script>
+/* Always start in English: clear any language cookie left by other pages (e.g. login.html in Spanish),
+   except when the visitor just picked a language on this page and the widget reloaded it. */
+(function(){
+  try{
+    var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};
+    if(nav.type==='reload') return;
+    var h=location.hostname, parts=h.split('.'), doms=['',';domain='+h,';domain=.'+h];
+    if(parts.length>2){ doms.push(';domain=.'+parts.slice(-2).join('.')); }
+    doms.forEach(function(d){
+      document.cookie='googtrans=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/'+d;
+    });
+  }catch(e){}
+})();
+</script>
 <div class="gtranslate_wrapper"></div>
 <script>
 window.gtranslateSettings = {
