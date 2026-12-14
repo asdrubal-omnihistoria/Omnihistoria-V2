@@ -1,7 +1,7 @@
 {
-  "name": "OMNIH | Repositorio de Legado",
+  "name": "OMNIH | Repertory of the Omnihistory",
   "short_name": "OMNIH",
-  "description": "Repositorio de legado y servicio público de Omnihistoria",
+  "description": "Repertory of the Omnihistory: a space where people record, preserve and certify their own history.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
