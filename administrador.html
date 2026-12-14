@@ -6,7 +6,8 @@
 <meta name="robots" content="noindex, nofollow">
 <title>OMNIH | Administrador del Bloc</title>
 <style>
-  :root { --bg:#edf2f7; --card:#fff; --ink:#0f172a; --mute:#64748b; --gold:#c5a059; --green:#10b981; --line:#e2e8f0; --blue:#0284c7; --red:#b91c1c; }
+  :root { --bg:#edf2f7; --card:#fff; --ink:#0f172a; --mute:#64748b; --gold:#c5a059; --green:#10b981; --line:#e2e8f0; --blue:#0284c7; --red:#b91c1c;
+          --border-color:var(--line); --text-dark:var(--ink); --text-muted:var(--mute); --accent-gold:var(--gold); --active-blue:var(--blue); }
   * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,sans-serif; }
   body { background:var(--bg); color:var(--ink); padding:1rem .5rem; display:flex; justify-content:center; }
   .frame { max-width:720px; width:100%; background:var(--card); border:1px solid var(--line); border-radius:24px; padding:1.25rem 1rem; box-shadow:0 10px 25px -5px rgba(0,0,0,.05); }
@@ -20,15 +21,16 @@
   label { display:block; font-size:.78rem; font-weight:700; margin:.6rem 0 .25rem; }
   input, textarea, select { width:100%; border:1px solid var(--line); border-radius:10px; padding:.55rem .65rem; font-size:.9rem; color:var(--ink); background:#fff; }
   textarea { min-height:90px; resize:vertical; line-height:1.5; }
-  input:focus, textarea:focus, select:focus, button:focus-visible { outline:2px solid var(--gold); outline-offset:1px; }
+  input:focus, textarea:focus, select:focus, button:focus-visible, #editor:focus { outline:2px solid var(--gold); outline-offset:1px; }
   .fila { display:grid; grid-template-columns:1fr 1fr; gap:.6rem; }
   button { border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:999px; padding:.45rem .9rem; font-size:.8rem; font-weight:700; cursor:pointer; }
   button:hover { border-color:var(--gold); }
+  button:disabled { opacity:.5; cursor:default; }
   button.principal { background:var(--ink); color:#fff; border-color:var(--ink); }
   button.peligro { color:var(--red); }
   .acciones { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.8rem; }
   ul { list-style:none; margin-top:.4rem; }
-  li { border:1px solid var(--line); border-radius:14px; padding:.6rem .75rem; margin-bottom:.5rem; }
+  li.art { border:1px solid var(--line); border-radius:14px; padding:.6rem .75rem; margin-bottom:.5rem; }
   li .t { font-size:.9rem; font-weight:800; }
   li .m { font-size:.72rem; color:var(--mute); margin:.1rem 0 .4rem; }
   li .acciones { margin-top:.3rem; }
@@ -36,7 +38,34 @@
   #estado { font-size:.8rem; margin-top:.6rem; color:var(--mute); }
   #estado.ok { color:var(--green); } #estado.aviso { color:var(--red); }
   .vacio { font-size:.82rem; color:var(--mute); padding:.5rem 0; }
-  .fijo { display:inline-block; background:var(--bg); border-radius:8px; padding:.2rem .5rem; font-size:.8rem; font-weight:700; }
+
+  /* Barra de formato y editor */
+  .barra { display:flex; flex-wrap:wrap; gap:.35rem; align-items:center; border:1px solid var(--line); border-bottom:0; border-radius:10px 10px 0 0; padding:.4rem; background:#f8fafc; }
+  .barra button { border-radius:8px; padding:.3rem .55rem; min-width:2rem; }
+  .barra select { width:auto; padding:.3rem .4rem; font-size:.78rem; border-radius:8px; }
+  .barra input[type=color] { width:2.2rem; height:1.9rem; padding:0; border-radius:8px; cursor:pointer; }
+  .barra .sep { width:1px; align-self:stretch; background:var(--line); margin:0 .15rem; }
+  #editor { min-height:220px; border:1px solid var(--line); border-radius:0 0 10px 10px; padding:.7rem .8rem; font-size:.95rem; line-height:1.6; overflow-wrap:anywhere; }
+  #editor:empty::before { content:attr(data-vacio); color:var(--mute); }
+  #editor h2 { font-size:1.12rem; margin:.8rem 0 .3rem; } #editor h3 { font-size:.98rem; margin:.7rem 0 .3rem; }
+  #editor p { margin:0 0 .6rem; } #editor ul, #editor ol { margin:0 0 .6rem 1.3rem; }
+  #editor blockquote { border-left:3px solid var(--line); padding-left:.7rem; color:var(--mute); margin:0 0 .6rem; }
+
+  /* Foto */
+  #fotoPrev { display:block; max-width:100%; max-height:220px; margin-top:.5rem; border:1px solid var(--line); border-radius:12px; padding:4px; }
+  #fotoInfo { font-size:.74rem; color:var(--mute); margin-top:.3rem; }
+
+  /* Vista previa */
+  #vista { position:fixed; inset:0; z-index:50; background:rgba(15,23,42,.55); overflow-y:auto; display:flex; justify-content:center; padding:1rem .5rem; }
+  #vista .hoja { width:100%; max-width:480px; background:#fff; border-radius:20px; padding:1.1rem 1rem; align-self:flex-start; }
+  #vista .rotulo { font-size:.72rem; font-weight:800; color:var(--gold); text-transform:uppercase; letter-spacing:.04em; margin:.2rem 0 .5rem; }
+  #vista hr { border:0; border-top:1px dashed var(--line); margin:1.1rem 0; }
+  .blog-card { background:#f8fafc; border:1px solid var(--border-color); border-radius:12px; padding:12px; }
+  .blog-meta-row { display:flex; justify-content:space-between; font-size:.7rem; color:var(--text-muted); margin-bottom:4px; }
+  .blog-badge-cat { font-weight:700; color:var(--active-blue); text-transform:uppercase; }
+  .blog-card-h3 { font-size:.88rem; font-weight:700; color:var(--text-dark); margin-bottom:4px; }
+  .blog-card-p { font-size:.78rem; color:var(--text-muted); line-height:1.4; }
+
   #puerta { max-width:420px; width:100%; background:var(--card); border:1px solid var(--line); border-radius:24px; padding:1.5rem 1.25rem; box-shadow:0 10px 25px -5px rgba(0,0,0,.05); align-self:flex-start; margin-top:10vh; }
   #puerta h1 { margin-bottom:.35rem; }
   #puerta .nota { margin-bottom:.4rem; }
@@ -58,6 +87,7 @@
   </form>
   <div id="msgPuerta" role="alert"></div>
 </div>
+
 <div class="frame" id="panel" hidden>
   <header>
     <h1>Administrador del Bloc</h1>
@@ -65,27 +95,14 @@
   </header>
 
   <section>
-    <h2>1. Cargar el contenido actual</h2>
-    <p class="nota">Elige el archivo <b>json/contenido.json</b> que hoy está en tu repositorio. Así no se pierden los países ni los artículos que ya existen. Si todavía no tienes uno, empieza vacío.</p>
-    <input type="file" id="archivo" accept=".json,application/json">
-    <div class="acciones"><button type="button" id="btnVacio">Empezar vacío</button></div>
-    <div id="estado">Aún no cargas ningún archivo.</div>
-  </section>
-
-  <section>
-    <h2>2. Métricas del index</h2>
-    <p class="nota">Estas cifras se muestran en la ficha de cobertura. Seguridad del protocolo se muestra fija en el index (<span class="fijo">100% SHA-256</span>) y no se edita aquí.</p>
-    <div class="fila">
-      <div><label for="mb">Almacenamiento resguardado (MB)</label><input type="number" id="mb" min="0" step="any" inputmode="decimal"></div>
-      <div><label for="dep">Despliegues (total)</label><input type="number" id="dep" min="0" step="1" inputmode="numeric"></div>
-    </div>
-    <p class="nota" style="margin-top:.6rem">Países incorporados en el archivo: <b id="np">0</b> (solo lectura; las métricas por país vienen después).</p>
-  </section>
-
-  <section>
-    <h2>3. Artículos del Bloc</h2>
-    <p class="nota">El orden de esta lista es el orden en que aparecen en el index.</p>
+    <h2>Artículos publicados</h2>
+    <p class="nota">Los artículos viven en Firebase y el index los muestra de inmediato, del más reciente al más antiguo. No hay archivos que descargar ni subir.</p>
     <ul id="lista"></ul>
+  </section>
+
+  <section>
+    <h2 id="tituloForm">Nuevo artículo</h2>
+    <p class="nota">Orden del artículo: título, foto, nota resumen y contenido.</p>
 
     <label for="categoria">Categoría</label>
     <input type="text" id="categoria" maxlength="40">
@@ -93,158 +110,98 @@
       <div><label for="fecha">Fecha</label><input type="date" id="fecha"></div>
       <div><label for="titulo">Título</label><input type="text" id="titulo" maxlength="140"></div>
     </div>
-    <label for="extracto">Extracto (lo que se ve en la tarjeta)</label>
+
+    <label for="foto">Foto (opcional)</label>
+    <input type="file" id="foto" accept="image/*">
+    <img id="fotoPrev" alt="" hidden>
+    <div id="fotoInfo"></div>
+    <div class="acciones" id="accFoto" hidden><button type="button" id="btnQuitarFoto" class="peligro">Quitar foto</button></div>
+
+    <label for="extracto">Nota resumen (lo que se ve en la tarjeta)</label>
     <textarea id="extracto" maxlength="400"></textarea>
-    <label for="cuerpo">Cuerpo (lo que se lee al abrir)</label>
-    <textarea id="cuerpo" style="min-height:160px"></textarea>
+
+    <label>Contenido</label>
+    <div class="barra" id="barra">
+      <select id="selBloque" aria-label="Formato de párrafo">
+        <option value="">Formato</option>
+        <option value="P">Párrafo</option>
+        <option value="H2">Título</option>
+        <option value="H3">Subtítulo</option>
+        <option value="BLOCKQUOTE">Cita</option>
+      </select>
+      <select id="selTam" aria-label="Tamaño de letra">
+        <option value="">Tamaño</option>
+        <option value="2">Pequeño</option>
+        <option value="3">Normal</option>
+        <option value="5">Grande</option>
+        <option value="6">Muy grande</option>
+      </select>
+      <input type="color" id="selColor" value="#0f172a" aria-label="Color de letra" title="Color de letra">
+      <span class="sep"></span>
+      <button type="button" data-cmd="bold" title="Negrita"><b>N</b></button>
+      <button type="button" data-cmd="italic" title="Cursiva"><i>K</i></button>
+      <button type="button" data-cmd="underline" title="Subrayado"><u>S</u></button>
+      <span class="sep"></span>
+      <button type="button" data-cmd="justifyLeft" title="Izquierda">&#8676;</button>
+      <button type="button" data-cmd="justifyCenter" title="Centrado">&#8596;</button>
+      <button type="button" data-cmd="justifyRight" title="Derecha">&#8677;</button>
+      <button type="button" data-cmd="justifyFull" title="Justificado">&#9776;</button>
+      <span class="sep"></span>
+      <button type="button" data-cmd="insertUnorderedList" title="Viñetas">&#8226; Lista</button>
+      <button type="button" data-cmd="insertOrderedList" title="Numerada">1. Lista</button>
+      <span class="sep"></span>
+      <button type="button" data-cmd="removeFormat" title="Quitar formato">Limpiar</button>
+      <button type="button" data-cmd="undo" title="Deshacer">&#8630;</button>
+      <button type="button" data-cmd="redo" title="Rehacer">&#8631;</button>
+    </div>
+    <div id="editor" contenteditable="true" data-vacio="Escribe o pega aquí el artículo…"></div>
+
     <div class="acciones">
-      <button type="button" class="principal" id="btnGuardar">Agregar artículo</button>
+      <button type="button" class="principal" id="btnVista">Vista previa</button>
       <button type="button" id="btnCancelar" hidden>Cancelar edición</button>
     </div>
-  </section>
-
-  <section>
-    <h2>4. Publicar en el index</h2>
-    <p class="nota">Descarga el archivo y súbelo a tu repositorio en GitHub en la ruta <b>json/contenido.json</b>, reemplazando el anterior. Vercel lo publica y el index lo muestra.</p>
-    <div class="acciones"><button type="button" class="principal" id="btnDescargar">Descargar contenido.json</button></div>
+    <div id="estado"></div>
   </section>
 </div>
 
-<script>
-(function () {
-  const $ = id => document.getElementById(id);
-  let data = { metricas: {}, articulos: [] };
-  let cargado = false;
-  let editando = -1;
+<div id="vista" hidden>
+  <div class="hoja">
+    <div class="rotulo">Así se verá la tarjeta</div>
+    <div id="vTarjeta"></div>
+    <hr>
+    <div class="rotulo">Así se verá al abrirlo</div>
+    <div id="vLector"></div>
+    <div class="acciones">
+      <button type="button" id="btnVolver">Volver a editar</button>
+      <button type="button" class="principal" id="btnPublicar">Publicar</button>
+    </div>
+    <div id="estadoVista" style="font-size:.8rem;margin-top:.6rem"></div>
+  </div>
+</div>
 
-  function estado(txt, clase) { const e = $('estado'); e.textContent = txt; e.className = clase || ''; }
-
-  function normalizar(d) {
-    if (!d || typeof d !== 'object' || Array.isArray(d)) d = {};
-    if (!d.metricas || typeof d.metricas !== 'object') d.metricas = {};
-    if (!Array.isArray(d.articulos)) d.articulos = [];
-    return d;
-  }
-
-  function boton(txt, fn, clase) {
-    const b = document.createElement('button');
-    b.type = 'button'; b.textContent = txt;
-    if (clase) b.className = clase;
-    b.addEventListener('click', fn);
-    return b;
-  }
-
-  function pintar() {
-    const m = data.metricas;
-    const mb = m.almacenamientoMB ?? (m.almacenamientoGB ? m.almacenamientoGB * 1024 : '');
-    $('mb').value = mb;
-    $('dep').value = m.despliegues ?? '';
-    $('np').textContent = Array.isArray(m.paisesParticipantes) ? m.paisesParticipantes.length : 0;
-
-    const ul = $('lista'); ul.textContent = '';
-    if (!data.articulos.length) {
-      const v = document.createElement('div'); v.className = 'vacio';
-      v.textContent = 'Todavía no hay artículos. Agrega el primero con el formulario de abajo.';
-      ul.appendChild(v);
-    }
-    data.articulos.forEach((a, i) => {
-      const li = document.createElement('li');
-      const t = document.createElement('div'); t.className = 't'; t.textContent = a.titulo || '(sin título)';
-      const mt = document.createElement('div'); mt.className = 'm'; mt.textContent = [a.categoria, a.fecha].filter(Boolean).join(' – ');
-      const ac = document.createElement('div'); ac.className = 'acciones';
-      ac.appendChild(boton('Editar', () => editar(i)));
-      if (i > 0) ac.appendChild(boton('Subir', () => mover(i, -1)));
-      if (i < data.articulos.length - 1) ac.appendChild(boton('Bajar', () => mover(i, 1)));
-      ac.appendChild(boton('Borrar', () => borrar(i), 'peligro'));
-      li.append(t, mt, ac);
-      ul.appendChild(li);
-    });
-  }
-
-  function mover(i, d) { const a = data.articulos; [a[i], a[i + d]] = [a[i + d], a[i]]; pintar(); }
-  function borrar(i) { if (confirm('¿Borrar este artículo?')) { data.articulos.splice(i, 1); limpiarForm(); pintar(); } }
-
-  function editar(i) {
-    const a = data.articulos[i]; editando = i;
-    $('categoria').value = a.categoria || ''; $('fecha').value = a.fecha || '';
-    $('titulo').value = a.titulo || ''; $('extracto').value = a.extracto || ''; $('cuerpo').value = a.cuerpo || '';
-    $('btnGuardar').textContent = 'Guardar cambios'; $('btnCancelar').hidden = false;
-    $('titulo').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-
-  function limpiarForm() {
-    editando = -1;
-    ['categoria', 'titulo', 'extracto', 'cuerpo'].forEach(id => $(id).value = '');
-    $('fecha').value = new Date().toISOString().slice(0, 10);
-    $('btnGuardar').textContent = 'Agregar artículo'; $('btnCancelar').hidden = true;
-  }
-
-  $('btnGuardar').addEventListener('click', () => {
-    const titulo = $('titulo').value.trim();
-    if (!titulo) { alert('El artículo necesita un título.'); return; }
-    const art = { categoria: $('categoria').value.trim(), fecha: $('fecha').value, titulo, extracto: $('extracto').value.trim(), cuerpo: $('cuerpo').value.trim() };
-    if (editando >= 0) data.articulos[editando] = Object.assign({}, data.articulos[editando], art);
-    else data.articulos.push(art);
-    limpiarForm(); pintar();
-  });
-  $('btnCancelar').addEventListener('click', limpiarForm);
-
-  $('mb').addEventListener('input', e => {
-    if (e.target.value === '') delete data.metricas.almacenamientoMB; else data.metricas.almacenamientoMB = Number(e.target.value);
-  });
-  $('dep').addEventListener('input', e => {
-    if (e.target.value === '') delete data.metricas.despliegues; else data.metricas.despliegues = Number(e.target.value);
-  });
-
-  $('archivo').addEventListener('change', e => {
-    const f = e.target.files[0]; if (!f) return;
-    const r = new FileReader();
-    r.onload = () => {
-      try {
-        data = normalizar(JSON.parse(r.result)); cargado = true; limpiarForm(); pintar();
-        estado('Cargado: ' + f.name + ' (' + data.articulos.length + ' artículos).', 'ok');
-      } catch (err) { estado('Ese archivo no es un JSON válido. Revisa que sea tu contenido.json.', 'aviso'); }
-    };
-    r.readAsText(f);
-  });
-
-  $('btnVacio').addEventListener('click', () => {
-    data = normalizar({}); cargado = false; limpiarForm(); pintar();
-    estado('Empezaste vacío. Si ya tienes un contenido.json en el repositorio, cárgalo en lugar de esto o perderás sus países.', 'aviso');
-  });
-
-  $('btnDescargar').addEventListener('click', () => {
-    if (!cargado && !confirm('No cargaste tu contenido.json actual. Si ya existe en el repositorio, este archivo lo reemplazaría y se perderían sus países. ¿Descargar de todos modos?')) return;
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = 'contenido.json';
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  });
-
-  limpiarForm(); pintar();
-})();
-</script>
 <script type="module">
 import { auth, db } from "./js/firebase-init.js";
+import { limpiarHTML, crearTarjeta, pintarLector } from "./js/blog.js";
 import {
   signInWithEmailAndPassword, signOut, onAuthStateChanged,
   setPersistence, browserSessionPersistence
 } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
-import { doc, getDoc } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+import {
+  doc, getDoc, getDocs, addDoc, setDoc, deleteDoc,
+  collection, query, orderBy, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 
-// ===== INICIO FÓRMULA TEMPORAL DE ACCESO: para dejar el acceso exclusivo por Firebase, BORRA todo de INICIO a FIN y la línea marcada más abajo =====
-const TEMP_CORREO = "";   // escriba aquí un correo temporal entre las comillas
-const TEMP_CLAVE  = "";   // escriba aquí una clave temporal (NO la real de Firebase)
-// ===== FIN FÓRMULA TEMPORAL DE ACCESO =====
-
-const LIMITE = 15 * 60 * 1000; // 15 minutos sin actividad
+const LIMITE = 15 * 60 * 1000;          // 15 minutos sin actividad
+const MAX_FOTO = 600000;                // caracteres máximos de la foto ya reducida
+const MAX_DOC = 1000000;                // Firestore admite ~1 MB por documento
 const $ = (id) => document.getElementById(id);
 let temporizador;
 let aviso = "";
 
+/* ================= ACCESO ================= */
 function mostrarPuerta() {
   $("panel").hidden = true;
+  $("vista").hidden = true;
   $("puerta").hidden = false;
   if (aviso) { $("msgPuerta").textContent = aviso; aviso = ""; }
   $("btnEntrar").disabled = false;
@@ -253,6 +210,8 @@ function mostrarPanel() {
   $("puerta").hidden = true;
   $("panel").hidden = false;
   reiniciar();
+  limpiarForm();
+  cargarLista();
 }
 function salir(texto) {
   aviso = texto || "";
@@ -288,11 +247,6 @@ $("formPuerta").addEventListener("submit", async (ev) => {
   ev.preventDefault();
   $("msgPuerta").textContent = "";
   $("btnEntrar").disabled = true;
-  // ===== FÓRMULA TEMPORAL (borrar estas 4 líneas con el bloque de arriba) =====
-  if (TEMP_CORREO && TEMP_CLAVE && $("pCorreo").value.trim() === TEMP_CORREO && $("pClave").value === TEMP_CLAVE) {
-    $("pClave").value = ""; mostrarPanel(); return;
-  }
-  // ===== FIN FÓRMULA TEMPORAL =====
   try {
     await setPersistence(auth, browserSessionPersistence);
     await signInWithEmailAndPassword(auth, $("pCorreo").value.trim(), $("pClave").value);
@@ -305,8 +259,198 @@ $("formPuerta").addEventListener("submit", async (ev) => {
     $("btnEntrar").disabled = false;
   }
 });
-
 $("btnSalir").addEventListener("click", () => salir(""));
+
+/* ================= ESTADO DEL FORMULARIO ================= */
+let editandoId = null;
+let fotoDatos = "";      // foto reducida (data URL) o ""
+let articulos = [];
+
+function estado(txt, clase) { const e = $("estado"); e.textContent = txt; e.className = clase || ""; }
+
+function limpiarForm() {
+  editandoId = null; fotoDatos = "";
+  ["categoria", "titulo", "extracto"].forEach(id => $(id).value = "");
+  $("editor").innerHTML = "";
+  $("fecha").value = new Date().toISOString().slice(0, 10);
+  $("foto").value = "";
+  pintarFoto();
+  $("tituloForm").textContent = "Nuevo artículo";
+  $("btnCancelar").hidden = true;
+  estado("");
+}
+
+function pintarFoto(info) {
+  const im = $("fotoPrev");
+  if (fotoDatos) { im.src = fotoDatos; im.hidden = false; } else { im.removeAttribute("src"); im.hidden = true; }
+  $("accFoto").hidden = !fotoDatos;
+  $("fotoInfo").textContent = info || (fotoDatos ? "Foto lista (" + Math.round(fotoDatos.length / 1024) + " KB)." : "");
+}
+
+/* ================= LISTA ================= */
+async function cargarLista() {
+  const ul = $("lista");
+  ul.textContent = "";
+  try {
+    const snap = await getDocs(query(collection(db, "articulos"), orderBy("fecha", "desc")));
+    articulos = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
+  } catch (e) {
+    const v = document.createElement("div"); v.className = "vacio";
+    v.textContent = "No se pudo leer la lista (" + ((e && e.code) || "error") + ").";
+    ul.appendChild(v); return;
+  }
+  if (!articulos.length) {
+    const v = document.createElement("div"); v.className = "vacio";
+    v.textContent = "Todavía no hay artículos. Escribe el primero con el formulario de abajo.";
+    ul.appendChild(v); return;
+  }
+  articulos.forEach(a => {
+    const li = document.createElement("li"); li.className = "art";
+    const t = document.createElement("div"); t.className = "t"; t.textContent = a.titulo || "(sin título)";
+    const m = document.createElement("div"); m.className = "m"; m.textContent = [a.categoria, a.fecha].filter(Boolean).join(" – ");
+    const ac = document.createElement("div"); ac.className = "acciones";
+    const be = document.createElement("button"); be.type = "button"; be.textContent = "Editar"; be.addEventListener("click", () => editar(a));
+    const bb = document.createElement("button"); bb.type = "button"; bb.textContent = "Borrar"; bb.className = "peligro"; bb.addEventListener("click", () => borrar(a));
+    ac.append(be, bb); li.append(t, m, ac); ul.appendChild(li);
+  });
+}
+
+function editar(a) {
+  editandoId = a.id;
+  $("categoria").value = a.categoria || ""; $("fecha").value = a.fecha || "";
+  $("titulo").value = a.titulo || ""; $("extracto").value = a.extracto || "";
+  $("editor").innerHTML = limpiarHTML(a.cuerpo || "");
+  fotoDatos = a.imagen || ""; $("foto").value = ""; pintarFoto();
+  $("tituloForm").textContent = "Editando artículo";
+  $("btnCancelar").hidden = false;
+  estado("");
+  $("titulo").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+async function borrar(a) {
+  if (!confirm("¿Borrar «" + (a.titulo || "sin título") + "»? Desaparece del index.")) return;
+  try {
+    await deleteDoc(doc(db, "articulos", a.id));
+    if (editandoId === a.id) limpiarForm();
+    estado("Artículo borrado.", "ok");
+    cargarLista();
+  } catch (e) { estado("No se pudo borrar (" + ((e && e.code) || "error") + ").", "aviso"); }
+}
+$("btnCancelar").addEventListener("click", limpiarForm);
+
+/* ================= FOTO ================= */
+function reducirImagen(file) {
+  return new Promise((ok, mal) => {
+    const url = URL.createObjectURL(file);
+    const im = new Image();
+    im.onload = () => {
+      URL.revokeObjectURL(url);
+      for (const ancho0 of [1000, 800, 640, 480]) {
+        const ancho = Math.min(ancho0, im.naturalWidth);
+        const alto = Math.round(im.naturalHeight * ancho / im.naturalWidth);
+        const cv = document.createElement("canvas"); cv.width = ancho; cv.height = alto;
+        const cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, ancho, alto); cx.drawImage(im, 0, 0, ancho, alto);
+        for (let q = 0.82; q >= 0.4; q -= 0.08) {
+          const out = cv.toDataURL("image/jpeg", q);
+          if (out.length <= MAX_FOTO) { ok(out); return; }
+        }
+      }
+      mal(new Error("grande"));
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); mal(new Error("formato")); };
+    im.src = url;
+  });
+}
+$("foto").addEventListener("change", async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  $("fotoInfo").textContent = "Preparando la foto…";
+  try { fotoDatos = await reducirImagen(f); pintarFoto(); }
+  catch (err) { fotoDatos = ""; pintarFoto(err.message === "grande" ? "La foto es demasiado pesada aun reducida. Prueba con otra." : "No se pudo leer esa imagen."); $("foto").value = ""; }
+});
+$("btnQuitarFoto").addEventListener("click", () => { fotoDatos = ""; $("foto").value = ""; pintarFoto(); });
+
+/* ================= EDITOR ================= */
+const ed = $("editor");
+let rango = null;
+document.addEventListener("selectionchange", () => {
+  const s = getSelection();
+  if (s.rangeCount && ed.contains(s.anchorNode)) rango = s.getRangeAt(0).cloneRange();
+});
+function aplicar(cmd, val) {
+  ed.focus();
+  if (rango) { const s = getSelection(); s.removeAllRanges(); s.addRange(rango); }
+  document.execCommand("styleWithCSS", false, true);
+  document.execCommand(cmd, false, val == null ? null : val);
+}
+$("barra").querySelectorAll("button[data-cmd]").forEach(b => {
+  b.addEventListener("mousedown", ev => ev.preventDefault());
+  b.addEventListener("click", () => aplicar(b.dataset.cmd));
+});
+$("selBloque").addEventListener("change", e => { if (e.target.value) aplicar("formatBlock", "<" + e.target.value.toLowerCase() + ">"); e.target.value = ""; });
+$("selTam").addEventListener("change", e => { if (e.target.value) aplicar("fontSize", e.target.value); e.target.value = ""; });
+$("selColor").addEventListener("change", e => aplicar("foreColor", e.target.value));
+
+// Al pegar, se conserva solo el formato permitido (sin basura de Word o de páginas web).
+ed.addEventListener("paste", (e) => {
+  e.preventDefault();
+  const h = e.clipboardData.getData("text/html");
+  const t = e.clipboardData.getData("text/plain");
+  if (h) document.execCommand("insertHTML", false, limpiarHTML(h));
+  else document.execCommand("insertText", false, t);
+});
+
+/* ================= VISTA PREVIA Y PUBLICAR ================= */
+let pendiente = null;
+
+function armarArticulo() {
+  return {
+    categoria: $("categoria").value.trim(),
+    fecha: $("fecha").value,
+    titulo: $("titulo").value.trim(),
+    extracto: $("extracto").value.trim(),
+    cuerpo: limpiarHTML(ed.innerHTML),
+    imagen: fotoDatos
+  };
+}
+
+$("btnVista").addEventListener("click", () => {
+  const a = armarArticulo();
+  if (!a.titulo) { estado("El artículo necesita un título.", "aviso"); return; }
+  if (!a.fecha) { estado("El artículo necesita una fecha.", "aviso"); return; }
+  if (!ed.textContent.trim()) { estado("El contenido está vacío.", "aviso"); return; }
+  const peso = new Blob([JSON.stringify(a)]).size;
+  if (peso > MAX_DOC) { estado("El artículo pesa demasiado (" + Math.round(peso / 1024) + " KB). Quita la foto o usa una más liviana.", "aviso"); return; }
+  estado("");
+  pendiente = a;
+  const t = $("vTarjeta"); t.textContent = ""; t.appendChild(crearTarjeta(a, null));
+  pintarLector(a, $("vLector"));
+  $("estadoVista").textContent = "";
+  $("btnPublicar").disabled = false;
+  $("vista").hidden = false;
+  $("vista").scrollTop = 0;
+});
+$("btnVolver").addEventListener("click", () => { $("vista").hidden = true; });
+
+$("btnPublicar").addEventListener("click", async () => {
+  if (!pendiente) return;
+  const ev = $("estadoVista");
+  $("btnPublicar").disabled = true;
+  ev.style.color = ""; ev.textContent = "Publicando…";
+  try {
+    const datos = Object.assign({}, pendiente, { actualizado: serverTimestamp() });
+    if (editandoId) await setDoc(doc(db, "articulos", editandoId), datos);
+    else await addDoc(collection(db, "articulos"), datos);
+    pendiente = null;
+    $("vista").hidden = true;
+    limpiarForm();
+    estado("Publicado. Ya aparece en el index al recargarlo.", "ok");
+    cargarLista();
+  } catch (e) {
+    ev.style.color = "var(--red)";
+    ev.textContent = "No se pudo publicar (" + ((e && e.code) || "error") + ").";
+    $("btnPublicar").disabled = false;
+  }
+});
 </script>
 </body>
 </html>
