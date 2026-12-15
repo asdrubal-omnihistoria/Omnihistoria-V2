@@ -1169,7 +1169,7 @@
     }
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') { respaldoRapido(); guardarAhora(categoria.value, false); } });
     window.addEventListener('pagehide', respaldoRapido);
-    $('btnGuardar').addEventListener('click', function () { guardarAhora(categoria.value, true); });
+    $('btnGuardar').addEventListener('click', function () { guardarConOpciones(); });
     function abrirBorrador(cat) {
       guardarAhora(catPrev, false);
       categoria.value = cat; catPrev = cat; cargarBorrador(); pestana(true); cerrarHistorico();
@@ -1418,6 +1418,104 @@
         h('p', { class: 'chat-nota', text: 'El archivo queda en las descargas del teléfono; desde ahí puede subirlo a Drive o enviarlo.' })
       ]);
     });
+
+    /* ---------- Guardar: primero en su archivo; luego, copia opcional en PDF, Word, Drive o descarga ---------- */
+    function crc32(u8) {
+      var t = crc32.t;
+      if (!t) { t = crc32.t = []; for (var n = 0; n < 256; n++) { var c0 = n; for (var k = 0; k < 8; k++) c0 = (c0 & 1) ? (0xEDB88320 ^ (c0 >>> 1)) : (c0 >>> 1); t[n] = c0 >>> 0; } }
+      var c = 0xFFFFFFFF;
+      for (var i = 0; i < u8.length; i++) c = t[(c ^ u8[i]) & 255] ^ (c >>> 8);
+      return (c ^ 0xFFFFFFFF) >>> 0;
+    }
+    function zipSinComprimir(archivos) {
+      var enc = new TextEncoder(), partes = [], central = [], off = 0, tamCentral = 0;
+      function u16(v) { return [v & 255, (v >>> 8) & 255]; }
+      function u32(v) { return [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255]; }
+      archivos.forEach(function (f) {
+        var nom = enc.encode(f.n), crc = crc32(f.d), tam = f.d.length;
+        var loc = new Uint8Array([0x50, 0x4b, 3, 4].concat(u16(20), u16(0x0800), u16(0), u16(0), u16(33), u32(crc), u32(tam), u32(tam), u16(nom.length), u16(0)));
+        var cen = new Uint8Array([0x50, 0x4b, 1, 2].concat(u16(20), u16(20), u16(0x0800), u16(0), u16(0), u16(33), u32(crc), u32(tam), u32(tam), u16(nom.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(off)));
+        partes.push(loc, nom, f.d); central.push(cen, nom);
+        off += loc.length + nom.length + tam; tamCentral += cen.length + nom.length;
+      });
+      var fin = new Uint8Array([0x50, 0x4b, 5, 6].concat(u16(0), u16(0), u16(archivos.length), u16(archivos.length), u32(tamCentral), u32(off), u16(0)));
+      return partes.concat(central, [fin]);
+    }
+    function xmlTexto(t) { return escH(String(t == null ? '' : t).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '')); }
+    function docxRelato(d) {
+      var enc = new TextEncoder();
+      return Promise.all(d.imgs.map(function (f) { return imagenJpeg(f, 1600, 0.82).then(cargarDim).catch(function () { return null; }); })).then(function (dims) {
+        var cuerpo = '', rels = '', medios = [], n = 0;
+        function par(t, bold, size, gris) {
+          var rpr = (bold || size || gris) ? '<w:rPr>' + (bold ? '<w:b/>' : '') + (gris ? '<w:color w:val="64748B"/>' : '') + (size ? '<w:sz w:val="' + size + '"/>' : '') + '</w:rPr>' : '';
+          return '<w:p><w:r>' + rpr + '<w:t xml:space="preserve">' + xmlTexto(t) + '</w:t></w:r></w:p>';
+        }
+        cuerpo += par(d.titulo, true, 40);
+        cuerpo += par('Guardado el ' + new Date().toLocaleString('es') + ' desde OMNIH (versión beta)', false, 20, true);
+        d.texto.split('\n').forEach(function (l) { cuerpo += l.trim() ? par(l) : '<w:p/>'; });
+        dims.forEach(function (im, i) {
+          if (!im) return;
+          n++;
+          var datos = new Uint8Array(im.data.length); for (var k = 0; k < im.data.length; k++) datos[k] = im.data.charCodeAt(k);
+          medios.push({ n: 'word/media/img' + n + '.jpg', d: datos });
+          rels += '<Relationship Id="rId' + (n + 10) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/img' + n + '.jpg"/>';
+          var cx = Math.min(im.w * 9525, 5600000), cy = Math.round(cx * im.h / im.w);
+          cuerpo += '<w:p><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="' + cx + '" cy="' + cy + '"/><wp:docPr id="' + n + '" name="Figura ' + n + '"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="' + n + '" name="img' + n + '.jpg"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rId' + (n + 10) + '"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>';
+          cuerpo += par('Figura ' + n + '. ' + d.imgs[i].name, false, 18, true);
+        });
+        d.otros.forEach(function (f) { cuerpo += par('[Documento adjunto] ' + f.name, false, 20, true); });
+        var cab = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+        var docXml = cab + '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>' + cuerpo + '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>';
+        var tipos = cab + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>';
+        var relRaiz = cab + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+        var relDoc = cab + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + rels + '</Relationships>';
+        var archivos = [
+          { n: '[Content_Types].xml', d: enc.encode(tipos) },
+          { n: '_rels/.rels', d: enc.encode(relRaiz) },
+          { n: 'word/document.xml', d: enc.encode(docXml) },
+          { n: 'word/_rels/document.xml.rels', d: enc.encode(relDoc) }
+        ].concat(medios);
+        return new Blob(zipSinComprimir(archivos), { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+      });
+    }
+    function copiaRelato(tipo) {
+      var d = datosRelato(), base = 'omnih-relato-' + d.cat + '-' + new Date().toISOString().slice(0, 10);
+      if (!d.texto.trim() && !d.imgs.length && !d.otros.length) { avisar('Aún no hay nada para exportar.', true); return; }
+      avisar('Preparando el documento…');
+      var hacer = (tipo === 'docx')
+        ? docxRelato(d).then(function (b) { return { blob: b, nombre: base + '.docx' }; })
+        : pdfRelato(d).then(function (u) { return { blob: new Blob([u], { type: 'application/pdf' }), nombre: base + '.pdf' }; });
+      hacer.then(function (r) {
+        if (tipo !== 'drive') { descargarBlob(r.blob, r.nombre); avisar('Documento listo: revise las descargas de su teléfono.'); return; }
+        var archivo = null;
+        try { archivo = new File([r.blob], r.nombre, { type: 'application/pdf' }); } catch (e) {}
+        if (archivo && navigator.canShare && navigator.canShare({ files: [archivo] })) {
+          // El menú de compartir exige un toque nuevo después de preparar el archivo
+          var cerrar = hoja('PDF listo para Drive', [
+            opcion('Abrir el menú de compartir', 'Elija Drive en la lista de aplicaciones', false, function () {
+              cerrar();
+              navigator.share({ files: [archivo], title: d.titulo }).catch(function (err) { if (err && err.name !== 'AbortError') avisar('No se pudo abrir el menú de compartir.', true); });
+            })
+          ]);
+          avisar('Documento listo.');
+        } else {
+          descargarBlob(r.blob, r.nombre);
+          avisar('Este navegador no puede enviar a Drive directamente. El PDF quedó en las descargas: ábralo desde ahí y súbalo a Drive.');
+        }
+      }, function () { avisar('No se pudo crear el documento.', true); });
+    }
+    function guardarConOpciones() {
+      guardarAhora(categoria.value, true).then(function (ok) {
+        if (!ok) return;
+        var cerrar = hoja('Guardado en su archivo. ¿Desea además una copia?', [
+          opcion('PDF', 'Texto y fotos', false, function () { cerrar(); copiaRelato('pdf'); }),
+          opcion('Word (.docx)', 'Texto y fotos, para editar en Word', false, function () { cerrar(); copiaRelato('docx'); }),
+          opcion('Drive', 'Envía el PDF con el menú de compartir del teléfono', false, function () { cerrar(); copiaRelato('drive'); }),
+          opcion('Descarga', 'PDF, página web o texto en el teléfono', false, function () { cerrar(); $('btnDescargar').click(); }),
+          h('p', { class: 'chat-nota', text: 'Si no desea copia, cierre esta ventana: su relato ya quedó guardado en su archivo.' })
+        ]);
+      });
+    }
 
     /* ---------- Mis fotos (carrusel) ---------- */
     var carousel = $('photo-carousel');
