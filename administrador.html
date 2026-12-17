@@ -71,6 +71,12 @@
   #puerta .nota { margin-bottom:.4rem; }
   #puerta button { width:100%; margin-top:1rem; padding:.6rem .9rem; }
   #msgPuerta { font-size:.8rem; margin-top:.7rem; color:var(--red); min-height:1.1em; }
+
+  /* Comunicados */
+  #comTexto { min-height:120px; }
+  .contador { font-size:.72rem; color:var(--mute); text-align:right; margin-top:.2rem; }
+  li.com { border:1px solid var(--line); border-radius:14px; padding:.6rem .75rem; margin-bottom:.5rem; }
+  li.com .tx { font-size:.82rem; line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; margin-bottom:.3rem; }
   [hidden] { display:none !important; }
 </style>
 </head>
@@ -84,6 +90,7 @@
     <label for="pClave">Clave</label>
     <input type="password" id="pClave" autocomplete="current-password" required>
     <button type="submit" class="principal" id="btnEntrar">Entrar</button>
+    <button type="button" id="btnOlvide">Olvidé mi clave</button>
   </form>
   <div id="msgPuerta" role="alert"></div>
 </div>
@@ -162,6 +169,35 @@
     </div>
     <div id="estado"></div>
   </section>
+
+  <section id="seccionComunicados">
+    <h2>Comunicados a los participantes</h2>
+    <p class="nota">Chat de un solo sentido: tú escribes, todos leen. Cada comunicado llega a todos los participantes por igual y aparece en su central. No altera el index.</p>
+    <label for="comTitulo">Título</label>
+    <input type="text" id="comTitulo" maxlength="120">
+    <label for="comTexto">Mensaje</label>
+    <textarea id="comTexto" maxlength="2000"></textarea>
+    <div class="contador" id="comContador">0 / 2000</div>
+    <div class="acciones">
+      <button type="button" class="principal" id="btnEnviarCom">Enviar a todos</button>
+    </div>
+    <div id="estadoCom" style="font-size:.8rem;margin-top:.6rem;color:var(--mute)"></div>
+    <h2 style="margin-top:1rem">Enviados</h2>
+    <ul id="listaCom"></ul>
+  </section>
+
+  <section id="seccionClave">
+    <h2>Cambiar mi clave</h2>
+    <p class="nota">Mínimo 8 caracteres. Por seguridad, pide primero la clave actual.</p>
+    <label for="claveActual">Clave actual</label>
+    <input type="password" id="claveActual" autocomplete="current-password">
+    <label for="claveNueva">Clave nueva</label>
+    <input type="password" id="claveNueva" autocomplete="new-password" minlength="8">
+    <label for="claveRepite">Repite la clave nueva</label>
+    <input type="password" id="claveRepite" autocomplete="new-password" minlength="8">
+    <div class="acciones"><button type="button" class="principal" id="btnCambiarClave">Cambiar clave</button></div>
+    <div id="estadoClave" style="font-size:.8rem;margin-top:.6rem;color:var(--mute)"></div>
+  </section>
 </div>
 
 <div id="vista" hidden>
@@ -184,7 +220,8 @@ import { auth, db } from "./js/firebase-init.js";
 import { limpiarHTML, crearTarjeta, pintarLector } from "./js/blog.js";
 import {
   signInWithEmailAndPassword, signOut, onAuthStateChanged,
-  setPersistence, browserSessionPersistence
+  setPersistence, browserSessionPersistence,
+  updatePassword, reauthenticateWithCredential, EmailAuthProvider, sendPasswordResetEmail
 } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
 import {
   doc, getDoc, getDocs, addDoc, setDoc, deleteDoc,
@@ -212,6 +249,7 @@ function mostrarPanel() {
   reiniciar();
   limpiarForm();
   cargarLista();
+  cargarComunicados();
 }
 function salir(texto) {
   aviso = texto || "";
@@ -450,6 +488,118 @@ $("btnPublicar").addEventListener("click", async () => {
     ev.textContent = "No se pudo publicar (" + ((e && e.code) || "error") + ").";
     $("btnPublicar").disabled = false;
   }
+});
+
+/* ================= COMUNICADOS (chat de un solo sentido) ================= */
+function estadoCom(txt, clase) {
+  const e = $("estadoCom"); e.textContent = txt;
+  e.style.color = clase === "ok" ? "var(--green)" : clase === "aviso" ? "var(--red)" : "var(--mute)";
+}
+$("comTexto").addEventListener("input", () => { $("comContador").textContent = $("comTexto").value.length + " / 2000"; });
+
+async function cargarComunicados() {
+  const ul = $("listaCom");
+  ul.textContent = "";
+  let docs = [];
+  try {
+    const snap = await getDocs(query(collection(db, "comunicados"), orderBy("fecha", "desc")));
+    docs = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
+  } catch (e) {
+    const v = document.createElement("div"); v.className = "vacio";
+    v.textContent = "No se pudo leer la lista (" + ((e && e.code) || "error") + ").";
+    ul.appendChild(v); return;
+  }
+  if (!docs.length) {
+    const v = document.createElement("div"); v.className = "vacio";
+    v.textContent = "Todavía no has enviado comunicados.";
+    ul.appendChild(v); return;
+  }
+  docs.forEach(c => {
+    const li = document.createElement("li"); li.className = "com";
+    const t = document.createElement("div"); t.className = "t"; t.textContent = c.titulo || "(sin título)";
+    const m = document.createElement("div"); m.className = "m";
+    const f = c.fecha && c.fecha.toDate ? c.fecha.toDate().toLocaleString("es") : "";
+    m.textContent = [f, "para todos"].filter(Boolean).join(" – ");
+    const tx = document.createElement("div"); tx.className = "tx"; tx.textContent = c.texto || "";
+    const ac = document.createElement("div"); ac.className = "acciones";
+    const bb = document.createElement("button"); bb.type = "button"; bb.className = "peligro"; bb.textContent = "Borrar";
+    bb.addEventListener("click", () => borrarComunicado(c));
+    ac.appendChild(bb);
+    li.append(t, m, tx, ac); ul.appendChild(li);
+  });
+}
+
+async function borrarComunicado(c) {
+  if (!confirm("¿Borrar este comunicado? Dejará de verse en la central de todos.")) return;
+  try {
+    await deleteDoc(doc(db, "comunicados", c.id));
+    estadoCom("Comunicado borrado.", "ok");
+    cargarComunicados();
+  } catch (e) { estadoCom("No se pudo borrar (" + ((e && e.code) || "error") + ").", "aviso"); }
+}
+
+$("btnEnviarCom").addEventListener("click", async () => {
+  const titulo = $("comTitulo").value.trim();
+  const texto = $("comTexto").value.trim();
+  if (!titulo) { estadoCom("El comunicado necesita un título.", "aviso"); return; }
+  if (!texto) { estadoCom("El mensaje está vacío.", "aviso"); return; }
+  if (!confirm("Este comunicado lo recibirán TODOS los participantes. ¿Enviar?")) return;
+  $("btnEnviarCom").disabled = true;
+  estadoCom("Enviando…");
+  try {
+    await addDoc(collection(db, "comunicados"), {
+      titulo: titulo,
+      texto: texto,
+      para: "todos",
+      autor: auth.currentUser ? auth.currentUser.uid : "",
+      fecha: serverTimestamp()
+    });
+    $("comTitulo").value = ""; $("comTexto").value = ""; $("comContador").textContent = "0 / 2000";
+    estadoCom("Enviado. Los participantes lo ven en su central.", "ok");
+    cargarComunicados();
+  } catch (e) {
+    estadoCom("No se pudo enviar (" + ((e && e.code) || "error") + ").", "aviso");
+  }
+  $("btnEnviarCom").disabled = false;
+});
+
+/* ================= CLAVE ================= */
+function estadoClave(txt, clase) {
+  const e = $("estadoClave"); e.textContent = txt;
+  e.style.color = clase === "ok" ? "var(--green)" : clase === "aviso" ? "var(--red)" : "var(--mute)";
+}
+$("btnCambiarClave").addEventListener("click", async () => {
+  const u = auth.currentUser;
+  const actual = $("claveActual").value, nueva = $("claveNueva").value, repite = $("claveRepite").value;
+  if (!u || !u.email) { estadoClave("No hay sesión activa.", "aviso"); return; }
+  if (!actual) { estadoClave("Escribe tu clave actual.", "aviso"); return; }
+  if (nueva.length < 8) { estadoClave("La clave nueva debe tener al menos 8 caracteres.", "aviso"); return; }
+  if (nueva !== repite) { estadoClave("Las dos claves nuevas no coinciden.", "aviso"); return; }
+  if (nueva === actual) { estadoClave("La clave nueva debe ser distinta a la actual.", "aviso"); return; }
+  $("btnCambiarClave").disabled = true;
+  estadoClave("Cambiando…");
+  try {
+    await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, actual));
+    await updatePassword(u, nueva);
+    ["claveActual", "claveNueva", "claveRepite"].forEach(id => $(id).value = "");
+    estadoClave("Clave cambiada.", "ok");
+  } catch (e) {
+    const c = e && e.code;
+    estadoClave(
+      c === "auth/wrong-password" || c === "auth/invalid-credential" ? "La clave actual no es correcta."
+      : c === "auth/too-many-requests" ? "Demasiados intentos. Espera unos minutos."
+      : c === "auth/weak-password" ? "La clave nueva es muy débil."
+      : "No se pudo cambiar (" + (c || "error") + ").", "aviso");
+  }
+  $("btnCambiarClave").disabled = false;
+});
+
+$("btnOlvide").addEventListener("click", async () => {
+  const correo = $("pCorreo").value.trim();
+  if (!correo) { $("msgPuerta").textContent = "Escribe tu correo arriba y pulsa de nuevo."; return; }
+  try { await sendPasswordResetEmail(auth, correo); } catch (e) {}
+  $("msgPuerta").style.color = "var(--green)";
+  $("msgPuerta").textContent = "Si el correo es de una cuenta administradora, recibirás un enlace para crear una clave nueva.";
 });
 </script>
 </body>
