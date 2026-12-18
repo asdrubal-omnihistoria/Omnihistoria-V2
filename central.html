@@ -2671,13 +2671,16 @@
     $('btnBuscar').addEventListener('click', buscarCodigo);
     $('buscarCodigo').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); buscarCodigo(); } });
 
-    var MENSAJE_INV = 'OMNIH es un ecosistema/comunidad que emplea un protocolo para el resguardo de la memoria digital de interés histórico, desde el presente al futuro, escrita por sus protagonistas con procedimientos inmutables, garantia de preservación integral asociada a una migración tecnológica continua, para la preservación del relato familiar, personal o social compilado, con un horizonte a mil años.';
-    var PIE_INV = 'Al registrarse, la persona quedará en tus contactos del chat.';
+    var ENLACE_ORG = 'https://omnihistoria-web.vercel.app/';
+    var APERTURA_INV = 'No es una casualidad que coincidamos aquí. Hay valores y experiencias que merecen ser parte de la historia del futuro.';
+    var MENSAJE_INV = 'OMNIH es un espacio donde la historia del futuro se escribe en tiempo presente, por quienes la viven. Esta primera prueba es solo para mil personas, y usted está entre las invitadas.';
+    var SABER_MAS_INV = '¿Prefiere saber más antes? Conozca la OMNIHISTORIA: ' + ENLACE_ORG;
+    var LEMA_INV = 'OMNIH: Del presente al futuro, la historia de todos.';
     // Los pasos son los mismos en la vista previa y en el texto que se envía
     function pasosInv(url) {
       return [
-        url ? ['PRIMER PASO: abra este enlace y complete su registro.', url] : ['PRIMER PASO: abra el enlace de esta invitación y complete su registro.'],
-        ['SEGUNDO PASO: cuando ya haya entrado a OMNIH, agregue OMNIH a su pantalla.',
+        url ? ['PRIMER PASO: abra su enlace personal y conozca la prueba. Si le gusta, regístrese.', url] : ['PRIMER PASO: abra su enlace personal y conozca la prueba. Si le gusta, regístrese.'],
+        ['SEGUNDO PASO: ya dentro, agregue OMNIH a su pantalla.',
          'En Android: menú ⋮ → “Instalar app” o “Añadir a pantalla de inicio”.',
          'En iPhone (Safari): botón Compartir → “Añadir a pantalla de inicio”.']
       ];
@@ -2685,9 +2688,9 @@
     function textoInvitacion(msg, url) {
       var l = ['Invitación a OMNIH', 'Invitación personal', miNombreExacto().trim() + ' le invita a formar parte de la Omnihistoria'];
       if (msg) l.push('“' + msg + '”');
-      l.push('', MENSAJE_INV);
+      l.push('', APERTURA_INV, '', MENSAJE_INV);
       pasosInv(url).forEach(function (g) { l.push(''); g.forEach(function (x) { l.push(x); }); });
-      l.push('', PIE_INV);
+      l.push('', SABER_MAS_INV, '', LEMA_INV);
       return l.join('\n');
     }
     // La persona ve toda la invitación antes de enviarla
@@ -2699,9 +2702,11 @@
       pv.appendChild(h('div', { class: 'inv-sub', text: 'Invitación personal' }));
       pv.appendChild(h('div', { class: 'inv-quien', text: miNombreExacto().trim() + ' le invita a formar parte de la Omnihistoria' }));
       if (msg) pv.appendChild(h('div', { class: 'inv-coment', text: msg }));
+      pv.appendChild(h('p', { text: APERTURA_INV }));
       pv.appendChild(h('p', { text: MENSAJE_INV }));
       pasosInv(null).forEach(function (g) { pv.appendChild(h('p', { text: g.join('\n'), style: 'white-space: pre-line;' })); });
-      pv.appendChild(h('p', { text: PIE_INV }));
+      pv.appendChild(h('p', { text: SABER_MAS_INV }));
+      pv.appendChild(h('p', { text: LEMA_INV }));
       pv.appendChild(h('p', { class: 'chat-nota', text: 'El enlace personal, de un solo uso, se agrega al enviar.' }));
       var fil = h('div', { class: 'chat-botones' });
       fil.appendChild(mini('Enviar invitación', 'ok', function (b) { enviarInvitacion(b, msg); }));
