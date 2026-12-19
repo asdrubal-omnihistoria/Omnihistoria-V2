@@ -42,8 +42,10 @@
     .muro { position: relative; width: 100%; aspect-ratio: 15 / 7; border-radius: 12px; overflow: hidden; border: 1.5px dashed var(--border-color); background: transparent; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px; text-align: center; padding: 12px; }
     .muro.con-imagen { border: none; padding: 0; background: var(--panel-bg); }
     .muro img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-    .muro-txt { font-size: 0.8rem; color: var(--text-muted); }
-    .btn-muro { border: 1px solid var(--border-color); background: #ffffff; color: var(--text-main); font-size: 0.75rem; font-weight: 700; padding: 7px 14px; border-radius: 999px; cursor: pointer; }
+    .muro-txt { font-size: 0.8rem; color: var(--text-muted); position: relative; }
+    .muro-agua { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .muro.con-imagen .muro-agua { display: none; }
+    .btn-muro { position: relative; border: 1px solid var(--border-color); background: #ffffff; color: var(--text-main); font-size: 0.75rem; font-weight: 700; padding: 7px 14px; border-radius: 999px; cursor: pointer; }
     .muro.con-imagen .btn-muro { position: absolute; right: 10px; bottom: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.2); }
     .identidad-fila { display: flex; align-items: flex-start; gap: 14px; padding: 0 16px; margin-top: 14px; position: relative; z-index: 2; }
     .profile-hero.con-muro .identidad-fila { margin-top: -30px; }
@@ -153,6 +155,9 @@
     .carousel-nav-btn { background: rgba(255,255,255,0.95); border: 1px solid var(--border-color); border-radius: 50%; width: 32px; height: 32px; cursor: pointer; display: flex; align-items: center; justify-content: center; position: absolute; z-index: 5; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
     .carousel-nav-btn.prev { left: -8px; }
     .carousel-nav-btn.next { right: -8px; }
+    .carousel-item.marcador { border-style: solid; }
+    .carousel-item.marcador svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .carousel-item.marcador span { position: relative; font-size: 0.72rem; line-height: 1.3; color: var(--text-muted); }
     .carousel-vacio { font-size: 0.8rem; color: var(--text-muted); align-self: center; padding-left: 4px; }
 
     /* FICHA BASE */
@@ -452,6 +457,12 @@
     <!-- 1. Preservador: foto, nombre y categoría -->
     <div class="profile-hero" id="perfilHero">
       <div class="muro" id="muro">
+        <svg class="muro-agua" viewBox="0 0 300 140" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 60 Q37 46 75 60 T150 60 T225 60 T300 60 V140 H0Z" fill="#85B7EB" fill-opacity="0.16"/>
+          <path d="M0 82 Q37 68 75 82 T150 82 T225 82 T300 82 V140 H0Z" fill="#378ADD" fill-opacity="0.14"/>
+          <path d="M0 106 Q37 92 75 106 T150 106 T225 106 T300 106 V140 H0Z" fill="#5DCAA5" fill-opacity="0.16"/>
+          <path d="M0 126 Q37 114 75 126 T150 126 T225 126 T300 126 V140 H0Z" fill="#185FA5" fill-opacity="0.12"/>
+        </svg>
         <img id="muroImg" alt="Su imagen personal o familiar" hidden>
         <span class="muro-txt" id="muroTxt">Adjunte una imagen personal o familiar</span>
         <button type="button" class="btn-muro" id="btnMuro">+ Imagen</button>
@@ -624,7 +635,35 @@
         <button class="carousel-nav-btn prev" id="btnPrevCarousel" type="button" aria-label="Anteriores">&#10094;</button>
         <div class="carousel-container" id="photo-carousel">
           <div class="carousel-item btn-add" id="btnTriggerUpload" role="button" tabindex="0"><span>+ Foto</span></div>
-          <span class="carousel-vacio" id="carousel-vacio">Aquí aparecerán sus fotos.</span>
+          <div class="carousel-item marcador" role="button" tabindex="0" aria-label="Agregar foto: Mi familia">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 50 Q12 42 25 50 T50 50 T75 50 T100 50 V100 H0Z" fill="#85B7EB" fill-opacity="0.22"/>
+              <path d="M0 72 Q12 64 25 72 T50 72 T75 72 T100 72 V100 H0Z" fill="#378ADD" fill-opacity="0.18"/>
+            </svg>
+            <span>Mi familia</span>
+          </div>
+          <div class="carousel-item marcador" role="button" tabindex="0" aria-label="Agregar foto: Mi pueblo o ciudad">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 46 Q12 54 25 46 T50 46 T75 46 T100 46 V100 H0Z" fill="#5DCAA5" fill-opacity="0.22"/>
+              <path d="M0 70 Q12 78 25 70 T50 70 T75 70 T100 70 V100 H0Z" fill="#1D9E75" fill-opacity="0.16"/>
+            </svg>
+            <span>Mi pueblo o ciudad</span>
+          </div>
+          <div class="carousel-item marcador" role="button" tabindex="0" aria-label="Agregar foto: Un momento que recuerdo">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 58 Q12 50 25 58 T50 58 T75 58 T100 58 V100 H0Z" fill="#B5D4F4" fill-opacity="0.30"/>
+              <path d="M0 78 Q12 70 25 78 T50 78 T75 78 T100 78 V100 H0Z" fill="#85B7EB" fill-opacity="0.18"/>
+            </svg>
+            <span>Un momento que recuerdo</span>
+          </div>
+          <div class="carousel-item marcador" role="button" tabindex="0" aria-label="Agregar foto: Alguien que me enseñó algo">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 52 Q12 60 25 52 T50 52 T75 52 T100 52 V100 H0Z" fill="#9FE1CB" fill-opacity="0.26"/>
+              <path d="M0 74 Q12 66 25 74 T50 74 T75 74 T100 74 V100 H0Z" fill="#378ADD" fill-opacity="0.14"/>
+            </svg>
+            <span>Alguien que me enseñó algo</span>
+          </div>
+          <span class="carousel-vacio" id="carousel-vacio" hidden>Aquí aparecerán sus fotos.</span>
         </div>
         <button class="carousel-nav-btn next" id="btnNextCarousel" type="button" aria-label="Siguientes">&#10095;</button>
       </div>
@@ -1525,6 +1564,7 @@
     function agregarFoto(f) {
       fotos[f.id] = f;
       $('carousel-vacio').hidden = true;
+      var marcador = carousel.querySelector('.marcador'); if (marcador) marcador.remove();
       var d = h('div', { class: 'carousel-item', role: 'button', tabindex: '0', 'data-id': f.id, 'aria-label': 'Ver foto completa' });
       var img = h('img', { alt: 'Foto personal o familiar' }); img.src = f.miniatura; d.appendChild(img);
       var abrir = function () { abrirVisor(f.id); };
@@ -1589,6 +1629,10 @@
       $('inputFotoAlbum').click();
     }
     $('btnTriggerUpload').addEventListener('click', pedirFotos);
+    Array.prototype.forEach.call(carousel.querySelectorAll('.marcador'), function (m) {
+      m.addEventListener('click', pedirFotos);
+      m.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pedirFotos(); } });
+    });
     $('btnTriggerUpload').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pedirFotos(); } });
     $('inputFotoAlbum').addEventListener('change', function (e) {
       var lista = Array.prototype.slice.call(e.target.files); e.target.value = '';
