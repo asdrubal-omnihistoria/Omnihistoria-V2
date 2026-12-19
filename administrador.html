@@ -186,7 +186,7 @@
 
   <section id="seccionComunicados">
     <h2>Comunicados a los participantes</h2>
-    <p class="nota">Chat de un solo sentido: tú escribes, todos leen. Cada comunicado llega a todos los participantes por igual y aparece en su central. No altera el index.</p>
+    <p class="nota">Reservado para la alfa: central todavía no muestra estos comunicados. Durante la beta, los avisos a los participantes se publican en el blog desde este mismo administrador.</p>
     <label for="comTitulo">Título</label>
     <input type="text" id="comTitulo" maxlength="120">
     <label for="comTexto">Mensaje</label>
@@ -203,6 +203,12 @@
   <section id="seccionInvitar">
     <h2>Invitaciones estratégicas</h2>
     <p class="nota">Es la misma invitación que envían los participantes desde su central. Cada envío crea un enlace personal de un solo uso.</p>
+    <label for="invIdioma">Idioma de la invitación</label>
+    <select id="invIdioma">
+      <option value="en" selected>English</option>
+      <option value="es">Español</option>
+    </select>
+    <p class="nota">La invitación va siempre en nombre de OMNIH. El mensaje personal se envía tal como usted lo escriba.</p>
     <label for="invMensaje">Mensaje personal (opcional)</label>
     <textarea class="inv-msg" id="invMensaje" maxlength="300" placeholder="Un mensaje personal para esa persona (opcional)"></textarea>
     <div class="acciones"><button type="button" class="principal" id="btnInvitar">Ver invitación</button></div>
@@ -568,7 +574,7 @@ $("btnEnviarCom").addEventListener("click", async () => {
   const texto = $("comTexto").value.trim();
   if (!titulo) { estadoCom("El comunicado necesita un título.", "aviso"); return; }
   if (!texto) { estadoCom("El mensaje está vacío.", "aviso"); return; }
-  if (!confirm("Este comunicado lo recibirán TODOS los participantes. ¿Enviar?")) return;
+  if (!confirm("Este comunicado queda guardado para la alfa; central todavía no lo muestra. ¿Guardar?")) return;
   $("btnEnviarCom").disabled = true;
   estadoCom("Enviando…");
   try {
@@ -580,7 +586,7 @@ $("btnEnviarCom").addEventListener("click", async () => {
       fecha: serverTimestamp()
     });
     $("comTitulo").value = ""; $("comTexto").value = ""; $("comContador").textContent = "0 / 2000";
-    estadoCom("Enviado. Los participantes lo ven en su central.", "ok");
+    estadoCom("Guardado. Todavía no se muestra en central (queda para la alfa); para la beta publíquelo en el blog.", "ok");
     cargarComunicados();
   } catch (e) {
     estadoCom("No se pudo enviar (" + ((e && e.code) || "error") + ").", "aviso");
@@ -623,19 +629,8 @@ function avisarInv(msg, error) {
 function ahora() { return new Date().toISOString(); }
 function enlaceInv(t) { return location.origin + '/invitacion.html?t=' + t; }
 
-// Quien invita: se toma de la ficha como en central; si esta cuenta no tiene ficha, aparece OMNIH
-let nombreInvitador = null;
-async function miNombreExacto() {
-  if (nombreInvitador) return nombreInvitador;
-  let n = "";
-  try {
-    const u = auth.currentUser;
-    const s = await getDoc(doc(db, "perfiles", u.uid, "ficha", "base"));
-    if (s.exists() && s.data().nombres) n = ((s.data().nombres || "") + " " + (s.data().apellidos || "")).trim();
-  } catch (e) {}
-  nombreInvitador = n || "OMNIH";
-  return nombreInvitador;
-}
+// La invitación del administrador va siempre en nombre de OMNIH
+const NOMBRE_INV = "OMNIH";
 
 // Hash SHA-256 de bytes aleatorios + identidad; devuelve sus primeros "largo" caracteres
 function hashAleatorio(largo) {
@@ -648,46 +643,70 @@ function hashAleatorio(largo) {
 }
 
 var ENLACE_ORG = 'https://omnihistoria-web.vercel.app/';
-var APERTURA_INV = 'No es una casualidad que coincidamos aquí. Hay valores y experiencias que merecen ser parte de la historia del futuro.';
-var MENSAJE_INV = 'OMNIH es un espacio donde la historia del futuro se escribe en tiempo presente, por quienes la viven. Esta primera prueba es solo para mil personas, y usted está entre las invitadas.';
-var SABER_MAS_INV = '¿Prefiere saber más antes? Conozca la OMNIHISTORIA: ' + ENLACE_ORG;
-var LEMA_INV = 'OMNIH: Del presente al futuro, la historia de todos.';
+// Textos completos por idioma. Para sumar un idioma: copiar un bloque, traducirlo, revisarlo y agregar su opción en #invIdioma
+var TEXTOS_INV = {
+  en: {
+    asunto: 'Invitation to OMNIH',
+    cab: 'Invitation to OMNIH',
+    sub: 'Personal invitation',
+    quien: function () { return 'We invite you to join the Community that shares in the realization of Omnihistoria.app'; },
+    apertura: 'It is no coincidence that we have met here; there are values and experiences that deserve to be part of the history of the future. Join us, it is our proposal for you.',
+    mensaje: 'OMNIH is a space where history is written in the present tense, by those who live it. This first trial is for only one thousand people, and you are among those invited.',
+    paso1: 'FIRST STEP: open your personal link and discover the trial. If you like it, sign up.',
+    paso2: ['SECOND STEP: once inside, add OMNIH to your home screen.',
+      'On Android: menu ⋮ → “Install app” or “Add to Home screen”.',
+      'On iPhone (Safari): Share button → “Add to Home Screen”.'],
+    saberMas: 'Would you rather learn more first? Discover the OMNIHISTORIA and the possibilities it offers: ',
+    lema: 'OMNIH: From the present to the future, the history of us all'
+  },
+  es: {
+    asunto: 'Invitación a OMNIH',
+    cab: 'Invitación a OMNIH',
+    sub: 'Invitación personal',
+    quien: function () { return 'Le invitamos a formar parte de la Comunidad que comparte la materialización de Omnihistoria.app'; },
+    apertura: 'No es una casualidad que coincidamos aquí, hay valores y experiencias que merecen ser parte de la historia del futuro, acompáñanos, es nuestra propuesta para usted.',
+    mensaje: 'OMNIH es un espacio donde la historia se escribe en tiempo presente, por quienes la viven. Esta primera prueba es solo para mil personas, y usted está entre las invitadas.',
+    paso1: 'PRIMER PASO: abra su enlace personal y conozca la prueba. Si le gusta, regístrese.',
+    paso2: ['SEGUNDO PASO: ya dentro, agregue OMNIH a su pantalla.',
+      'En Android: menú ⋮ → “Instalar app” o “Añadir a pantalla de inicio”.',
+      'En iPhone (Safari): botón Compartir → “Añadir a pantalla de inicio”.'],
+    saberMas: '¿Prefiere saber más antes? Conozca la OMNIHISTORIA y las posibilidades que ofrece: ',
+    lema: 'OMNIH: Del presente al futuro, la historia de todos'
+  }
+};
+function idiomaInv() { var v = $('invIdioma').value; return TEXTOS_INV[v] ? v : 'en'; }
 // Los pasos son los mismos en la vista previa y en el texto que se envía
-function pasosInv(url) {
-  return [
-    url ? ['PRIMER PASO: abra su enlace personal y conozca la prueba. Si le gusta, regístrese.', url] : ['PRIMER PASO: abra su enlace personal y conozca la prueba. Si le gusta, regístrese.'],
-    ['SEGUNDO PASO: ya dentro, agregue OMNIH a su pantalla.',
-     'En Android: menú ⋮ → “Instalar app” o “Añadir a pantalla de inicio”.',
-     'En iPhone (Safari): botón Compartir → “Añadir a pantalla de inicio”.']
-  ];
+function pasosInv(url, T) {
+  return [url ? [T.paso1, url] : [T.paso1], T.paso2];
 }
-function textoInvitacion(nombre, msg, url) {
-  var l = ['Invitación a OMNIH', 'Invitación personal', nombre + ' le invita a formar parte de la Omnihistoria'];
-  if (msg) l.push('“' + msg + '”');
-  l.push('', APERTURA_INV, '', MENSAJE_INV);
-  pasosInv(url).forEach(function (g) { l.push(''); g.forEach(function (x) { l.push(x); }); });
-  l.push('', SABER_MAS_INV, '', LEMA_INV);
+function textoInvitacion(nombre, msg, url, lang) {
+  var T = TEXTOS_INV[lang];
+  var l = [T.cab, T.sub, T.quien(nombre)];
+  if (msg) l.push('“' + msg + '”', '');
+  l.push(T.apertura, '', T.mensaje);
+  pasosInv(url, T).forEach(function (g) { l.push(''); g.forEach(function (x) { l.push(x); }); });
+  l.push('', T.saberMas + ENLACE_ORG, '', T.lema);
   return l.join('\n');
 }
-// La persona ve toda la invitación antes de enviarla
-async function vistaPreviaInvitacion() {
+// La persona ve toda la invitación antes de enviarla, en el idioma elegido
+function vistaPreviaInvitacion() {
   if (!auth.currentUser) { avisarInv('Abra la página con la sesión iniciada.', true); return; }
   avisarInv('');
-  var nombre = await miNombreExacto();
+  var lang = idiomaInv(), T = TEXTOS_INV[lang], nombre = NOMBRE_INV;
   var msg = ($('invMensaje').value || '').trim().slice(0, 300), pv = $('invPrevia');
-  $('invResultado').hidden = true; pv.hidden = false; pv.textContent = '';
-  pv.appendChild(h('div', { class: 'inv-cab', text: 'Invitación a OMNIH' }));
-  pv.appendChild(h('div', { class: 'inv-sub', text: 'Invitación personal' }));
-  pv.appendChild(h('div', { class: 'inv-quien', text: nombre + ' le invita a formar parte de la Omnihistoria' }));
+  $('invResultado').hidden = true; ultimaInv = null; pv.hidden = false; pv.textContent = '';
+  pv.appendChild(h('div', { class: 'inv-cab', text: T.cab }));
+  pv.appendChild(h('div', { class: 'inv-sub', text: T.sub }));
+  pv.appendChild(h('div', { class: 'inv-quien', text: T.quien(nombre) }));
   if (msg) pv.appendChild(h('div', { class: 'inv-coment', text: msg }));
-  pv.appendChild(h('p', { text: APERTURA_INV }));
-  pv.appendChild(h('p', { text: MENSAJE_INV }));
-  pasosInv(null).forEach(function (g) { pv.appendChild(h('p', { text: g.join('\n'), style: 'white-space: pre-line;' })); });
-  pv.appendChild(h('p', { text: SABER_MAS_INV }));
-  pv.appendChild(h('p', { text: LEMA_INV }));
+  pv.appendChild(h('p', { text: T.apertura }));
+  pv.appendChild(h('p', { text: T.mensaje }));
+  pasosInv(null, T).forEach(function (g) { pv.appendChild(h('p', { text: g.join('\n'), style: 'white-space: pre-line;' })); });
+  pv.appendChild(h('p', { text: T.saberMas + ENLACE_ORG }));
+  pv.appendChild(h('p', { text: T.lema }));
   pv.appendChild(h('p', { class: 'chat-nota', text: 'El enlace personal, de un solo uso, se agrega al enviar.' }));
   var fil = h('div', { class: 'chat-botones' });
-  fil.appendChild(mini('Enviar invitación', 'ok', function (b) { enviarInvitacion(b, msg, nombre); }));
+  fil.appendChild(mini('Enviar invitación', 'ok', function (b) { enviarInvitacion(b, msg, nombre, lang); }));
   fil.appendChild(mini('Editar mensaje', '', function () { pv.hidden = true; $('invMensaje').focus(); }));
   pv.appendChild(fil);
   pv.scrollIntoView({ block: 'nearest' });
@@ -699,20 +718,23 @@ function crearInvitacion(nombre) {
     return setDoc(doc(db, 'invitaciones', t), d).then(function () { return t; });
   });
 }
-function enviarInvitacion(btn, msg, nombre) {
+function enviarInvitacion(btn, msg, nombre, lang) {
   btn.disabled = true;
-  crearInvitacion(nombre).then(function (t) { $('invMensaje').value = ''; $('invPrevia').hidden = true; mostrarOpcionesEnvio(t, msg, nombre); },
+  crearInvitacion(nombre).then(function (t) { $('invMensaje').value = ''; $('invPrevia').hidden = true; mostrarOpcionesEnvio(t, msg, nombre, lang); },
     function () { avisarInv('No se pudo crear la invitación. Intente de nuevo.', true); })
     .then(function () { btn.disabled = false; });
 }
-function mostrarOpcionesEnvio(t, msg, nombre) {
-  var out = $('invResultado'), url = enlaceInv(t), cuerpo = textoInvitacion(nombre, msg, url);
+// Última invitación creada: si cambia el idioma, se vuelve a armar el texto con el mismo enlace
+var ultimaInv = null;
+function mostrarOpcionesEnvio(t, msg, nombre, lang) {
+  ultimaInv = { t: t, msg: msg, nombre: nombre };
+  var T = TEXTOS_INV[lang], out = $('invResultado'), url = enlaceInv(t), cuerpo = textoInvitacion(nombre, msg, url, lang);
   out.hidden = false; out.textContent = '';
-  out.appendChild(h('strong', { text: 'Invitación lista. Elija cómo enviarla:' }));
+  out.appendChild(h('strong', { text: 'Invitación lista (' + (lang === 'en' ? 'English' : 'Español') + '). Elija cómo enviarla:' }));
   var fil = h('div', { class: 'chat-botones' });
   fil.appendChild(mini('WhatsApp', 'ok', function () { location.href = 'https://wa.me/?text=' + encodeURIComponent(cuerpo); }));
-  fil.appendChild(mini('Correo', '', function () { location.href = 'mailto:?subject=' + encodeURIComponent('Invitación a OMNIH') + '&body=' + encodeURIComponent(cuerpo); }));
-  if (navigator.share) fil.appendChild(mini('Otras apps', '', function () { navigator.share({ title: 'Invitación a OMNIH', text: cuerpo }).catch(function () {}); }));
+  fil.appendChild(mini('Correo', '', function () { location.href = 'mailto:?subject=' + encodeURIComponent(T.asunto) + '&body=' + encodeURIComponent(cuerpo); }));
+  if (navigator.share) fil.appendChild(mini('Otras apps', '', function () { navigator.share({ title: T.asunto, text: cuerpo }).catch(function () {}); }));
   fil.appendChild(mini('Copiar texto', '', function (b) {
     var antes = b.textContent;
     copiarTexto(cuerpo).then(function () { b.textContent = '¡Copiado!'; }, function () { b.textContent = 'No se pudo copiar'; });
@@ -720,6 +742,11 @@ function mostrarOpcionesEnvio(t, msg, nombre) {
   }));
   out.appendChild(fil);
 }
+// Al cambiar el idioma se actualiza lo que esté a la vista (vista previa o invitación ya creada)
+$('invIdioma').addEventListener('change', function () {
+  if (!$('invPrevia').hidden) vistaPreviaInvitacion();
+  else if (!$('invResultado').hidden && ultimaInv) mostrarOpcionesEnvio(ultimaInv.t, ultimaInv.msg, ultimaInv.nombre, idiomaInv());
+});
 $('btnInvitar').addEventListener('click', vistaPreviaInvitacion);
 
 /* ================= CLAVE ================= */
