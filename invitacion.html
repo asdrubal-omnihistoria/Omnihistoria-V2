@@ -129,6 +129,7 @@
 
   <footer>© 2026 OMNIH<br>La calidad y la fidelidad de las traducciones corresponden a la herramienta de traducción.</footer>
 
+  <script src="js/guia-ia.js"></script>
   <script>
   (function () {
     var $ = function (id) { return document.getElementById(id); };
@@ -156,6 +157,16 @@
       $('invNombre').textContent = d.invitadorNombre || 'Una persona';
       if (d.mensaje) { $('invCita').textContent = d.mensaje; $('invCita').hidden = false; }
       ver('vValida');
+      if (window.OMNIH_GUIA) {
+        window.OMNIH_GUIA.iniciar({
+          perfil: 'guia_invitacion',
+          invitador: d.invitadorNombre || '',
+          saludo: 'Hola, soy la guía de IA de OMNIH, con tecnología de Groq. Le damos la bienvenida a la Omnihistoria. ' +
+                  (d.invitadorNombre ? d.invitadorNombre + ' le invita a formar parte de ella. ' : '') +
+                  'Si tiene dudas, pulse «Ayuda IA».',
+          fallo: 'La ayuda con IA no está disponible en este momento. Puede continuar con el botón «Registrarme».'
+        });
+      }
       $('btnRegistro').addEventListener('click', function () {
         try { localStorage.setItem('omnih_invitacion', t); } catch (e) {}
         location.href = 'registro.html';
