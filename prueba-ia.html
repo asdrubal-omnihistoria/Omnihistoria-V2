@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prueba de IA · OMNIH</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 20px; background: #0f1a24; color: #e8eef3; }
+  h1 { font-size: 1.2rem; }
+  label { display: block; margin: 14px 0 6px; font-size: .9rem; color: #9fb3c2; }
+  select, textarea, button { width: 100%; box-sizing: border-box; font-size: 1rem; padding: 12px; border-radius: 8px; border: 1px solid #2c4256; background: #16283a; color: #e8eef3; }
+  textarea { min-height: 90px; }
+  button { margin-top: 14px; background: #1f6f8b; border: 0; font-weight: 600; }
+  button:disabled { opacity: .6; }
+  #salida { margin-top: 18px; padding: 14px; border-radius: 8px; background: #16283a; white-space: pre-wrap; line-height: 1.45; min-height: 40px; }
+  .error { color: #ff9b9b; }
+  small { color: #7f93a3; display: block; margin-top: 16px; }
+</style>
+</head>
+<body>
+  <h1>Prueba de las IA de OMNIH</h1>
+
+  <label for="perfil">Perfil</label>
+  <select id="perfil">
+    <option value="guia_inicio">guia_inicio (index · gpt-oss)</option>
+    <option value="acompanante_relato">acompanante_relato (central · Qwen)</option>
+    <option value="orientador_capsula">orientador_capsula (cápsula · Qwen)</option>
+  </select>
+
+  <label for="texto">Pregunta</label>
+  <textarea id="texto">Hola, ¿qué es Omnihistoria?</textarea>
+
+  <button id="enviar">Enviar</button>
+  <div id="salida">La respuesta aparecerá aquí.</div>
+
+  <small>Página temporal de prueba. Se puede borrar del repositorio cuando termine la prueba.</small>
+
+<script>
+  var boton = document.getElementById('enviar');
+  var salida = document.getElementById('salida');
+
+  boton.addEventListener('click', function () {
+    var texto = document.getElementById('texto').value.trim();
+    if (!texto) return;
+    boton.disabled = true;
+    salida.className = '';
+    salida.textContent = 'Pensando…';
+
+    fetch('/api/ia', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        perfil: document.getElementById('perfil').value,
+        mensajes: [{ role: 'user', content: texto }]
+      })
+    })
+    .then(function (r) {
+      return r.json().then(function (d) { return { ok: r.ok, estado: r.status, datos: d }; });
+    })
+    .then(function (x) {
+      if (x.ok && x.datos.respuesta) {
+        salida.textContent = x.datos.respuesta;
+      } else {
+        salida.className = 'error';
+        salida.textContent = 'Error ' + x.estado + ': ' + (x.datos.error || 'sin detalle');
+      }
+    })
+    .catch(function (e) {
+      salida.className = 'error';
+      salida.textContent = 'No se pudo conectar: ' + e.message;
+    })
+    .then(function () { boton.disabled = false; });
+  });
+</script>
+</body>
+</html>
