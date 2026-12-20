@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>OMNIH | Invitación</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OMNIH | Invitación">
+  <meta property="og:description" content="OMNIH: Del presente al futuro, la historia de todos. / From the present to the future, the history of us all.">
+  <meta property="og:image" content="https://omnihistoria-v2.vercel.app/iconos/icon-192.png">
   <style>
     :root {
       --bg-light: #ffffff;
@@ -123,7 +127,7 @@
     </div>
   </main>
 
-  <footer>© 2026 OMNIH</footer>
+  <footer>© 2026 OMNIH<br>La calidad y la fidelidad de las traducciones corresponden a la herramienta de traducción.</footer>
 
   <script>
   (function () {
@@ -159,5 +163,19 @@
     }).catch(function () { ver('vError'); });
   })();
   </script>
+<style>
+.gtranslate_wrapper{position:fixed;top:8px;right:8px;z-index:9999;}
+</style>
+<div class="gtranslate_wrapper"></div>
+<script>
+window.gtranslateSettings = {
+  "default_language": "es",
+  "native_language_names": true,
+  "detect_browser_language": true,
+  "languages": ["es","en","fr","pt","de","it","zh-CN","ar","ru","ja","hi","bn","ur","ko","tr","nl","pl","uk","qu","gn"],
+  "wrapper_selector": ".gtranslate_wrapper"
+}
+</script>
+<script src="https://cdn.gtranslate.net/widgets/latest/dropdown.js" defer></script>
 </body>
 </html>
