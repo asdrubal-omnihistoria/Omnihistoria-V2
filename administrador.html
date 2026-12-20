@@ -721,7 +721,7 @@ function crearInvitacion(nombre) {
 function enviarInvitacion(btn, msg, nombre, lang) {
   btn.disabled = true;
   crearInvitacion(nombre).then(function (t) { $('invMensaje').value = ''; $('invPrevia').hidden = true; mostrarOpcionesEnvio(t, msg, nombre, lang); },
-    function () { avisarInv('No se pudo crear la invitación. Intente de nuevo.', true); })
+    function (e) { console.error('Invitación:', e); avisarInv('No se pudo crear la invitación. Intente de nuevo. (código: ' + ((e && (e.code || e.message)) || 'desconocido') + ')', true); })
     .then(function () { btn.disabled = false; });
 }
 // Última invitación creada: si cambia el idioma, se vuelve a armar el texto con el mismo enlace
