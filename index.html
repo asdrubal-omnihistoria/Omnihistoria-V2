@@ -1129,5 +1129,19 @@ window.gtranslateSettings = {
   if (q && ((window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true)) q.hidden = true;
 })();
 </script>
+
+<script src="js/guia-ia.js"></script>
+<script>
+  window.addEventListener('load', function () {
+    if (!window.OMNIH_GUIA) return;
+    setTimeout(function () {
+      window.OMNIH_GUIA.iniciar({
+        perfil: 'guia_inicio',
+        saludo: 'Hola, soy la guía de IA de OMNIH, con tecnología de Groq. Te damos la bienvenida a la Omnihistoria. Si tienes dudas, pulsa «Ayuda IA».',
+        fallo: 'La ayuda con IA no está disponible en este momento. Puedes seguir recorriendo la página o usar el botón «Registro».'
+      });
+    }, 600);
+  });
+</script>
 </body>
 </html>
