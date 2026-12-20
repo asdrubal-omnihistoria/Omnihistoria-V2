@@ -382,6 +382,10 @@
       padding-bottom: 10px;
       margin-bottom: 14px;
     }
+    .reader-brand { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+    .reader-dna { transform: rotate(45deg); display: block; }
+    .reader-brand-text { font-size: 1rem; font-weight: 800; letter-spacing: 0.04em; background: linear-gradient(180deg, #fef08a 0%, #eab308 35%, #ca8a04 70%, #854d0e 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .btn-volver-index { margin: 22px auto 8px; padding: 12px 20px; min-height: 46px; border-radius: 10px; border: 1px solid var(--border-color); background: #f8fafc; color: var(--text-main); font-size: 0.95rem; font-weight: 700; cursor: pointer; }
     .btn-close-reader {
       background: none;
       border: none;
@@ -605,10 +609,27 @@
     <!-- MODAL DE LECTURA DE ARTÍCULOS -->
     <div class="modal-reader" id="modalReader" role="dialog" aria-modal="true">
       <div class="reader-header">
+        <a href="/" class="reader-brand" id="readerBrand" title="Volver al inicio de OMNIH" aria-label="Volver al inicio de OMNIH">
+          <svg viewBox="0 0 120 240" width="22" height="30" class="reader-dna" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="rdFondo" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#b03a8a" /><stop offset="35%" stop-color="#704fa0" />
+                <stop offset="70%" stop-color="#3b7cb3" /><stop offset="100%" stop-color="#4aa47a" />
+              </linearGradient>
+              <linearGradient id="rdFrente" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#d95438" /><stop offset="100%" stop-color="#eab308" />
+              </linearGradient>
+            </defs>
+            <path d="M30,20 Q90,70 30,120 T30,220" fill="none" stroke="url(#rdFondo)" stroke-width="16" stroke-linecap="round" />
+            <path d="M90,20 Q30,70 90,120 T90,220" fill="none" stroke="url(#rdFrente)" stroke-width="16" stroke-linecap="round" />
+          </svg>
+          <span class="reader-brand-text">OMNIH</span>
+        </a>
         <span style="font-size: 0.75rem; font-weight: 700; color: var(--accent-gold);" id="readerCategory">Categoría</span>
-        <button type="button" class="btn-close-reader" id="btnCloseReader">&times;</button>
+        <button type="button" class="btn-close-reader" id="btnCloseReader" aria-label="Cerrar">&times;</button>
       </div>
       <div id="readerContent"></div>
+      <button type="button" class="btn-volver-index" id="btnVolverIndex">&larr; Volver al inicio</button>
     </div>
 
           </div>
@@ -1078,6 +1099,10 @@
       const modal = document.getElementById('modalReader');
       const btnClose = document.getElementById('btnCloseReader');
       if (btnClose) btnClose.addEventListener('click', () => modal.classList.remove('active'));
+      const btnVolver = document.getElementById('btnVolverIndex');
+      if (btnVolver) btnVolver.addEventListener('click', () => { modal.classList.remove('active'); window.scrollTo(0, 0); });
+      const brandLector = document.getElementById('readerBrand');
+      if (brandLector) brandLector.addEventListener('click', (e) => { e.preventDefault(); modal.classList.remove('active'); window.scrollTo(0, 0); });
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') modal.classList.remove('active');
       });
