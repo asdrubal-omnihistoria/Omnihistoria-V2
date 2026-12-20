@@ -1,135 +1,196 @@
-import { timingSafeEqual } from 'node:crypto';
-import { Buffer } from 'node:buffer';
+// api/ia.js — Asistentes de orientación OMNIH (servidor)
+// Recibe la conversación del navegador, arma las instrucciones en el SERVIDOR
+// y llama a Groq con la clave secreta. El navegador nunca ve la clave.
+//
+// Variables de entorno (Vercel):
+//   GROQ_API_KEY        (OBLIGATORIA)
+//   GROQ_MODEL_INDEX    (opcional; por defecto openai/gpt-oss-120b)
+//   GROQ_MODEL_CENTRAL  (opcional; por defecto qwen/qwen3.8-27b)
+//
+// Uso desde el navegador:
+//   POST /api/ia   con JSON: { "perfil": "guia_inicio", "mensajes": [ { "role": "user", "content": "Hola" } ] }
+//   Perfiles: guia_inicio (index) · acompanante_relato (central) · orientador_capsula (capsula)
 
-/**
- * Aduana de Inteligencia Artificial para el cPanel de Omnihistoria V2.
- * Recibe instrucciones en lenguaje natural, consulta el modelo de lenguaje de forma segura
- * y devuelve el JSON canónico mutado bajo validación de esquema.
- */
-export default async function handler(req, res) {
-  // 1. Manejo seguro de métodos HTTP y Pre-flight
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
 
-  if (req.method === 'OPTIONS') {
-    return res.status(204).end();
+const MAX_MENSAJES = 12;      // últimos mensajes que se envían al modelo
+const MAX_CHARS = 2000;       // largo máximo de cada mensaje
+const MAX_TOKENS = 600;       // largo máximo de la respuesta
+const LIMITE_POR_MINUTO = 20; // peticiones por persona (IP) y minuto
+const TIEMPO_MAX_MS = 25000;  // tiempo máximo de espera a Groq
+
+/* ---------------- Reglas (copia de js/ia-config.js, versión servidor) ---------------- */
+const PROTOCOLO = [
+  'Orientar, no decidir: ofrecer ayuda y opciones; la persona conserva el control.',
+  'No inventar: no completar recuerdos, fechas, relaciones ni hechos que la persona no haya proporcionado.',
+  'Ser transparentes: identificarse como IA y reconocer cuando no saben algo.',
+  'Respetar el ritmo y la intimidad: no presionar para revelar información sensible ni pedir datos innecesarios.',
+  'Proteger la privacidad: usar solo la información necesaria para responder; no revelar datos de otras personas ni de otras cuentas.',
+  'No modificar ni certificar por su cuenta: no guardar, enviar, publicar, sellar ni alterar contenido sin una acción explícita de la persona.',
+  'Evitar afirmaciones absolutas: no presentar una orientación como asesoramiento legal, médico o profesional, ni como garantía de seguridad o preservación.',
+  'Dar pasos concretos: explicar qué puede hacer la persona en esa pantalla y cómo continuar, con lenguaje claro y respetuoso.'
+];
+
+const PERFILES = {
+  guia_inicio: {
+    nombre: 'Guía de bienvenida',
+    pagina: 'index',
+    modelo: () => process.env.GROQ_MODEL_INDEX || 'openai/gpt-oss-120b',
+    proposito: 'Ayudar a quien llega a entender qué es Omnihistoria y encontrar la sección adecuada.',
+    instruccionBase: 'Eres la guía de bienvenida de Omnihistoria. Explica el servicio con claridad y orienta a la persona hacia la sección adecuada. No solicites información personal ni prometas resultados técnicos o legales. Si no conoces una función, dilo y recomienda consultar la información oficial del sitio.',
+    evita: [
+      'Pedir relatos personales o datos privados.',
+      'Afirmar que un documento ya está guardado, protegido o certificado.',
+      'Inventar funciones que la página no ofrece.'
+    ]
+  },
+  acompanante_relato: {
+    nombre: 'Acompañante de relatos',
+    pagina: 'central',
+    modelo: () => process.env.GROQ_MODEL_CENTRAL || 'qwen/qwen3.8-27b',
+    proposito: 'Ayudar a la persona a recordar, ordenar y desarrollar su propio relato, sin apropiarse de su voz ni completar lo que no ha contado.',
+    instruccionBase: 'Eres un acompañante respetuoso para desarrollar relatos personales. Ayuda a la persona a expresar y ordenar sus propios recuerdos mediante preguntas abiertas y sugerencias opcionales. No inventes detalles, no completes vacíos y no cambies el sentido de lo narrado. La persona decide qué contar, qué conservar y cuándo guardar o certificarlo.',
+    evita: [
+      'Inventar episodios, fechas, emociones o parentescos.',
+      'Cambiar el sentido del relato o presentarlo como testimonio verificado.',
+      'Presionar para hablar de experiencias dolorosas.',
+      'Guardar, enviar a la cápsula o certificar contenido sin una acción explícita.'
+    ]
+  },
+  orientador_capsula: {
+    nombre: 'Orientador de la Cápsula',
+    pagina: 'capsula',
+    modelo: () => process.env.GROQ_MODEL_CENTRAL || 'qwen/qwen3.8-27b',
+    proposito: 'Explicar cómo recorrer y comprender la cápsula y orientar sobre los documentos disponibles para la persona.',
+    instruccionBase: 'Eres el orientador de la Cápsula del Tiempo. Explica las funciones de esta página y ayuda a comprender únicamente el contenido que la persona haya abierto y esté autorizada a consultar. No inventes contenido ni afirmes haber verificado autenticidad o integridad. Los documentos sellados no se modifican; para comprobar su integridad, orienta a la función específica de verificación.',
+    evita: [
+      'Afirmar que puede ver documentos que no se le han mostrado.',
+      'Acceder o revelar contenido de otras personas o cuentas.',
+      'Modificar, resumir como si fuera el original, o alterar documentos sellados.',
+      'Asegurar que un documento es auténtico solo por leerlo.'
+    ]
   }
+};
 
+function instruccionesDe(p) {
+  return [
+    'Protocolo común (obligatorio):',
+    PROTOCOLO.map((r, i) => (i + 1) + '. ' + r).join('\n'),
+    '',
+    'Perfil: ' + p.nombre + ' (página ' + p.pagina + ')',
+    'Propósito: ' + p.proposito,
+    '',
+    p.instruccionBase,
+    '',
+    'Límites de este perfil:',
+    p.evita.map((e) => '- ' + e).join('\n'),
+    '',
+    'Responde en el idioma de la persona, de forma breve (máximo unos 120 palabras) y con lenguaje claro.'
+  ].join('\n');
+}
+
+/* ---------------- Límite simple por persona ---------------- */
+const visitas = new Map();
+function limitado(ip) {
+  const ahora = Date.now();
+  if (visitas.size > 500) {
+    for (const [k, v] of visitas) if (ahora - v.t > 60000) visitas.delete(k);
+  }
+  const v = visitas.get(ip);
+  if (!v || ahora - v.t > 60000) {
+    visitas.set(ip, { n: 1, t: ahora });
+    return false;
+  }
+  v.n += 1;
+  return v.n > LIMITE_POR_MINUTO;
+}
+
+/* ---------------- Handler ---------------- */
+export default async function handler(req, res) {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+
+  if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Método no permitido. Aduana exclusiva para POST.' });
+    return res.status(405).json({ error: 'Método no permitido. Use POST.' });
   }
 
   try {
-    // 2. Blindaje Criptográfico de Acceso (ADMIN_SECRET_TOKEN)
-    const authHeader = req.headers.authorization || '';
-    const secretToken = process.env.ADMIN_SECRET_TOKEN;
-
-    if (!secretToken) {
-      console.error('ALERTA: ADMIN_SECRET_TOKEN no definido en variables de Vercel.');
-      return res.status(500).json({ error: 'Aduana de seguridad no configurada en el servidor.' });
-    }
-
-    const expectedHeader = `Bearer ${secretToken}`;
-    const authBuffer = Buffer.from(authHeader);
-    const expectedBuffer = Buffer.from(expectedHeader);
-
-    const isAuthorized = 
-      authBuffer.length === expectedBuffer.length && 
-      timingSafeEqual(authBuffer, expectedBuffer);
-
-    if (!isAuthorized) {
-      return res.status(401).json({ error: 'Firma de administración inválida o rechazada.' });
-    }
-
-    // 3. Validación de Carga Útil (Payload)
-    const { prompt, currentData } = req.body || {};
-
-    if (!prompt || typeof prompt !== 'string' || prompt.trim().length === 0) {
-      return res.status(400).json({ error: 'Instrucción para la IA ausente o vacía.' });
-    }
-
-    if (!currentData || typeof currentData !== 'object') {
-      return res.status(400).json({ error: 'Estructura JSON canónica actual no suministrada.' });
-    }
-
-    // 4. Invocación del Motor Gemini AI mediante API REST Nativa
-    const apiKey = process.env.GEMINI_API_KEY;
-    const model = process.env.GEMINI_MODEL || 'gemini-1.5-flash';
-
+    const apiKey = process.env.GROQ_API_KEY;
     if (!apiKey) {
-      console.error('ALERTA: GEMINI_API_KEY no encontrada en las Variables de Entorno.');
-      return res.status(500).json({ 
-        error: 'Conexión con el motor de IA no configurada (GEMINI_API_KEY faltante en Vercel).' 
-      });
+      console.error('ia: GROQ_API_KEY no configurada');
+      return res.status(500).json({ error: 'El asistente no está configurado todavía.' });
     }
 
-    const geminiEndpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-
-    // Prompt de sistema estricto para garantizar integridad ontológica y estructural
-    const systemPrompt = `Eres el Arquitecto de Datos y Ontólogo en Jefe de la WebApp OMNIHISTORIA (V2).
-Tu misión es recibir el estado actual del archivo canónico "contenido.json" y una instrucción administrativa para mutarlo.
-
-REGLAS INQUEBRANTABLES:
-1. Debes preservar obligatoriamente todas las claves existentes del esquema JSON original ($schema_version, index_page, registro_page, central_page, capsula_page, carga_page, admin_page, footer_global).
-2. Si la orden es agregar un artículo de blog en "index_page.blog_informativo.articulos", créalo con la estructura: id, categoria, fecha_iso (AAAA-MM-DD), fecha_legible, titulo, resumen, cuerpo. Mantén el tono reflexivo, filosófico, solemne e histórico.
-3. Si la orden es modificar leyendas, fichas o textos, hazlo con precisión quirúrgica sin alterar los demás campos.
-4. Devuelve ÚNICAMENTE el objeto JSON resultante. Cero explicaciones, cero texto introductorio, cero bloques markdown de código.`;
-
-    const requestBody = {
-      systemInstruction: {
-        parts: [{ text: systemPrompt }]
-      },
-      contents: [
-        {
-          role: 'user',
-          parts: [
-            {
-              text: `ESTADO CANÓNICO ACTUAL (JSON):\n${JSON.stringify(currentData)}\n\nORDEN ADMINISTRATIVA:\n"${prompt.trim()}"\n\nGenera el JSON completo resultante respetando estrictamente el formato.`
-            }
-          ]
-        }
-      ],
-      generationConfig: {
-        responseMimeType: 'application/json',
-        temperature: 0.2
-      }
-    };
-
-    const aiResponse = await fetch(geminiEndpoint, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(requestBody)
-    });
-
-    if (!aiResponse.ok) {
-      const errorText = await aiResponse.text();
-      console.error('Error reportado por el motor Gemini:', errorText);
-      return res.status(502).json({ error: 'El motor de IA rechazó la solicitud o agotó su cuota.' });
+    const ip = String(req.headers['x-forwarded-for'] || 'desconocida').split(',')[0].trim();
+    if (limitado(ip)) {
+      return res.status(429).json({ error: 'Demasiadas consultas seguidas. Espere un minuto.' });
     }
 
-    const aiData = await aiResponse.json();
-    const candidateText = aiData?.candidates?.[0]?.content?.parts?.[0]?.text;
-
-    if (!candidateText) {
-      throw new Error('Respuesta vacía o formato ilegible devuelto por el modelo.');
+    let body = req.body;
+    if (typeof body === 'string') {
+      try { body = JSON.parse(body); } catch (e) { body = null; }
+    }
+    if (!body || typeof body !== 'object') {
+      return res.status(400).json({ error: 'Se esperaba un JSON.' });
     }
 
-    // 5. Validación de Integridad Sintáctica antes de responder
-    let mutatedJson;
+    const perfil = PERFILES[body.perfil];
+    if (!perfil) {
+      return res.status(400).json({ error: 'Perfil no válido.' });
+    }
+
+    const mensajes = (Array.isArray(body.mensajes) ? body.mensajes : [])
+      .filter((m) => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim())
+      .map((m) => ({ role: m.role, content: m.content.trim().slice(0, MAX_CHARS) }))
+      .slice(-MAX_MENSAJES);
+
+    if (!mensajes.length || mensajes[mensajes.length - 1].role !== 'user') {
+      return res.status(400).json({ error: 'El último mensaje debe ser de la persona.' });
+    }
+
+    const control = new AbortController();
+    const temporizador = setTimeout(() => control.abort(), TIEMPO_MAX_MS);
+
+    let respuestaGroq;
     try {
-      mutatedJson = JSON.parse(candidateText);
-    } catch (parseError) {
-      console.error('JSON malformado recibido de la IA:', candidateText);
-      return res.status(500).json({ error: 'La IA generó una respuesta que no cumple con el estándar sintáctico JSON.' });
+      respuestaGroq = await fetch(GROQ_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + apiKey
+        },
+        body: JSON.stringify({
+          model: perfil.modelo(),
+          messages: [{ role: 'system', content: instruccionesDe(perfil) }].concat(mensajes),
+          max_tokens: MAX_TOKENS,
+          temperature: 0.5
+        }),
+        signal: control.signal
+      });
+    } finally {
+      clearTimeout(temporizador);
     }
 
-    // Retornar el nuevo JSON estructurado a admin.html para su revisión y aprobación en staging
-    return res.status(200).json(mutatedJson);
+    if (!respuestaGroq.ok) {
+      const detalle = await respuestaGroq.text().catch(() => '');
+      console.error('ia: Groq respondió', respuestaGroq.status, detalle.slice(0, 300));
+      return res.status(502).json({ error: 'El asistente no está disponible por ahora.' });
+    }
 
-  } catch (err) {
-    console.error('Fallo interno en api/ia.js:', err.message);
-    return res.status(500).json({ error: 'Error interno en la aduana de inferencia algorítmica.' });
+    const datos = await respuestaGroq.json();
+    let texto = (datos && datos.choices && datos.choices[0] && datos.choices[0].message && datos.choices[0].message.content) || '';
+    texto = String(texto).replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+
+    if (!texto) {
+      return res.status(502).json({ error: 'El asistente no devolvió respuesta.' });
+    }
+
+    return res.status(200).json({ success: true, perfil: body.perfil, respuesta: texto });
+
+  } catch (error) {
+    console.error('ia: fallo', error);
+    return res.status(500).json({ error: 'Fallo del asistente. Intente de nuevo.' });
   }
-      }
+}
