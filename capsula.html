@@ -759,5 +759,35 @@ window.gtranslateSettings = {
 }
 </script>
 <script src="https://cdn.gtranslate.net/widgets/latest/dropdown.js" defer></script>
+
+<script src="js/guia-ia.js"></script>
+<script>
+  // Guía de IA de la cápsula: aparece cuando se muestra la cápsula, se queda 15 s y deja el botón «Ayuda IA».
+  (function () {
+    var vista = document.getElementById('vistaCapsula');
+    if (!vista) return;
+    var hecho = false, obs = null;
+    function arrancar() {
+      if (hecho || vista.hidden) return;
+      hecho = true;
+      if (obs) obs.disconnect();
+      setTimeout(function () {
+        if (!window.OMNIH_GUIA) return;
+        window.OMNIH_GUIA.iniciar({
+          perfil: 'orientador_capsula',
+          segundos: 15,
+          capa: 24,
+          saludo: 'Hola, soy Qwen, la guía de IA de OMNIH. Le damos la bienvenida a su Cápsula del Tiempo. Si tiene dudas, pulse «Ayuda IA».',
+          fallo: 'La ayuda con IA no está disponible en este momento. Puede seguir con su cápsula.'
+        });
+      }, 1200);
+    }
+    if (window.MutationObserver) {
+      obs = new MutationObserver(arrancar);
+      obs.observe(vista, { attributes: true, attributeFilter: ['hidden'] });
+    }
+    arrancar();
+  })();
+</script>
 </body>
 </html>
