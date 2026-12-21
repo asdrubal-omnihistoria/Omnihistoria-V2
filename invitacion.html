@@ -39,6 +39,7 @@
     .nota { font-size: 0.8rem; color: var(--text-muted); }
     .btn { display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 10px 16px; font-size: 0.95rem; font-weight: 700; border-radius: 10px; cursor: pointer; background: var(--accent-blue); color: #ffffff; border: 1px solid var(--accent-blue); text-decoration: none; }
     .btn.claro { background: var(--panel-bg); color: var(--text-main); border-color: var(--border-color); }
+    .enlace { background: none; border: 0; padding: 0; font-size: inherit; color: var(--accent-blue); text-decoration: underline; cursor: pointer; }
     footer { padding: 14px 20px; border-top: 1px solid var(--border-color); text-align: center; font-size: 0.75rem; color: var(--text-muted); }
     .instalar { border-top: 1px solid var(--border-color); padding-top: 16px; display: flex; flex-direction: column; gap: 8px; }
     .instalar h2 { font-size: 1rem; line-height: 1.35; }
@@ -110,6 +111,7 @@
         <button type="button" class="btn" id="btnRegistro">Registrarme</button>
         <p class="nota">Esta invitación es personal y de un solo uso. Vuelva a este mismo navegador para completar su registro.</p>
       </div>
+      <p class="nota" id="notaSalida" hidden>Pasaremos a OMNIH en <span id="contSalida">8</span> s. <button type="button" class="enlace" id="btnQuedarme">Quedarme aquí</button></p>
     </div>
 
     <div class="tarjeta" id="vInvalida" hidden>
@@ -129,7 +131,6 @@
 
   <footer>© 2026 OMNIH<br>La calidad y la fidelidad de las traducciones corresponden a la herramienta de traducción.</footer>
 
-  <script src="js/guia-ia.js"></script>
   <script>
   (function () {
     var $ = function (id) { return document.getElementById(id); };
@@ -141,6 +142,20 @@
     $('pasosIOS').hidden = esAndroid && !esIOS;
     $('pasosAndroid').hidden = esIOS;
     if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) $('bloqueInstalar').hidden = true;
+    // Segundos que se muestra la invitación antes de pasar al Index (0 = no pasa sola)
+    var SEGUNDOS_INVITACION = 8;
+    function pasarAlIndex() {
+      if (!SEGUNDOS_INVITACION) return;
+      var n = SEGUNDOS_INVITACION;
+      $('contSalida').textContent = n;
+      $('notaSalida').hidden = false;
+      var reloj = setInterval(function () {
+        n -= 1;
+        if (n <= 0) { clearInterval(reloj); location.replace('index.html'); return; }
+        $('contSalida').textContent = n;
+      }, 1000);
+      $('btnQuedarme').addEventListener('click', function () { clearInterval(reloj); $('notaSalida').hidden = true; });
+    }
     function ver(id) { ['vCarga', 'vValida', 'vInvalida', 'vError'].forEach(function (x) { $(x).hidden = x !== id; }); }
     $('btnReintentar').addEventListener('click', function () { location.reload(); });
     if (!/^[0-9a-f]{32}$/.test(t)) { ver('vInvalida'); return; }
@@ -157,16 +172,12 @@
       $('invNombre').textContent = d.invitadorNombre || 'Una persona';
       if (d.mensaje) { $('invCita').textContent = d.mensaje; $('invCita').hidden = false; }
       ver('vValida');
-      if (window.OMNIH_GUIA) {
-        window.OMNIH_GUIA.iniciar({
-          perfil: 'guia_invitacion',
-          invitador: d.invitadorNombre || '',
-          saludo: 'Hola, soy la guía de IA de OMNIH, con tecnología de Groq. Le damos la bienvenida a la Omnihistoria. ' +
-                  (d.invitadorNombre ? d.invitadorNombre + ' le invita a formar parte de ella. ' : '') +
-                  'Si tiene dudas, pulse «Ayuda IA».',
-          fallo: 'La ayuda con IA no está disponible en este momento. Puede continuar con el botón «Registrarme».'
-        });
-      }
+      // Datos para el Index: el código (para registrarse conectado con quien invita) y el nombre (para el saludo de la guía)
+      try {
+        localStorage.setItem('omnih_invitacion', t);
+        sessionStorage.setItem('omnih_invitador', d.invitadorNombre || '');
+      } catch (e) {}
+      pasarAlIndex();
       $('btnRegistro').addEventListener('click', function () {
         try { localStorage.setItem('omnih_invitacion', t); } catch (e) {}
         location.href = 'registro.html';
