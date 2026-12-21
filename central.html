@@ -4,6 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>OMNIH | Espacio de trabajo desplegado</title>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/png" sizes="192x192" href="/iconos/icon-192.png">
+  <link rel="apple-touch-icon" href="/iconos/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="OMNIH">
   <style>
     :root {
       --bg-light: #ffffff;
@@ -2915,5 +2922,39 @@ window.gtranslateSettings = {
 }
 </script>
 <script src="https://cdn.gtranslate.net/widgets/latest/dropdown.js" defer></script>
+
+<script src="js/guia-ia.js"></script>
+<script src="js/instalar-aviso.js"></script>
+<script>
+  // Cuando se muestra el espacio de trabajo: primero la guía de IA (7 s) y, después, el aviso del ícono.
+  (function () {
+    var vista = document.getElementById('vistaCentral');
+    if (!vista) return;
+    var hecho = false, obs = null;
+    function arrancar() {
+      if (hecho || vista.hidden) return;
+      hecho = true;
+      if (obs) obs.disconnect();
+      setTimeout(function () {
+        if (!window.OMNIH_GUIA) return;
+        window.OMNIH_GUIA.iniciar({
+          perfil: 'acompanante_relato',
+          segundos: 7,
+          capa: 24,
+          saludo: 'Hola, soy la guía de IA de OMNIH, con tecnología de Groq. Estoy a su orden para acompañarle en su relato. Si tiene dudas, pulse «Ayuda IA».',
+          fallo: 'La ayuda con IA no está disponible en este momento. Puede seguir con su relato; el botón «Orientación IA» sigue disponible.'
+        });
+      }, 1200);
+      setTimeout(function () {
+        if (window.OMNIH_INSTALAR) window.OMNIH_INSTALAR.mostrar(vista);
+      }, 9500);
+    }
+    if (window.MutationObserver) {
+      obs = new MutationObserver(arrancar);
+      obs.observe(vista, { attributes: true, attributeFilter: ['hidden'] });
+    }
+    arrancar();
+  })();
+</script>
 </body>
 </html>
