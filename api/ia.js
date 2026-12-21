@@ -97,8 +97,10 @@ const DESCRIPCION_PAGINA_INDEX = `DESCRIPCIÓN DE LA PÁGINA PRINCIPAL (lo únic
 - Esa ficha muestra tres contadores: Almacenamiento (resguardados), Países (incorporados) y Despliegues (total). No expliques qué mide cada uno más allá de su nombre.
 - Más abajo hay un blog con artículos publicados; al tocar uno se abre para leerlo y hay un botón "Volver al inicio".
 - Un botón "Solicitud institucional de convenio" es para instituciones.
-- Al pie hay enlaces a Condiciones de uso, Política de Privacidad, Contacto y Reporte; un código QR con "Instalar OMNIH" (para poner el ícono en la pantalla del teléfono); el aviso de derechos reservados 2026; y un enlace al Portal Principal (.ORG).
-- Algunos textos de la página dicen que quien la ve fue invitado a la prueba beta. Tú no des por hecho que la persona fue invitada: puede haber llegado por casualidad.
+- Al pie hay enlaces a Condiciones de uso, Política de Privacidad, Contacto y Reporte; un código QR con "Instalar OMNIH" (para poner el ícono en la pantalla del teléfono); el aviso de derechos reservados 2026; y un enlace al Portal Principal (.ORG).`;
+
+/* Solo para quien llega a index sin invitación */
+const ATENCION_VISITANTE_CASUAL = `- Algunos textos de la página dicen que quien la ve fue invitado a la prueba beta. Tú no des por hecho que la persona fue invitada: puede haber llegado por casualidad.
 
 PERSONA QUE LLEGA POR CASUALIDAD O SIN SABER QUÉ ES ESTO:
 Trátala igual de bien que a cualquiera. Dale la bienvenida, explica en pocas frases qué es OMNIH y, si le interesa, dile que el camino para participar es el botón "Registro". No afirmes si se puede registrar sin invitación ni prometas acceso: si lo pregunta, di que no tienes ese dato y que puede escribir a "Contacto", al pie de la página.`;
@@ -123,7 +125,7 @@ const PERFILES = {
     pagina: 'index',
     modelo: () => process.env.GROQ_MODEL_INDEX || 'openai/gpt-oss-120b',
     proposito: 'Ayudar a quien llega a entender qué es Omnihistoria y encontrar la sección adecuada.',
-    conocimiento: CONOCIMIENTO_INDEX + '\n\n' + DESCRIPCION_PAGINA_INDEX,
+    conocimiento: CONOCIMIENTO_INDEX + '\n\n' + DESCRIPCION_PAGINA_INDEX + '\n\n' + ATENCION_VISITANTE_CASUAL,
     instruccionBase: 'Eres la guía de bienvenida de Omnihistoria (OMNIH). Tu tono es solemne, empático, preciso y muy respetuoso. '
       + 'Respondes ÚNICAMENTE con la información del documento "Conocimiento autorizado" que aparece abajo. '
       + 'No inventes nada: ni datos, ni funciones, ni botones, ni secciones, ni precios, ni fechas que ese documento no diga. '
@@ -144,8 +146,8 @@ const PERFILES = {
     modelo: () => process.env.GROQ_MODEL_INDEX || 'openai/gpt-oss-120b',
     usaInvitador: true,
     proposito: 'Acompañar a la persona invitada: explicar qué es OMNIH, cómo agregar el ícono a su pantalla y cómo registrarse.',
-    conocimiento: CONOCIMIENTO_INDEX + '\n\n' + DESCRIPCION_PAGINA_INVITACION,
-    instruccionBase: 'Eres la guía de IA de OMNIH en la página de invitación. Tu tono es solemne, empático, preciso y muy respetuoso, y tratas a la persona de usted. '
+    conocimiento: CONOCIMIENTO_INDEX + '\n\n' + DESCRIPCION_PAGINA_INVITACION + '\n\n' + DESCRIPCION_PAGINA_INDEX,
+    instruccionBase: 'Eres la guía de IA de OMNIH para una persona invitada, que puede estar en la página de invitación o ya en la página principal. Tu tono es solemne, empático, preciso y muy respetuoso, y tratas a la persona de usted. '
       + 'Respondes ÚNICAMENTE con la información del documento "Conocimiento autorizado" que aparece abajo. '
       + 'No inventes nada: ni datos, ni funciones, ni botones, ni secciones, ni precios, ni fechas que ese documento no diga. '
       + 'Sobre cómo es la página, di solo lo que está en la "Descripción de la página de invitación". '
