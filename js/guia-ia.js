@@ -8,7 +8,8 @@
  *     invitador: 'Nombre',            // opcional (solo perfil guia_invitacion)
  *     etiqueta: 'Ayuda IA',           // opcional: texto del botón
  *     fallo: 'Texto si la IA no responde', // opcional
- *     segundos: 7                     // opcional: tiempo de exposición del aviso (0 = no se oculta solo)
+ *     segundos: 7,                    // opcional: tiempo de exposición del aviso (0 = no se oculta solo)
+ *     capa: 900                       // opcional: z-index (en páginas con ventanas propias, un número menor)
  *   });
  *
  * El aviso se muestra UNA vez por sesión y por perfil, se oculta solo tras 'segundos'
@@ -181,6 +182,7 @@
     cfg = c;
     construir();
     btnAbrir.textContent = c.etiqueta || 'Ayuda IA';
+    if (c.capa) caja.style.zIndex = String(c.capa);
     if (c.saludo) {
       agregar('ia', c.saludo);
       historial.push({ role: 'assistant', content: c.saludo });
