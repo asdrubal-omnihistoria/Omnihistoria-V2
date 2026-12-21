@@ -7,8 +7,12 @@
  *     saludo: 'Texto fijo de bienvenida',   // se muestra solo, SIN consultar a la IA
  *     invitador: 'Nombre',            // opcional (solo perfil guia_invitacion)
  *     etiqueta: 'Ayuda IA',           // opcional: texto del botón
- *     fallo: 'Texto si la IA no responde' // opcional
+ *     fallo: 'Texto si la IA no responde', // opcional
+ *     segundos: 7                     // opcional: tiempo de exposición del aviso (0 = no se oculta solo)
  *   });
+ *
+ * El aviso se muestra UNA vez por sesión y por perfil, se oculta solo tras 'segundos'
+ * y deja el botón. Si la persona toca la ventana o escribe, ya no se oculta sola.
  *
  * La IA solo se consulta cuando la persona escribe una pregunta.
  * No contiene claves: todo pasa por /api/ia (servidor).
@@ -23,6 +27,8 @@
     '#guiaOmnih .g-caja{width:100%;max-width:460px;display:flex;flex-direction:column;align-items:flex-end;pointer-events:auto}',
     '#guiaOmnih .g-panel{display:none;width:100%;flex-direction:column;max-height:min(62vh,520px);background:#fff;border:1.5px solid #c5a059;border-radius:18px;box-shadow:0 12px 30px -8px rgba(15,23,42,.28);overflow:hidden;font-family:system-ui,-apple-system,sans-serif}',
     '#guiaOmnih.abierta .g-panel{display:flex}',
+    '#guiaOmnih .g-panel{transition:opacity .4s ease}',
+    '#guiaOmnih .g-panel.sale{opacity:0}',
     '#guiaOmnih .g-cab{display:flex;align-items:center;justify-content:space-between;padding:.55rem .8rem;border-bottom:1px solid #e2e8f0}',
     '#guiaOmnih .g-titulo{font-size:.82rem;font-weight:800;color:#0f172a;line-height:1.2}',
     '#guiaOmnih .g-titulo small{display:block;font-size:.68rem;font-weight:600;color:#64748b}',
@@ -43,7 +49,7 @@
   ].join('\n');
 
   var caja, msgs, form, texto, enviar, btnAbrir, btnCerrar;
-  var cfg = null, historial = [], ocupado = false;
+  var cfg = null, historial = [], ocupado = false, temporizador = null;
 
   function leer(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
   function guardar(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
@@ -87,6 +93,9 @@
     btnAbrir.addEventListener('click', abrir);
     btnCerrar.addEventListener('click', cerrar);
     form.addEventListener('submit', preguntar);
+    ['pointerdown', 'focusin', 'input'].forEach(function (ev) {
+      caja.querySelector('.g-panel').addEventListener(ev, detenerOcultar);
+    });
 
     // Deja espacio al final de la página para que la ventana no tape el contenido
     function ajustar() { document.body.style.paddingBottom = (caja.offsetHeight + 12) + 'px'; }
@@ -103,11 +112,27 @@
     return d;
   }
 
-  function abrir() { caja.classList.add('abierta'); btnAbrir.setAttribute('aria-expanded', 'true'); }
+  function detenerOcultar() { if (temporizador) { clearTimeout(temporizador); temporizador = null; } }
+
+  function abrir() { detenerOcultar(); caja.classList.add('abierta'); btnAbrir.setAttribute('aria-expanded', 'true'); }
+
+  // Oculta el aviso con un desvanecimiento y deja solo el botón
+  function ocultarSuave() {
+    temporizador = null;
+    if (historial.length > 1 || ocupado) return;
+    var panel = caja.querySelector('.g-panel');
+    panel.classList.add('sale');
+    setTimeout(function () {
+      caja.classList.remove('abierta');
+      btnAbrir.setAttribute('aria-expanded', 'false');
+      panel.classList.remove('sale');
+    }, 420);
+  }
   function cerrar() {
+    detenerOcultar();
     caja.classList.remove('abierta');
     btnAbrir.setAttribute('aria-expanded', 'false');
-    guardar('omnih_guia_cerrada_' + cfg.perfil, '1');
+    guardar('omnih_guia_vista_' + cfg.perfil, '1');
   }
 
   function pedir() {
@@ -160,7 +185,13 @@
       agregar('ia', c.saludo);
       historial.push({ role: 'assistant', content: c.saludo });
     }
-    if (!leer('omnih_guia_cerrada_' + c.perfil)) abrir();
+    // Se muestra solo la primera vez de la sesión; después queda el botón.
+    if (!leer('omnih_guia_vista_' + c.perfil)) {
+      guardar('omnih_guia_vista_' + c.perfil, '1');
+      abrir();
+      var seg = (typeof c.segundos === 'number') ? c.segundos : 7;
+      if (seg > 0) temporizador = setTimeout(ocultarSuave, seg * 1000);
+    }
   }
 
   window.OMNIH_GUIA = Object.freeze({ iniciar: iniciar });
