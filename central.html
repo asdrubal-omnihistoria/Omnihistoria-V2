@@ -2939,7 +2939,7 @@ window.gtranslateSettings = {
         if (!window.OMNIH_GUIA) return;
         window.OMNIH_GUIA.iniciar({
           perfil: 'acompanante_relato',
-          segundos: 7,
+          segundos: 15,
           capa: 24,
           saludo: 'Hola, soy la guía de IA de OMNIH, con tecnología de Groq. Estoy a su orden para acompañarle en su relato. Si tiene dudas, pulse «Ayuda IA».',
           fallo: 'La ayuda con IA no está disponible en este momento. Puede seguir con su relato; el botón «Orientación IA» sigue disponible.'
@@ -2947,7 +2947,7 @@ window.gtranslateSettings = {
       }, 1200);
       setTimeout(function () {
         if (window.OMNIH_INSTALAR) window.OMNIH_INSTALAR.mostrar(vista);
-      }, 9500);
+      }, 17500);
     }
     if (window.MutationObserver) {
       obs = new MutationObserver(arrancar);
