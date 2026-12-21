@@ -1132,15 +1132,31 @@ window.gtranslateSettings = {
 
 <script src="js/guia-ia.js"></script>
 <script>
+  // Guía de IA: aparece sobre el Index, se va sola a los 7 s y deja el botón «Ayuda IA».
+  // Si la persona viene de una invitación, la página de invitación dejó el nombre de quien invita.
   window.addEventListener('load', function () {
     if (!window.OMNIH_GUIA) return;
+    var invitador = '';
+    try { invitador = sessionStorage.getItem('omnih_invitador') || ''; } catch (e) {}
     setTimeout(function () {
-      window.OMNIH_GUIA.iniciar({
-        perfil: 'guia_inicio',
-        saludo: 'Hola, soy la guía de IA de OMNIH, con tecnología de Groq. Te damos la bienvenida a la Omnihistoria. Si tienes dudas, pulsa «Ayuda IA».',
-        fallo: 'La ayuda con IA no está disponible en este momento. Puedes seguir recorriendo la página o usar el botón «Registro».'
-      });
-    }, 600);
+      if (invitador) {
+        window.OMNIH_GUIA.iniciar({
+          perfil: 'guia_invitacion',
+          invitador: invitador,
+          segundos: 7,
+          saludo: 'Hola, soy la guía de IA de OMNIH, con tecnología de Groq. Le damos la bienvenida a la Omnihistoria. ' +
+                  invitador + ' le invita a formar parte de ella. Si tiene dudas, pulse «Ayuda IA».',
+          fallo: 'La ayuda con IA no está disponible en este momento. Puede seguir recorriendo la página o usar el botón «Registro».'
+        });
+      } else {
+        window.OMNIH_GUIA.iniciar({
+          perfil: 'guia_inicio',
+          segundos: 7,
+          saludo: 'Hola, soy la guía de IA de OMNIH, con tecnología de Groq. Te damos la bienvenida a la Omnihistoria. Si tienes dudas, pulsa «Ayuda IA».',
+          fallo: 'La ayuda con IA no está disponible en este momento. Puedes seguir recorriendo la página o usar el botón «Registro».'
+        });
+      }
+    }, 1000);
   });
 </script>
 </body>
