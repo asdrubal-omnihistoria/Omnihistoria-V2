@@ -2725,23 +2725,13 @@
     var ENLACE_ORG = 'https://omnihistoria-web.vercel.app/';
     var APERTURA_INV = 'No es una casualidad que coincidamos aquí. Hay valores y experiencias que merecen ser parte de la historia del futuro.';
     var MENSAJE_INV = 'OMNIH es un espacio donde la historia del futuro se escribe en tiempo presente, por quienes la viven. Esta primera prueba es solo para mil personas, y usted está entre las invitadas.';
-    var SABER_MAS_INV = '¿Prefiere saber más antes? Conozca la OMNIHISTORIA: ' + ENLACE_ORG;
+    var LLAMADO_INV = 'Conozca la OMNIHISTORIA y regístrese, porque la historia importa:';
     var LEMA_INV = 'OMNIH: Del presente al futuro, la historia de todos.';
-    // Los pasos son los mismos en la vista previa y en el texto que se envía
-    function pasosInv(url) {
-      return [
-        url ? ['PRIMER PASO: abra su enlace personal y conozca la prueba. Si le gusta, regístrese.', url] : ['PRIMER PASO: abra su enlace personal y conozca la prueba. Si le gusta, regístrese.'],
-        ['SEGUNDO PASO: ya dentro, agregue OMNIH a su pantalla.',
-         'En Android: menú ⋮ → “Instalar app” o “Añadir a pantalla de inicio”.',
-         'En iPhone (Safari): botón Compartir → “Añadir a pantalla de inicio”.']
-      ];
-    }
     function textoInvitacion(msg, url) {
       var l = ['Invitación a OMNIH', 'Invitación personal', miNombreExacto().trim() + ' le invita a formar parte de la Omnihistoria'];
       if (msg) l.push('“' + msg + '”');
       l.push('', APERTURA_INV, '', MENSAJE_INV);
-      pasosInv(url).forEach(function (g) { l.push(''); g.forEach(function (x) { l.push(x); }); });
-      l.push('', SABER_MAS_INV, '', LEMA_INV);
+      l.push('', LLAMADO_INV, url, '', LEMA_INV);
       return l.join('\n');
     }
     // La persona ve toda la invitación antes de enviarla
@@ -2755,8 +2745,7 @@
       if (msg) pv.appendChild(h('div', { class: 'inv-coment', text: msg }));
       pv.appendChild(h('p', { text: APERTURA_INV }));
       pv.appendChild(h('p', { text: MENSAJE_INV }));
-      pasosInv(null).forEach(function (g) { pv.appendChild(h('p', { text: g.join('\n'), style: 'white-space: pre-line;' })); });
-      pv.appendChild(h('p', { text: SABER_MAS_INV }));
+      pv.appendChild(h('p', { text: LLAMADO_INV }));
       pv.appendChild(h('p', { text: LEMA_INV }));
       pv.appendChild(h('p', { class: 'chat-nota', text: 'El enlace personal, de un solo uso, se agrega al enviar.' }));
       var fil = h('div', { class: 'chat-botones' });
