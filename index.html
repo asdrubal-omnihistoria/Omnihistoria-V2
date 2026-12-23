@@ -130,6 +130,16 @@
       color: var(--active-blue);
     }
 
+    /* PORTADA: MISIÓN Y REGISTRO */
+    .portada { text-align: center; margin: 1.2rem 0 0; }
+    .portada-sello { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); }
+    .portada h1 { font-size: 1.45rem; font-weight: 900; line-height: 1.2; margin: 0.35rem 0; }
+    .portada-sub { font-size: 0.95rem; font-weight: 600; color: #1e293b; }
+    .portada-llamado { font-size: 0.95rem; font-weight: 700; line-height: 1.4; margin: 0.9rem 0 0.6rem; }
+    .portada .btn-cta-main { display: block; font-size: 1.25rem; padding: 16px 24px; }
+    .convenio-pronto { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); }
+    .manifesto-lema { margin-top: 0.6rem; font-style: italic; text-align: center; }
+
     /* HUD ESTADO Y RELOJ UTC */
     .hud-header {
       display: flex;
@@ -549,11 +559,9 @@
       <h2 class="card-title">COBERTURA DE LA OMNIHISTORIA</h2>
 
       <div class="manifesto">
-        <a href="https://omnihistoria-web.vercel.app/" target="_blank" rel="noopener" class="manifesto-titulo manifesto-link">OMNIHISTORIA</a> <span class="manifesto-beta">| en BETA</span><br>
-        ¡Del Presente al Futuro la Historia de todos!<br>
-        Si estás frente a esta interfaz, fuiste invitado a la prueba del código y de las funciones de la app OMNIH y puedes formar parte de un
-        Ecosistema/comunidad, para el registro continuo en formato digital de la memoria familiar y social.
-        <div class="manifesto-cierre">Porque la <span class="manifesto-palabra-dorada">HISTORIA</span> importa <a href="/registro" class="manifesto-link">REGÍSTRATE</a></div>
+        <p>Si estás frente a esta interfaz, fuiste invitado a la prueba del código y de las funciones de la app OMNIH y puedes formar parte de un Ecosistema/comunidad.</p>
+        <p class="manifesto-cierre">Entre las personas que hoy viven hay recuerdos, relatos y crónicas que pueden llevarnos hasta finales del siglo XIX. Todos tenemos derecho a aportar y a ser parte de esa historia.</p>
+        <p class="manifesto-lema">Del presente al futuro, la historia de todos.</p>
       </div>
 
       <div class="metrics-grid">
@@ -575,6 +583,15 @@
       </div>
     </section>
 
+    <!-- PORTADA: MISIÓN Y REGISTRO -->
+    <section class="portada">
+      <p class="portada-sello">OMNIH, sello de registro histórico</p>
+      <h1>Salvando la memoria contemporánea</h1>
+      <p class="portada-sub">La particular, la familiar y la de nuestro tiempo.</p>
+      <p class="portada-llamado">Conoce la <a href="https://omnihistoria-web.vercel.app/" target="_blank" rel="noopener" class="manifesto-link">OMNIHISTORIA</a> y regístrate, porque la historia importa.</p>
+      <a href="/registro" class="btn-cta-main">REGÍSTRATE</a>
+    </section>
+
     <!-- ÁREA DE BLOG DINÁMICO -->
     <section class="blog-section">
       <div class="blog-feed" id="blogFeed">
@@ -584,7 +601,7 @@
 
     <!-- ACCESOS INFERIORES -->
     <div class="bottom-cta">
-      <a href="/convenio" class="btn-cta-main">Solicitud institucional de convenio</a>
+      <span class="convenio-pronto">Convenio institucional (Próximamente)</span>
     </div>
 
     <!-- PIE DE PÁGINA GLOBAL -->
@@ -1156,7 +1173,7 @@ window.gtranslateSettings = {
           fallo: 'La ayuda con IA no está disponible en este momento. Puedes seguir recorriendo la página o usar el botón «Registro».'
         });
       }
-    }, 1000);
+    }, 0);
   });
 </script>
 </body>
