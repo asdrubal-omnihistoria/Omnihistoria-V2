@@ -12,8 +12,7 @@
  *     capa: 900                       // opcional: z-index (en páginas con ventanas propias, un número menor)
  *   });
  *
- * El aviso se muestra UNA vez por sesión y por perfil, se oculta solo tras 'segundos'
- * y deja el botón. Si la persona toca la ventana o escribe, ya no se oculta sola.
+ * El aviso nunca se abre solo: queda el botón y se muestra al pulsarlo.
  *
  * La IA solo se consulta cuando la persona escribe una pregunta.
  * No contiene claves: todo pasa por /api/ia (servidor).
@@ -187,13 +186,7 @@
       agregar('ia', c.saludo);
       historial.push({ role: 'assistant', content: c.saludo });
     }
-    // Se muestra solo la primera vez de la sesión; después queda el botón.
-    if (!leer('omnih_guia_vista_' + c.perfil)) {
-      guardar('omnih_guia_vista_' + c.perfil, '1');
-      abrir();
-      var seg = (typeof c.segundos === 'number') ? c.segundos : 7;
-      if (seg > 0) temporizador = setTimeout(ocultarSuave, seg * 1000);
-    }
+    // El aviso nunca se abre solo: queda el botón y se muestra al pulsarlo.
   }
 
   window.OMNIH_GUIA = Object.freeze({ iniciar: iniciar });
