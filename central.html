@@ -349,6 +349,14 @@
     .btn-clip { width: 44px; height: 44px; border-radius: 50%; border: none; background: transparent; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
     .btn-clip:disabled, .btn-enviar:disabled { opacity: 0.4; }
     .hoja-img { width: 100%; border-radius: 10px; display: block; }
+  
+    .piano { display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--border-color); padding-top: 12px; }
+    .apoyo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .apoyo .btn-cmd { font-size: 0.72rem; padding: 8px 4px; }
+    #btnGuardar { width: 100%; font-size: 1rem; padding: 14px; }
+    .folio summary { cursor: pointer; font-weight: 700; padding: 10px 2px; }
+    .folio-op { display: grid; gap: 8px; }
+    .piano[hidden] { display: none; }
   </style>
 </head>
 <body data-tipo="individual" data-ia-perfil="acompanante_relato">
@@ -519,7 +527,7 @@
       </div>
 
       <div id="panelEscribir">
-        <textarea id="relato-text" placeholder="Escribe el testimonio, concepto u ontología histórica para someter a resguardo duradero..."></textarea>
+        <textarea id="relato-text" placeholder="Cierre los ojos un instante y vuelva a ese recuerdo. ¿Qué olor, lugar o voz aparece primero?"></textarea>
       </div>
       <div id="panelConversar" hidden>
         <!-- Vista 1: conversaciones -->
@@ -579,6 +587,7 @@
             <div class="chat-titulo">ID OMNIH</div>
             <p class="chat-nota">Compartir el ID OMNIH con familiares y amigos reales ya incorporados en el Repertorio de la Omnihistoria, esto permite agregar contactos directamente en el chat.</p>
             <div class="chat-botones">
+              <span id="miIdVisible"></span>
               <button type="button" class="btn-mini ok" id="btnCopiarCodigo">Copiar ID OMNIH</button>
               <button type="button" class="btn-mini" id="btnCompartirCodigo">Compartir</button>
             </div>
@@ -612,23 +621,30 @@
 
       <ul class="adjuntos" id="adjuntos" aria-label="Archivos adjuntos"></ul>
 
-      <div class="comandos">
-        <button type="button" class="btn-cmd" id="btnAdjuntar">Adjuntar archivo</button>
-        <button type="button" class="btn-cmd" id="btnGaleria">Galería (fotos y video)</button>
-        <button type="button" class="btn-cmd" id="btnEnviarFotos">Enviar a mis fotos</button>
-        <button type="button" class="btn-cmd" id="btnGuardar">Guardar</button>
-        <button type="button" class="btn-cmd" id="btnDescargar">Descargar relato</button>
-        <button type="button" class="btn-cmd" id="btnCertificar">Certificar folio</button>
-        <button type="button" class="btn-cmd" id="btnVerificar">Verificar integridad</button>
-        <button type="button" class="btn-cmd peligro" id="btnBorrar">Borrar pantalla</button>
+      <div class="piano" id="piano">
+        <div class="apoyo">
+          <button type="button" class="btn-cmd" id="btnAdjuntar">Adjuntar</button>
+          <button type="button" class="btn-cmd" id="btnGaleria">Galería</button>
+          <button type="button" class="btn-cmd" id="btnEnviarFotos">A mis fotos</button>
+          <button type="button" class="btn-cmd peligro" id="btnBorrar">Borrar</button>
+        </div>
+        <button type="button" class="btn-cmd primario" id="btnGuardar">Guardar</button>
+        <details class="folio" id="opFolio">
+          <summary>Opciones de folio</summary>
+          <div class="folio-op">
+            <button type="button" class="btn-cmd" id="btnCertificar">Certificar folio</button>
+            <button type="button" class="btn-cmd" id="btnVerificar">Verificar integridad</button>
+            <button class="btn-cmd" id="btnSendToCapsule" type="button">Enviar a Cápsula del Tiempo</button>
+          </div>
+        </details>
         <button type="button" class="btn-cmd ia" id="btnIA">Orientación IA</button>
+        <button type="button" id="btnDescargar" hidden>Descargar relato</button>
       </div>
       <input type="file" id="inputAdjunto" multiple style="display: none;">
       <input type="file" id="inputGaleria" accept="image/*,video/*" multiple style="display: none;">
 
       <div class="attachment-bar">
         <span style="font-size: 0.75rem; color: var(--text-muted);" id="status-autosave">Nada escrito aún</span>
-        <button class="btn-action btn-capsule" id="btnSendToCapsule" type="button">Enviar a Cápsula del Tiempo</button>
       </div>
     </div>
 
@@ -680,16 +696,17 @@
 
   <aside class="ai-guidance-floating" id="ai-guidance-box" hidden>
     <div class="ai-guidance-header" id="btnToggleAi" role="button" tabindex="0">
-      <span>🤖 Orientación IA: cómo desarrollar su relato</span>
+      <span>🤖 Para empezar: 3 pasos</span>
       <span id="ai-toggle-icon">▲</span>
     </div>
     <div class="ai-guidance-content">
-      <p>Le sugiero este orden:</p>
+      <p>Para practicar en la beta:</p>
       <ol>
-        <li><strong>Su autobiografía.</strong><span>Empiece por su propia historia, con calma.</span></li>
-        <li><strong>Sus contactos.</strong><span>Familiares, amigos o colegas reales, con fecha de nacimiento.</span></li>
-        <li><strong>La Raíz (en el orden que prefiera).</strong><span>Padres, abuelos y bisabuelos, vivos o fallecidos.</span></li>
-        <li><strong>Sus hijos, si los tiene.</strong><span>Un relato por hijo, primero uno y después otro, hasta los 16 años.</span></li>
+        <li><strong>Certifique su nombre con su ID OMNIH.</strong><span>Obtendrá su hash personal, guardado en privado.</span>
+          <button type="button" class="btn-cmd primario" id="btnCertNombre">Certificar mi nombre</button></li>
+        <li><strong>Personalice su espacio.</strong><span>Suba fotos al carrusel “Mis fotos”.</span>
+          <button type="button" class="btn-cmd" id="btnGuiaFotos">Subir fotos</button></li>
+        <li><strong>Cumpla la tarea de su grupo de prueba.</strong><span>La tarea de su grupo se publicará aquí.</span></li>
       </ol>
       <button type="button" class="btn-cmd" id="btnIrAuto">Empezar por mi autobiografía</button>
       <button type="button" class="btn-cmd" id="btnIaListo">Ya me ambienté, ocultar esta guía</button>
@@ -1155,6 +1172,7 @@
       return l && l.t ? l : null;
     }
     function cargarBorrador() {
+      texto.placeholder = { autobiografia: 'Vuelva a su primer recuerdo. ¿Qué olor, lugar o voz aparece?', genehistoria: 'Piense en alguien de su familia. ¿Qué gesto o frase suya recuerda?', omnihistoria: '¿Qué hecho vivieron juntos? Cuente dónde y cuándo empezó.', mascotas: '¿Cómo llegó a su vida? Cuente ese primer día.' }[categoria.value] || '';
       actualizarRango();
       var m = recienteDe(categoria.value);
       texto.value = m ? m.t : '';
@@ -1224,6 +1242,8 @@
     /* ---------- Escribir / Conversar ---------- */
     function pestana(escribir) {
       $('panelEscribir').hidden = !escribir; $('panelConversar').hidden = escribir;
+      ['piano', 'adjuntos'].forEach(function (id) { $(id).classList.toggle('oculto-chat', !escribir); });
+      document.querySelector('.attachment-bar').classList.toggle('oculto-chat', !escribir);
       $('tabEscribir').classList.toggle('activa', escribir); $('tabEscribir').setAttribute('aria-selected', String(escribir));
       $('tabConversar').classList.toggle('activa', !escribir); if (typeof aiBox !== 'undefined' && aiBox) aiBox.classList.toggle('oculto-chat', !escribir); $('tabConversar').setAttribute('aria-selected', String(!escribir));
     }
@@ -1861,7 +1881,6 @@
             if (hechos === 1 && ultima && (ultima.contenido || ultima.tieneOriginal)) {
               cont.appendChild(h('button', { type: 'button', class: 'btn-cmd primario', text: 'Enviar a la Cápsula', onclick: function () { irACapsula(ultima.id); } }));
             }
-            if (aiBox.hidden === false) apagarIA();
           }
         });
       });
@@ -2053,6 +2072,22 @@
     $('historicoOverlay').addEventListener('click', cerrarHistorico);
     $('historicoBuscar').addEventListener('input', pintarHistorico);
 
+    /* ---------- Guía: paso 1 (nombre + ID OMNIH) y paso 2 (fotos) ---------- */
+    $('btnCertNombre').addEventListener('click', function () {
+      var b = this;
+      if (!F || !uid || !miCodigo) { avisar('Su ID OMNIH aún se está preparando. Intente en un momento.', true); return; }
+      var titulo = 'Mi nombre e ID OMNIH';
+      if (Object.keys(piezas).some(function (id) { return piezas[id].titulo === titulo; })) { avisar('Su nombre ya está certificado. Véalo en su histórico.'); return; }
+      if (contar(piezas) >= LIM_DOCS) { avisar('Alcanzó el límite de documentos certificados de la beta.', true); return; }
+      var t = 'Nombre: ' + ((ficha.nombres || '') + ' ' + (ficha.apellidos || '')).trim() + '\nID OMNIH: ' + verCodigo(miCodigo);
+      b.disabled = true; b.textContent = 'Certificando…';
+      sellarYGuardar({ file: new File([t], 'nombre-id-omnih.txt', { type: 'text/plain' }), titulo: titulo, esTexto: true, texto: t }, 'privado').then(function (p) {
+        piezas[p.id] = p; b.textContent = 'Certificado ✓';
+        avisar('Su hash personal: ' + p.hash.slice(0, 16) + '… Quedó en su histórico.');
+      }, function () { b.disabled = false; b.textContent = 'Certificar mi nombre'; avisar('No se pudo certificar. Revise su conexión e intente de nuevo.', true); });
+    });
+    $('btnGuiaFotos').addEventListener('click', function () { alternarIA(false); $('inputFotoAlbum').click(); });
+
     /* ---------- Borrar lo que está en pantalla (texto y adjuntos sin certificar) ---------- */
     $('btnBorrar').addEventListener('click', function () {
       if (!texto.value.trim() && !pendientes.length) { avisar('No hay nada en pantalla para borrar.'); return; }
@@ -2131,7 +2166,7 @@
     }
 
     function pintarCodigo() {
-      var cont = $('user-lugar'); cont.textContent = '';
+      var cont = $('miIdVisible'); cont.textContent = '';
       if (!miCodigo) return;
       var rotulo = 'ID OMNIH: ' + verCodigo(miCodigo);
       var chip = h('button', { type: 'button', class: 'codigo-chip', title: 'Toque para copiar su ID OMNIH', text: rotulo });
@@ -2930,7 +2965,7 @@ window.gtranslateSettings = {
           perfil: 'acompanante_relato',
           segundos: 15,
           capa: 24,
-          saludo: 'Hola, soy Qwen, la guía de IA de OMNIH. Estoy a su orden para acompañarle en su relato. Si tiene dudas, pulse «Ayuda IA».',
+          saludo: 'Hola, soy Qwen, la guía de IA de OMNIH. Para empezar, abra «Para empezar: 3 pasos». Si tiene dudas, pulse «Ayuda IA».',
           fallo: 'La ayuda con IA no está disponible en este momento. Puede seguir con su relato; el botón «Orientación IA» sigue disponible.'
         });
       }, 1200);
