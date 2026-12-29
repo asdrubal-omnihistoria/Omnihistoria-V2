@@ -138,6 +138,7 @@
   function pedir() {
     var cuerpo = { perfil: cfg.perfil, mensajes: historial };
     if (cfg.invitador) cuerpo.invitador = cfg.invitador;
+    if (cfg.nombre) cuerpo.nombre = cfg.nombre;
     return fetch('/api/ia', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
