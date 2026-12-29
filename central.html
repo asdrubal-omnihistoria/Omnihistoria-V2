@@ -843,7 +843,7 @@
       $('ai-toggle-icon').textContent = open ? '▼' : '▲';
     }
     function apagarIA() {
-      aiBox.hidden = true; $('btnIA').hidden = true;
+      aiBox.hidden = true; alternarIA(false);
       if (ficha) ficha.iaActiva = false;
       guardarFichaParcial({ iaActiva: false });
     }
@@ -1135,7 +1135,7 @@
       if (ficha.foto) { fotoData = ficha.foto; fotoEstado = ficha.estadoFoto; mostrarFoto(ficha.foto, ficha.estadoFoto); }
       if (ficha.muro) mostrarMuro(ficha.muro);
       var ia = ficha.iaActiva !== false;
-      aiBox.hidden = !ia; $('btnIA').hidden = !ia;
+      aiBox.hidden = !ia; $('btnIA').hidden = false;
       window.OMNIH_NOMBRE = (ficha.nombres || '').trim();
       mostrarVista('vistaCentral');
       cargarBorrador();
