@@ -696,19 +696,11 @@
 
   <aside class="ai-guidance-floating" id="ai-guidance-box" hidden>
     <div class="ai-guidance-header" id="btnToggleAi" role="button" tabindex="0">
-      <span>🤖 Para empezar: 3 pasos</span>
+      <span>🤖 Qwen le acompaña a empezar</span>
       <span id="ai-toggle-icon">▲</span>
     </div>
     <div class="ai-guidance-content">
-      <p>Para practicar en la beta:</p>
-      <ol>
-        <li><strong>Certifique su nombre con su ID OMNIH.</strong><span>Obtendrá su hash personal, guardado en privado.</span>
-          <button type="button" class="btn-cmd primario" id="btnCertNombre">Certificar mi nombre</button></li>
-        <li><strong>Personalice su espacio.</strong><span>Suba fotos al carrusel “Mis fotos”.</span>
-          <button type="button" class="btn-cmd" id="btnGuiaFotos">Subir fotos</button></li>
-        <li><strong>Cumpla la tarea de su grupo de prueba.</strong><span>La tarea de su grupo se publicará aquí.</span></li>
-      </ol>
-      <button type="button" class="btn-cmd" id="btnIrAuto">Empezar por mi autobiografía</button>
+      <div id="guiaPasos" aria-live="polite"></div>
       <button type="button" class="btn-cmd" id="btnIaListo">Ya me ambienté, ocultar esta guía</button>
     </div>
   </aside>
@@ -846,6 +838,7 @@
     var aiBox = $('ai-guidance-box');
     function alternarIA(abrir) {
       var open = (typeof abrir === 'boolean') ? abrir : !aiBox.classList.contains('open');
+      if (open) pintarGuia();
       aiBox.classList.toggle('open', open);
       $('ai-toggle-icon').textContent = open ? '▼' : '▲';
     }
@@ -1143,6 +1136,7 @@
       if (ficha.muro) mostrarMuro(ficha.muro);
       var ia = ficha.iaActiva !== false;
       aiBox.hidden = !ia; $('btnIA').hidden = !ia;
+      window.OMNIH_NOMBRE = (ficha.nombres || '').trim();
       mostrarVista('vistaCentral');
       cargarBorrador();
       cargarBorradoresNube();
@@ -2072,21 +2066,81 @@
     $('historicoOverlay').addEventListener('click', cerrarHistorico);
     $('historicoBuscar').addEventListener('input', pintarHistorico);
 
-    /* ---------- Guía: paso 1 (nombre + ID OMNIH) y paso 2 (fotos) ---------- */
-    $('btnCertNombre').addEventListener('click', function () {
-      var b = this;
+    /* ---------- Guía dinámica: presentación, preguntas e invitación a la acción (guion fijo, sin consumir IA) ---------- */
+    var pasoGuia = 0;
+    var TITULO_NOMBRE = 'Mi nombre e ID OMNIH';
+    function piezaNombre() {
+      var id = Object.keys(piezas).filter(function (k) { return piezas[k].titulo === TITULO_NOMBRE; })[0];
+      return id ? piezas[id] : null;
+    }
+    function irPaso(n) { pasoGuia = n; pintarGuia(); }
+    function boton(t, fn, principal) { return h('button', { type: 'button', class: 'btn-cmd' + (principal ? ' primario' : ''), text: t, onclick: fn }); }
+    function pintarGuia() {
+      var c = $('guiaPasos'), p = piezaNombre();
+      c.textContent = '';
+      function decir(t) { c.appendChild(h('p', { text: t })); }
+      function poner(b) { c.appendChild(b); c.appendChild(document.createTextNode(' ')); }
+      if (pasoGuia === 0) {
+        var n = (ficha && ficha.nombres) ? ', ' + ficha.nombres : '';
+        decir('Hola' + n + '. Soy Qwen, la guía de IA de OMNIH. Este es su espacio: vamos a hacerlo suyo, paso a paso.');
+        poner(boton('Comencemos', function () { irPaso(1); }, true));
+      } else if (pasoGuia === 1) {
+        decir('Coloque fotos que le hagan sentir en casa: suyas, de su familia o alguna divertida. Es la prueba beta: no suba nada delicado.');
+        poner(boton('Subir fotos', function () { $('inputFotoAlbum').click(); }, true));
+        poner(boton('Seguir', function () { irPaso(2); }));
+      } else if (pasoGuia === 2) {
+        if (p) {
+          decir('Su nombre ya está certificado con su ID OMNIH.');
+          poner(boton('Ver mi certificado', function () { hojaDetalle(p); }, true));
+          poner(boton('Seguir', function () { irPaso(4); }));
+        } else {
+          decir('Ahora certifique su nombre junto con su ID OMNIH. Recibirá su hash personal y el sello OMNIH, guardados en privado.');
+          poner(boton('Certificar mi nombre', function () { certificarNombre(this); }, true));
+          poner(boton('Seguir sin certificar', function () { irPaso(4); }));
+        }
+      } else if (pasoGuia === 3 && p) {
+        decir('¡Lo logró! Éxito y felicitaciones: su primer sello OMNIH ya existe. Descargue su certificado y consérvelo como prueba.');
+        poner(boton('Descargar mi certificado', function () { descargar(certificadoHtml(p), 'text/html', 'certificado-' + (p.hash || 'omnih').slice(2, 12) + '.html'); }, true));
+        var bc = boton('Copiar mi hash', function () {
+          copiarTexto(p.hash || '').then(function () { bc.textContent = '¡Hash copiado!'; }, function () { bc.textContent = 'No se pudo copiar'; });
+        });
+        poner(bc);
+        poner(boton('Seguir', function () { irPaso(4); }));
+      } else {
+        decir('Ahora, su primer recuerdo. ¿Desde dónde lo cuenta?');
+        poner(boton('Lo viví', function () { empezarRelato('Lo viví'); }, true));
+        poner(boton('Lo presencié', function () { empezarRelato('Lo presencié'); }, true));
+        poner(boton('Me lo contaron', function () { empezarRelato('Me lo contaron'); }, true));
+        decir('Cuando termine de escribir, puede sellarlo en “Opciones de folio” → “Certificar folio”.');
+        decir('La tarea de su grupo de prueba se publicará aquí.');
+      }
+      if (pasoGuia > 0) {
+        c.appendChild(h('p', {}, [boton('Volver al inicio', function () { irPaso(0); })]));
+      }
+      poner(boton('Tengo una pregunta', function () {
+        var b = document.querySelector('#guiaOmnih .g-boton');
+        if (b) { alternarIA(false); b.click(); } else avisar('La ayuda con IA aún se está cargando. Intente en un momento.', true);
+      }));
+    }
+    function certificarNombre(b) {
       if (!F || !uid || !miCodigo) { avisar('Su ID OMNIH aún se está preparando. Intente en un momento.', true); return; }
-      var titulo = 'Mi nombre e ID OMNIH';
-      if (Object.keys(piezas).some(function (id) { return piezas[id].titulo === titulo; })) { avisar('Su nombre ya está certificado. Véalo en su histórico.'); return; }
       if (contar(piezas) >= LIM_DOCS) { avisar('Alcanzó el límite de documentos certificados de la beta.', true); return; }
       var t = 'Nombre: ' + ((ficha.nombres || '') + ' ' + (ficha.apellidos || '')).trim() + '\nID OMNIH: ' + verCodigo(miCodigo);
       b.disabled = true; b.textContent = 'Certificando…';
-      sellarYGuardar({ file: new File([t], 'nombre-id-omnih.txt', { type: 'text/plain' }), titulo: titulo, esTexto: true, texto: t }, 'privado').then(function (p) {
-        piezas[p.id] = p; b.textContent = 'Certificado ✓';
-        avisar('Su hash personal: ' + p.hash.slice(0, 16) + '… Quedó en su histórico.');
-      }, function () { b.disabled = false; b.textContent = 'Certificar mi nombre'; avisar('No se pudo certificar. Revise su conexión e intente de nuevo.', true); });
-    });
-    $('btnGuiaFotos').addEventListener('click', function () { alternarIA(false); $('inputFotoAlbum').click(); });
+      sellarYGuardar({ file: new File([t], 'nombre-id-omnih.txt', { type: 'text/plain' }), titulo: TITULO_NOMBRE, esTexto: true, texto: t }, 'privado').then(function (p) {
+        piezas[p.id] = p; irPaso(3);
+      }, function () {
+        b.disabled = false; b.textContent = 'Intentar otra vez';
+        avisar('Aún no se completó la certificación. Revise su conexión e intente de nuevo.', true);
+      });
+    }
+    function empezarRelato(origen) {
+      guardarAhora(catPrev, false); categoria.value = 'autobiografia'; catPrev = 'autobiografia'; cargarBorrador(); pestana(true); alternarIA(false);
+      var resto = texto.value.replace(/^Desde dónde cuento: .*\n*/, '');
+      texto.value = 'Desde dónde cuento: ' + origen + '.\n\n' + resto;
+      texto.dispatchEvent(new Event('input', { bubbles: true }));
+      texto.focus();
+    }
 
     /* ---------- Borrar lo que está en pantalla (texto y adjuntos sin certificar) ---------- */
     $('btnBorrar').addEventListener('click', function () {
@@ -2096,11 +2150,6 @@
       borrarBorrador(categoria.value);
       $('status-autosave').textContent = 'Nada escrito aún';
       avisar('Pantalla despejada.');
-    });
-
-    /* ---------- Orientación: ir a la autobiografía ---------- */
-    $('btnIrAuto').addEventListener('click', function () {
-      guardarAhora(catPrev, false); categoria.value = 'autobiografia'; catPrev = 'autobiografia'; cargarBorrador(); pestana(true); alternarIA(false); texto.focus();
     });
 
     /* ---------- Enviar a la Cápsula: solo documentos ya sellados ---------- */
@@ -2965,7 +3014,8 @@ window.gtranslateSettings = {
           perfil: 'acompanante_relato',
           segundos: 15,
           capa: 24,
-          saludo: 'Hola, soy Qwen, la guía de IA de OMNIH. Para empezar, abra «Para empezar: 3 pasos». Si tiene dudas, pulse «Ayuda IA».',
+          nombre: window.OMNIH_NOMBRE || '',
+          saludo: 'Hola' + (window.OMNIH_NOMBRE ? ', ' + window.OMNIH_NOMBRE : '') + '. Soy Qwen, la guía de IA de OMNIH. Para empezar, pulse «Orientación IA». Si tiene dudas, escríbame aquí.',
           fallo: 'La ayuda con IA no está disponible en este momento. Puede seguir con su relato; el botón «Orientación IA» sigue disponible.'
         });
       }, 1200);
