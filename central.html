@@ -1870,6 +1870,7 @@
           } else {
             estado.className = 'estado-linea ok';
             estado.textContent = hechos + ' documento(s) certificado(s). Los verá en su histórico.';
+            if (esFolioNombre(ultima)) estado.textContent = '¡Lo logró! Éxito y felicitaciones: su primer sello OMNIH ya existe. Lo verá en su histórico.';
             btn.hidden = true; btnCerrar.hidden = false;
             // Recién sellado: se puede enviar de una vez a la Cápsula (un solo documento sellado y con original en el repositorio)
             if (hechos === 1 && ultima && (ultima.contenido || ultima.tieneOriginal)) {
@@ -2069,8 +2070,9 @@
     /* ---------- Guía dinámica: presentación, preguntas e invitación a la acción (guion fijo, sin consumir IA) ---------- */
     var pasoGuia = 0;
     var TITULO_NOMBRE = 'Mi nombre e ID OMNIH';
+    function esFolioNombre(p) { return !!p && (p.titulo === TITULO_NOMBRE || /ID OMNIH:/i.test(p.contenido || '')); }
     function piezaNombre() {
-      var id = Object.keys(piezas).filter(function (k) { return piezas[k].titulo === TITULO_NOMBRE; })[0];
+      var id = Object.keys(piezas).filter(function (k) { return esFolioNombre(piezas[k]); })[0];
       return id ? piezas[id] : null;
     }
     function irPaso(n) { pasoGuia = n; pintarGuia(); }
@@ -2094,8 +2096,8 @@
           poner(boton('Ver mi certificado', function () { hojaDetalle(p); }, true));
           poner(boton('Seguir', function () { irPaso(4); }));
         } else {
-          decir('Ahora certifique su nombre junto con su ID OMNIH. Recibirá su hash personal y el sello OMNIH, guardados en privado.');
-          poner(boton('Certificar mi nombre', function () { certificarNombre(this); }, true));
+          decir('Ahora certifique su nombre: 1) coloque su nombre en la pantalla, 2) agregue su ID OMNIH, 3) abra “Opciones de folio” y pulse “Certificar folio”.');
+          poner(boton('Poner mi nombre e ID en pantalla', ponerNombre, true));
           poner(boton('Seguir sin certificar', function () { irPaso(4); }));
         }
       } else if (pasoGuia === 3 && p) {
@@ -2122,17 +2124,16 @@
         if (b) { alternarIA(false); b.click(); } else avisar('La ayuda con IA aún se está cargando. Intente en un momento.', true);
       }));
     }
-    function certificarNombre(b) {
-      if (!F || !uid || !miCodigo) { avisar('Su ID OMNIH aún se está preparando. Intente en un momento.', true); return; }
-      if (contar(piezas) >= LIM_DOCS) { avisar('Alcanzó el límite de documentos certificados de la beta.', true); return; }
-      var t = 'Nombre: ' + ((ficha.nombres || '') + ' ' + (ficha.apellidos || '')).trim() + '\nID OMNIH: ' + verCodigo(miCodigo);
-      b.disabled = true; b.textContent = 'Certificando…';
-      sellarYGuardar({ file: new File([t], 'nombre-id-omnih.txt', { type: 'text/plain' }), titulo: TITULO_NOMBRE, esTexto: true, texto: t }, 'privado').then(function (p) {
-        piezas[p.id] = p; irPaso(3);
-      }, function () {
-        b.disabled = false; b.textContent = 'Intentar otra vez';
-        avisar('Aún no se completó la certificación. Revise su conexión e intente de nuevo.', true);
-      });
+    function ponerNombre() {
+      if (!miCodigo) { avisar('Su ID OMNIH aún se está preparando. Intente en un momento.', true); return; }
+      pestana(true);
+      if (texto.value.trim()) { avisar('Hay un texto en pantalla. Guárdelo o bórrelo antes, para certificar solo su nombre e ID.', true); return; }
+      texto.value = 'Nombre: ' + ((ficha.nombres || '') + ' ' + (ficha.apellidos || '')).trim() + '\nID OMNIH: ' + verCodigo(miCodigo);
+      texto.dispatchEvent(new Event('input', { bubbles: true }));
+      alternarIA(false);
+      $('opFolio').open = true;
+      $('opFolio').scrollIntoView({ block: 'center' });
+      avisar('Ahora pulse “Certificar folio”.');
     }
     function empezarRelato(origen) {
       guardarAhora(catPrev, false); categoria.value = 'autobiografia'; catPrev = 'autobiografia'; cargarBorrador(); pestana(true); alternarIA(false);
