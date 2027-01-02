@@ -158,7 +158,7 @@ export default async function handler(req, res) {
       if (otsResponse.ok) {
         const calendarBytes = Buffer.from(await otsResponse.arrayBuffer());
         otsBase64 = Buffer.concat([OTS_HEADER, hashBuffer, calendarBytes]).toString('base64');
-        otsStatus = 'CONFIRMADO_EN_CALENDARIO_BITCOIN';
+        otsStatus = 'PENDIENTE_CONFIRMACION_BITCOIN';
       } else {
         otsStatus = `ERROR_OTS_HTTP_${otsResponse.status}`;
       }
