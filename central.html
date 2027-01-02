@@ -1664,6 +1664,9 @@
         if (falla) avisar(falla.rechazo ? falla.message : (falla.code === 'permission-denied' ? 'Firestore no permitió guardar la foto. Hay que publicar las reglas nuevas.' : 'No se pudo guardar la foto. Revise su conexión.'), true);
         else if (omitidas) avisar('Se guardaron las fotos que cabían. El límite en la beta es de ' + LIM_FOTOS + '.', true);
         else if (!F || !uid) avisar('Vista previa: las fotos se muestran aquí pero no se guardan.');
+        else if (lista.length) avisar('Foto guardada en “Mis fotos”.');
+        var g = $('guiaFotoEstado');
+        if (g && lista.length) g.textContent = falla ? 'La foto no se guardó. Intente otra vez.' : 'Foto guardada en “Mis fotos”. Pulse “Seguir”.';
       });
     });
 
@@ -1870,7 +1873,8 @@
           } else {
             estado.className = 'estado-linea ok';
             estado.textContent = hechos + ' documento(s) certificado(s). Los verá en su histórico.';
-            if (esFolioNombre(ultima)) estado.textContent = '¡Lo logró! Éxito y felicitaciones: su primer sello OMNIH ya existe. Lo verá en su histórico.';
+            if (esFolioNombre(ultima)) estado.textContent = '¡Lo logró! Éxito y felicitaciones: su primer sello OMNIH ya existe. Ahora envíelo a la Cápsula y programe su liberación para el 15/01/2027.';
+            if (esFolioNombre(ultima)) pasoGuia = 3;
             btn.hidden = true; btnCerrar.hidden = false;
             // Recién sellado: se puede enviar de una vez a la Cápsula (un solo documento sellado y con original en el repositorio)
             if (hechos === 1 && ultima && (ultima.contenido || ultima.tieneOriginal)) {
@@ -1922,9 +1926,23 @@
         fila('Fecha de certificación', (p.fecha || '').replace('T', ' ').slice(0, 16) + ' UTC') +
         fila('Visibilidad', p.visibilidad === 'publico' ? 'Público' : 'Privado') +
         fila('Sello', 'OMNIH-CA v2, firma Ed25519') +
-        fila('Bitcoin', p.otsEstado === 'CONFIRMADO_EN_CALENDARIO_BITCOIN' ? 'En proceso' : 'Sin recibo') +
+        fila('Bitcoin', p.btc ? p.btc : p.ots ? 'Pendiente de confirmación (verifique con su archivo .ots)' : 'Sin recibo') +
         fila('Hash SHA-256', p.hash || '') +
         '<p class="t">Acta</p><pre>' + esc(actaLegible(p.acta)) + '</pre></body></html>';
+    }
+    // Completa el .ots y comprueba Bitcoin cada vez que se abre el documento.
+    function consultarBitcoin(p, datos) {
+      var linea = null;
+      Array.prototype.forEach.call(datos.children, function (d) { if (d.firstChild.textContent === 'Bitcoin') linea = d.lastChild; });
+      fetch('/api/ots', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ots: p.ots, hash: p.hash }) })
+        .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+        .then(function (j) {
+          if (j.estado === 'CONFIRMADO') p.btc = 'Confirmado en Bitcoin, bloque ' + j.bloque + ' (' + j.fecha.replace('T', ' ').slice(0, 16) + ' UTC)';
+          if (linea && p.btc) linea.textContent = p.btc;
+          if (j.ots === p.ots) return;
+          p.ots = j.ots;
+          if (F && uid && p.id) F.setDoc(F.doc(F.db, 'perfiles', uid, 'archivo', p.id), { ots: j.ots }, { merge: true }).catch(function () {});
+        }).catch(function () {});
     }
     function hojaDetalle(p) {
       var cont = h('div', { class: 'hoja-col' });
@@ -1936,10 +1954,11 @@
       dato('Fecha de certificación', (p.fecha || '').replace('T', ' ').slice(0, 16) + ' UTC');
       dato('Visibilidad', p.visibilidad === 'publico' ? 'Público' : 'Privado');
       dato('Sello', 'OMNIH-CA v2, firma Ed25519');
-      dato('Bitcoin', p.otsEstado === 'CONFIRMADO_EN_CALENDARIO_BITCOIN' ? 'En proceso' : 'Sin recibo');
+      dato('Bitcoin', p.ots ? 'Pendiente de confirmación (verifique con su archivo .ots)' : 'Sin recibo');
       dato('Original', p.contenido ? 'Guardado como texto en su histórico' : 'Permanece en su dispositivo (fase beta)');
       dato('Hash SHA-256', p.hash || '', true);
       cont.appendChild(datos);
+      if (p.ots) consultarBitcoin(p, datos);
 
       var res = h('p', { class: 'estado-linea', text: '' });
       var inp = h('input', { type: 'file', style: 'display:none' });
@@ -1955,6 +1974,12 @@
       var acc = h('div', { class: 'acciones' });
       acc.appendChild(h('button', { type: 'button', class: 'btn-cmd', text: 'Verificar con mi archivo', onclick: function () { inp.click(); } }));
       acc.appendChild(h('button', { type: 'button', class: 'btn-cmd', text: 'Descargar acta (.json)', onclick: function () { descargar(actaLegible(p.acta), 'application/json', 'acta-' + (p.hash || 'omnih').slice(2, 12) + '.json'); } }));
+      if (p.ots) acc.appendChild(h('button', { type: 'button', class: 'btn-cmd', text: 'Descargar sello Bitcoin (.ots)', onclick: function () {
+        var bin = atob(p.ots), b = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
+        var base = p.nombreArchivo || 'documento';
+        descargar(b, 'application/octet-stream', base + '.ots');
+      } }));
       var bCopiar = h('button', { type: 'button', class: 'btn-cmd', text: 'Copiar hash' });
       bCopiar.addEventListener('click', function () {
         var vuelta = function (m) { bCopiar.textContent = m; setTimeout(function () { bCopiar.textContent = 'Copiar hash'; }, 2000); };
@@ -2088,21 +2113,27 @@
         poner(boton('Comencemos', function () { irPaso(1); }, true));
       } else if (pasoGuia === 1) {
         decir('Coloque fotos que le hagan sentir en casa: suyas, de su familia o alguna divertida. Es la prueba beta: no suba nada delicado.');
-        poner(boton('Subir fotos', function () { $('inputFotoAlbum').click(); }, true));
+        poner(boton('Subir fotos', pedirFotos, true));
         poner(boton('Seguir', function () { irPaso(2); }));
+        c.appendChild(h('p', { id: 'guiaFotoEstado' }));
       } else if (pasoGuia === 2) {
         if (p) {
           decir('Su nombre ya está certificado con su ID OMNIH.');
           poner(boton('Ver mi certificado', function () { hojaDetalle(p); }, true));
-          poner(boton('Seguir', function () { irPaso(4); }));
+          poner(boton('Seguir', function () { irPaso(3); }));
         } else {
           decir('Ahora certifique su nombre: 1) coloque su nombre en la pantalla, 2) agregue su ID OMNIH, 3) abra “Opciones de folio” y pulse “Certificar folio”.');
           poner(boton('Poner mi nombre e ID en pantalla', ponerNombre, true));
-          poner(boton('Seguir sin certificar', function () { irPaso(4); }));
         }
+      } else if (pasoGuia === 5 && p) {
+        decir('Felicitaciones, este nombre quedó asociado a un sello de registro histórico.');
+        poner(boton('Seguir', function () { irPaso(4); }, true));
       } else if (pasoGuia === 3 && p) {
+        decir('Siguiente tarea: envíe este folio a la Cápsula del Tiempo y programe allí su liberación para el 15/01/2027.');
+        poner(boton('Enviar a la Cápsula', function () { irACapsula(p.id); }, true));
+        poner(boton('Ya programé la fecha', function () { irPaso(5); }));
         decir('¡Lo logró! Éxito y felicitaciones: su primer sello OMNIH ya existe. Descargue su certificado y consérvelo como prueba.');
-        poner(boton('Descargar mi certificado', function () { descargar(certificadoHtml(p), 'text/html', 'certificado-' + (p.hash || 'omnih').slice(2, 12) + '.html'); }, true));
+        poner(boton('Descargar mi certificado', function () { descargar(certificadoHtml(p), 'text/html', 'certificado-' + (p.hash || 'omnih').slice(2, 12) + '.html'); }));
         var bc = boton('Copiar mi hash', function () {
           copiarTexto(p.hash || '').then(function () { bc.textContent = '¡Hash copiado!'; }, function () { bc.textContent = 'No se pudo copiar'; });
         });
